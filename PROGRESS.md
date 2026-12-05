@@ -9,7 +9,7 @@
 | Phase 4a | Fluid dynamics (001-015) | done | 15/15 passed | All 15 pass Gate 1; 004, 014, 015 marked reduced in REDUCTIONS.md |
 | Phase 4b | Heat transfer and thermodynamics (016-030) | done | 15/15 passed | All 15 pass Gate 1 including inverse PINNs (021, 028), PI-DeepONet (024), UDE (026) |
 | Phase 4c | Solid mechanics and acoustics (031-045) | done | 15/15 passed | All 15 pass Gate 1; 035, 043 marked reduced in REDUCTIONS.md |
-| Phase 4d | Electromagnetics and photonics (046-060) | pending | - | - |
+| Phase 4d | Electromagnetics and photonics (046-060) | done | 15/15 passed | All 15 pass Gate 1; 054, 059 marked reduced in REDUCTIONS.md |
 | Phase 4e | Chemical, bioprocess and reaction-diffusion (061-075) | pending | - | - |
 | Phase 4f | Energy, batteries and grid (076-090) | pending | - | - |
 | Phase 4g | Aerospace, orbital and geophysical (091-105) | pending | - | - |
