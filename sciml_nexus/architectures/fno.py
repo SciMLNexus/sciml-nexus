@@ -68,9 +68,9 @@ class FNOBackbone(BaseBackbone):
         self,
         spec: Any,
         dim: int = 2,
-        width: int = 24,
-        modes: int = 8,
-        n_layers: int = 3,
+        width: int = 16,
+        modes: int = 6,
+        n_layers: int = 2,
     ):
         super().__init__(spec)
         self.dim = dim

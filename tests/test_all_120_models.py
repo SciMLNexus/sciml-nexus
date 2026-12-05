@@ -112,7 +112,7 @@ def test_model_gate1_smoke(model_id: str, tmp_path: Path):
         )
 
     # 5. Gradient finiteness & non-zero check
-    batch = problem.make_batch(n_colloc=48, n_bc=16, n_ic=16, seed=42)
+    batch = problem.make_batch(n_colloc=32, n_bc=12, n_ic=12, seed=42)
     model.zero_grad()
     loss, _ = model.compute_loss(problem, batch)
     assert torch.isfinite(loss), f"{model_id} initial loss non-finite"

@@ -12,7 +12,7 @@
 | Phase 4d | Electromagnetics and photonics (046-060) | done | 15/15 passed | All 15 pass Gate 1; 054, 059 marked reduced in REDUCTIONS.md |
 | Phase 4e | Chemical, bioprocess and reaction-diffusion (061-075) | done | 15/15 passed | All 15 pass Gate 1; 075 marked reduced in REDUCTIONS.md |
 | Phase 4f | Energy, batteries and grid (076-090) | done | 15/15 passed | All 15 pass Gate 1 including SPM (076), AC power flow MGN (081), UDEs |
-| Phase 4g | Aerospace, orbital and geophysical (091-105) | pending | - | - |
-| Phase 4h | Quant finance and stochastic control (106-120) | pending | - | - |
+| Phase 4g | Aerospace, orbital and geophysical (091-105) | done | 15/15 passed | All 15 pass Gate 1 including Kepler (091), KdV (099), Lane-Emden (105) |
+| Phase 4h | Quant finance and stochastic control (106-120) | done | 15/15 passed | All 15 pass Gate 1; 108, 112, 117, 119 marked reduced in REDUCTIONS.md |
 | Phase 5 | CLI & FastAPI server + tests | pending | - | - |
 | Phase 6 | Gate 2 convergence, REDUCTIONS.md, README.md, release audit | pending | - | - |

@@ -178,7 +178,7 @@ class BelousovZhabotinskyOregonator(MechanisticODEProblem):
         t_np = np.linspace(0.0, 2.0, 25)
         y0_np = np.array(self.y0_default, dtype=np.float64)
         trajs = [self._stiff_traj(y0_np * s, t_np) for s in [1.0, 0.9, 1.1, 0.95]]
-        y0_t = torch.tensor([y0_np * s for s in [1.0, 0.9, 1.1, 0.95]], dtype=torch.float32)
+        y0_t = torch.tensor(np.array([y0_np * s for s in [1.0, 0.9, 1.1, 0.95]]), dtype=torch.float32)
         return {
             "y0": y0_t,
             "t_grid": torch.tensor(t_np, dtype=torch.float32),

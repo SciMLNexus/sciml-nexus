@@ -1645,7 +1645,7 @@ models:
     reference: {kind: analytic, method: kepler_circular_orbit}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "092"
     name: j2_drag_closure
@@ -1663,7 +1663,7 @@ models:
     reference: {kind: numeric, method: rk4_j2_drag}
     datagen: {generator: j2_drag_orbit_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "093"
     name: cr3bp_halo_orbit
@@ -1681,7 +1681,7 @@ models:
     reference: {kind: numeric, method: rk4_cr3bp_jacobi}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "094"
     name: reentry_heating_deceleration
@@ -1699,7 +1699,7 @@ models:
     reference: {kind: analytic, method: allen_eggers_limit}
     datagen: {generator: reentry_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "095"
     name: rigid_body_attitude_euler
@@ -1717,7 +1717,7 @@ models:
     reference: {kind: analytic, method: euler_torque_free_invariants}
     datagen: {generator: rigid_body_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "096"
     name: quasi_1d_nozzle
@@ -1735,7 +1735,7 @@ models:
     reference: {kind: analytic, method: isentropic_area_mach}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "097"
     name: richards_soil_moisture
@@ -1753,7 +1753,7 @@ models:
     reference: {kind: numeric, method: fd_1d_richards}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "098"
     name: seismic_velocity_inversion
@@ -1771,7 +1771,7 @@ models:
     reference: {kind: numeric, method: fd_2d_acoustic_seismic}
     datagen: {generator: seismic_wave_2d, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "099"
     name: kdv_soliton
@@ -1789,7 +1789,7 @@ models:
     reference: {kind: analytic, method: kdv_sech2_soliton}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "100"
     name: lorenz63_closure
@@ -1807,7 +1807,7 @@ models:
     reference: {kind: numeric, method: rk4_lorenz63_short}
     datagen: {generator: lorenz63_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "101"
     name: lorenz96_parameterization
@@ -1825,7 +1825,7 @@ models:
     reference: {kind: numeric, method: rk4_lorenz96_short}
     datagen: {generator: lorenz96_1d, grid: [32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "102"
     name: barotropic_vorticity_jet
@@ -1843,7 +1843,7 @@ models:
     reference: {kind: numeric, method: pseudospectral_barotropic}
     datagen: {generator: barotropic_2d_spectral, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "103"
     name: shallow_ice_approximation
@@ -1861,7 +1861,7 @@ models:
     reference: {kind: analytic, method: halfar_similarity}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "104"
     name: buckley_leverett_co2
@@ -1879,7 +1879,7 @@ models:
     reference: {kind: analytic, method: rankine_hugoniot_welge}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "105"
     name: lane_emden
@@ -1897,7 +1897,7 @@ models:
     reference: {kind: analytic, method: lane_emden_n1_sinc}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   # ==================== QUANT FINANCE & STOCHASTIC CONTROL (106-120) ====================
   - id: "106"
@@ -1916,7 +1916,7 @@ models:
     reference: {kind: analytic, method: black_scholes_closed_form}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "107"
     name: basket_option_2d
@@ -1934,7 +1934,7 @@ models:
     reference: {kind: analytic, method: geometric_basket_closed_form}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "108"
     name: american_option_free_boundary
@@ -1952,7 +1952,7 @@ models:
     reference: {kind: numeric, method: crr_binomial_put}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "109"
     name: heston_pde
@@ -1970,7 +1970,7 @@ models:
     reference: {kind: analytic, method: heston_characteristic_fn}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "110"
     name: dupire_local_vol
@@ -1988,7 +1988,7 @@ models:
     reference: {kind: analytic, method: dupire_synthetic_surface}
     datagen: {generator: dupire_surface_sensors, samples: 128}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "111"
     name: sabr_smile_dynamics
@@ -2006,7 +2006,7 @@ models:
     reference: {kind: analytic, method: hagan_sabr_expansion}
     datagen: {generator: sabr_hagan_operator, sensors: 16, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "112"
     name: merton_jump_diffusion_pide
@@ -2024,7 +2024,7 @@ models:
     reference: {kind: analytic, method: merton_poisson_series}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "113"
     name: fokker_planck_ou
@@ -2042,7 +2042,7 @@ models:
     reference: {kind: analytic, method: ou_gaussian_density}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "114"
     name: ou_spread_density
@@ -2060,7 +2060,7 @@ models:
     reference: {kind: analytic, method: ou_gaussian_density}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "115"
     name: merton_portfolio_hjb
@@ -2078,7 +2078,7 @@ models:
     reference: {kind: analytic, method: merton_crra_closed_form}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "116"
     name: almgren_chriss_execution
@@ -2096,7 +2096,7 @@ models:
     reference: {kind: analytic, method: almgren_chriss_closed_form}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "117"
     name: kyle_back_equilibrium
@@ -2114,7 +2114,7 @@ models:
     reference: {kind: analytic, method: kyle_back_gaussian_bridge}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "118"
     name: vasicek_cir_bond_pde
@@ -2132,7 +2132,7 @@ models:
     reference: {kind: analytic, method: vasicek_affine_bond}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "119"
     name: rough_bergomi_surrogate
@@ -2150,7 +2150,7 @@ models:
     reference: {kind: numeric, method: mc_rough_bergomi_reduced}
     datagen: {generator: rough_bergomi_mc, sensors: 16, samples: 48}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "120"
     name: neural_sde_microstructure
@@ -2168,4 +2168,4 @@ models:
     reference: {kind: numeric, method: em_sde_microstructure}
     datagen: {generator: microstructure_sde, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done

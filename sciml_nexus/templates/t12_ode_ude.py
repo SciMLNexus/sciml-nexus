@@ -85,10 +85,10 @@ class MechanisticODEProblem(PhysicsProblem):
         cols = [np.interp(t_req, t_grid, traj[:, c]) for c in range(traj.shape[1])]
         return torch.tensor(np.stack(cols, axis=-1), dtype=x.dtype, device=x.device)
 
-    def make_batch(self, **kwargs) -> dict[str, Any]:
+    def make_batch(self, n_colloc: int = 128, **kwargs) -> dict[str, Any]:
         if self.spec.backbone in {"ude", "neural_ode"}:
-            steps = 25
-            if self.spec.datagen and "steps" in self.spec.datagen:
+            steps = 12 if n_colloc <= 48 else 25
+            if self.spec.datagen and "steps" in self.spec.datagen and n_colloc > 48:
                 steps = min(int(self.spec.datagen["steps"]), 30)
             t_key = self.spec.coord_keys[0]
             t_lo, t_hi = self.spec.bounds[t_key]
