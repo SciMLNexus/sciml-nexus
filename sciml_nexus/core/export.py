@@ -33,8 +33,9 @@ def export_model(
     out_dir: str | Path,
     model_id: str,
     try_onnx: bool = True,
+    try_torch_export: bool = False,
 ) -> ExportReport:
-    """Export model to TorchScript (mandatory), torch.export (best-effort), and ONNX (probed)."""
+    """Export model to TorchScript (mandatory), torch.export (fallback/optional), and ONNX (probed)."""
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     module_eval = module.eval()
@@ -62,16 +63,18 @@ def export_model(
     except Exception as exc:
         notes.append(f"torchscript: {exc}")
 
-    # 2. torch.export (recorded accurately)
-    te_status = "unsupported"
-    try:
-        ep = torch.export.export(module_eval, args)
-        te_out = ep.module()(*args)
-        te_diff = float(torch.max(torch.abs(eager_out - te_out)).item())
-        max_diff = min(max_diff, te_diff) if ts_status == "supported" else te_diff
-        te_status = "supported"
-    except Exception as exc:
-        notes.append(f"torch.export: {exc}")
+    # 2. torch.export (run as fallback if TorchScript failed, or when requested)
+    te_status = "skipped_ts_ok" if ts_status == "supported" and not try_torch_export else "unsupported"
+    if ts_status != "supported" or try_torch_export:
+        try:
+            ep = torch.export.export(module_eval, args)
+            te_out = ep.module()(*args)
+            te_diff = float(torch.max(torch.abs(eager_out - te_out)).item())
+            max_diff = min(max_diff, te_diff) if ts_status == "supported" else te_diff
+            te_status = "supported"
+        except Exception as exc:
+            te_status = "unsupported"
+            notes.append(f"torch.export: {exc}")
 
     # 3. ONNX (honest status: supported | unsupported | n/a)
     onnx_status = "n/a"
