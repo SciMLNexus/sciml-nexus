@@ -34,6 +34,7 @@ class CantileverEulerBernoulli(ElasticityBeamProblem):
             load_fn=lambda x: torch.full((x.shape[0], 1), self.q_0, dtype=x.dtype, device=x.device),
         )
         self.ei = ei
+        self.apply_soft_bc = True
 
     def hard_bc(self, model_out: Tensor, x: Tensor) -> Tensor:
         # Enforces w(0) = 0 and w'(0) = 0 identically

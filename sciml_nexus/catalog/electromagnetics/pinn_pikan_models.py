@@ -114,6 +114,10 @@ class SchrodingerHarmonicOscillator(SchrodingerProblem):
     def reference(self, x: Tensor) -> Tensor | None:
         return torch.exp(-0.5 * self.omega * (x[:, 0:1] ** 2))
 
+    def bc_loss(self, model_fn: Callable[[Tensor], Tensor], x_bc: Tensor) -> Tensor:
+        x_zero = torch.zeros((4, 1), dtype=x_bc.dtype, device=x_bc.device)
+        return super().bc_loss(model_fn, x_bc) + torch.mean((model_fn(x_zero) - 1.0) ** 2)
+
 
 @register_problem("051")
 class NLSSoliton(SchrodingerProblem):

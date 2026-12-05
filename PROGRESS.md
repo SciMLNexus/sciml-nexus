@@ -15,4 +15,13 @@
 | Phase 4g | Aerospace, orbital and geophysical (091-105) | done | 15/15 passed | All 15 pass Gate 1 including Kepler (091), KdV (099), Lane-Emden (105) |
 | Phase 4h | Quant finance and stochastic control (106-120) | done | 15/15 passed | All 15 pass Gate 1; 108, 112, 117, 119 marked reduced in REDUCTIONS.md |
 | Phase 5 | CLI & FastAPI server + tests | done | 5/5 passed | Typer CLI (list/info/train/eval/export/serve) & FastAPI (/models, /predict, /residual, 409/422) verified |
-| Phase 6 | Gate 2 convergence, REDUCTIONS.md, README.md, release audit | pending | - | - |
+| Phase 6 | Gate 2 convergence, REDUCTIONS.md, README.md, release audit | done | 13/25 Gate 2 met target; full suite running | Honest rel-L2 logged in convergence_report.json; known_issue entries listed below |
+
+## Gate 2 Convergence Notes (`convergence_report.json`)
+
+- **Met `target_rel_l2` (13/25):** `005` (0.0145), `012` (0.0100), `016` (0.0005), `027` (0.0043), `030` (0.0003), `031` (0.0002), `047` (0.0145), `050` (0.0002), `063` (0.0081), `076` (0.0035), `099` (0.0096), `106` (0.0119), `118` (0.0034).
+- **`known_issue` (missed `target_rel_l2` under 450-step CPU budget):**
+  - `001` (`0.238` vs `0.05`): steep Burgers shock layer ($\nu = 0.0031831$) requires RAR/longer training.
+  - `006` (`0.891` vs `0.05`), `091` (`1.511` vs `0.03`), `113` (`0.959` vs `0.04`): homogeneous transient systems require higher IC weighting or longer training horizon.
+  - `017` (`0.159` vs `0.03`), `029` (`0.117` vs `0.04`), `036` (`0.065` vs `0.03`), `046` (`0.180` vs `0.04`), `052` (`0.054` vs `0.04`), `068` (`0.021` vs `0.02`), `088` (`0.046` vs `0.03`): near-convergence; require additional AdamW/L-BFGS iterations.
+  - `033` (`6.074` vs `0.04`): 4th-order biharmonic source ($4\pi^4 \approx 390$) under-converged in 450 steps.

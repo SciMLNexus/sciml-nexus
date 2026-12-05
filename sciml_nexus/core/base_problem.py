@@ -72,6 +72,7 @@ class PhysicsProblem(ABC):
     def __init__(self, spec: ProblemSpec):
         self.spec = spec
         self.scaler = spec.scaling
+        self.apply_soft_bc: bool = False
 
     def param(self, name: str) -> float:
         return float(self.spec.params[name].value)

@@ -1,0 +1,282 @@
+{
+  "total_models": 25,
+  "met_target_count": 13,
+  "total_elapsed_sec": 995.41,
+  "results": [
+    {
+      "id": "001",
+      "name": "burgers_1d_viscous",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.05,
+      "achieved_rel_l2": 0.238297,
+      "met_target": false,
+      "final_loss": 0.000591,
+      "elapsed_sec": 32.44
+    },
+    {
+      "id": "005",
+      "name": "kovasznay_flow",
+      "backbone": "pinn_hard",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.014504,
+      "met_target": true,
+      "final_loss": 0.002513,
+      "elapsed_sec": 183.63
+    },
+    {
+      "id": "006",
+      "name": "beltrami_flow_2d",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.05,
+      "achieved_rel_l2": 0.891397,
+      "met_target": false,
+      "final_loss": 5e-05,
+      "elapsed_sec": 67.93
+    },
+    {
+      "id": "012",
+      "name": "microfluidic_t_junction",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.05,
+      "achieved_rel_l2": 0.009976,
+      "met_target": true,
+      "final_loss": 0.000631,
+      "elapsed_sec": 29.17
+    },
+    {
+      "id": "016",
+      "name": "transient_heat_rod_1d",
+      "backbone": "pinn_hard",
+      "tier": "A",
+      "target_rel_l2": 0.02,
+      "achieved_rel_l2": 0.000488,
+      "met_target": true,
+      "final_loss": 2.8e-05,
+      "elapsed_sec": 19.22
+    },
+    {
+      "id": "017",
+      "name": "steady_plate_dirichlet_neumann",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.159024,
+      "met_target": false,
+      "final_loss": 0.013094,
+      "elapsed_sec": 22.19
+    },
+    {
+      "id": "027",
+      "name": "counter_flow_heat_exchanger",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.02,
+      "achieved_rel_l2": 0.004314,
+      "met_target": true,
+      "final_loss": 0.000122,
+      "elapsed_sec": 18.81
+    },
+    {
+      "id": "029",
+      "name": "telegraph_hyperbolic_heat",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.117016,
+      "met_target": false,
+      "final_loss": 1.2e-05,
+      "elapsed_sec": 34.35
+    },
+    {
+      "id": "030",
+      "name": "frank_kamenetskii_ignition",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.000271,
+      "met_target": true,
+      "final_loss": 1.2e-05,
+      "elapsed_sec": 15.98
+    },
+    {
+      "id": "031",
+      "name": "cantilever_euler_bernoulli",
+      "backbone": "pinn_hard",
+      "tier": "A",
+      "target_rel_l2": 0.02,
+      "achieved_rel_l2": 0.000189,
+      "met_target": true,
+      "final_loss": 8.9e-05,
+      "elapsed_sec": 88.06
+    },
+    {
+      "id": "033",
+      "name": "kirchhoff_love_plate",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 6.074491,
+      "met_target": false,
+      "final_loss": 15.944875,
+      "elapsed_sec": 141.75
+    },
+    {
+      "id": "036",
+      "name": "vibrating_string",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.064837,
+      "met_target": false,
+      "final_loss": 0.000192,
+      "elapsed_sec": 32.12
+    },
+    {
+      "id": "046",
+      "name": "electrostatics_2d_dipole",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.180422,
+      "met_target": false,
+      "final_loss": 0.003841,
+      "elapsed_sec": 19.65
+    },
+    {
+      "id": "047",
+      "name": "maxwell_1d_tem",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.014526,
+      "met_target": true,
+      "final_loss": 8.8e-05,
+      "elapsed_sec": 23.43
+    },
+    {
+      "id": "050",
+      "name": "schrodinger_harmonic_oscillator",
+      "backbone": "pikan",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.000177,
+      "met_target": true,
+      "final_loss": 1.8e-05,
+      "elapsed_sec": 37.34
+    },
+    {
+      "id": "052",
+      "name": "magnetostatics_vector_potential",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.053656,
+      "met_target": false,
+      "final_loss": 0.000477,
+      "elapsed_sec": 22.3
+    },
+    {
+      "id": "063",
+      "name": "fisher_kpp",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.008118,
+      "met_target": true,
+      "final_loss": 1.7e-05,
+      "elapsed_sec": 18.61
+    },
+    {
+      "id": "068",
+      "name": "plug_flow_reactor_dispersion",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.02,
+      "achieved_rel_l2": 0.021168,
+      "met_target": false,
+      "final_loss": 0.002018,
+      "elapsed_sec": 18.96
+    },
+    {
+      "id": "076",
+      "name": "single_particle_model_diffusion",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.003474,
+      "met_target": true,
+      "final_loss": 0.000203,
+      "elapsed_sec": 19.99
+    },
+    {
+      "id": "088",
+      "name": "supercapacitor_transmission_line",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.046361,
+      "met_target": false,
+      "final_loss": 0.000355,
+      "elapsed_sec": 21.48
+    },
+    {
+      "id": "091",
+      "name": "two_body_kepler",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 1.510706,
+      "met_target": false,
+      "final_loss": 0.000151,
+      "elapsed_sec": 25.48
+    },
+    {
+      "id": "099",
+      "name": "kdv_soliton",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.009618,
+      "met_target": true,
+      "final_loss": 6.9e-05,
+      "elapsed_sec": 33.35
+    },
+    {
+      "id": "106",
+      "name": "black_scholes_vanilla",
+      "backbone": "pinn_hard",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.01194,
+      "met_target": true,
+      "final_loss": 0.114277,
+      "elapsed_sec": 24.42
+    },
+    {
+      "id": "113",
+      "name": "fokker_planck_ou",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.04,
+      "achieved_rel_l2": 0.959297,
+      "met_target": false,
+      "final_loss": 0.006136,
+      "elapsed_sec": 24.27
+    },
+    {
+      "id": "118",
+      "name": "vasicek_cir_bond_pde",
+      "backbone": "pinn",
+      "tier": "A",
+      "target_rel_l2": 0.03,
+      "achieved_rel_l2": 0.003364,
+      "met_target": true,
+      "final_loss": 3.3e-05,
+      "elapsed_sec": 20.47
+    }
+  ]
+}

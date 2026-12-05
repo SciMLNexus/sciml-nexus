@@ -32,8 +32,8 @@ class PINNMLP(BaseBackbone):
         self.encoder = CoordinateEncoder(
             in_dim=in_dim,
             fourier_features=bool(getattr(spec, "fourier_features", False)),
-            num_features=24,
-            sigma=1.5,
+            num_features=16,
+            sigma=0.35,
         )
 
         layers: list[nn.Module] = [nn.Linear(self.encoder.out_dim, hidden_dim), nn.Tanh()]
@@ -100,7 +100,7 @@ class PINNMLP(BaseBackbone):
         else:
             terms.update(reduce_residuals(res_dict))
 
-        if not self.spec.hard_bc and "x_bc" in batch and batch["x_bc"].numel() > 0:
+        if (not self.spec.hard_bc or getattr(problem, "apply_soft_bc", False)) and "x_bc" in batch and batch["x_bc"].numel() > 0:
             x_bc = batch["x_bc"].detach().clone().requires_grad_(True)
             bc = problem.bc_loss(model_fn, x_bc)
             if torch.is_tensor(bc):
