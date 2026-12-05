@@ -1,0 +1,147 @@
+"""FastAPI service for sciml-nexus with bounds validation and lazy checkpoint loading."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Any
+
+import torch
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+from sciml_nexus import registry
+from sciml_nexus.core.trainer import load_checkpoint
+
+app = FastAPI(title="sciml-nexus API", version="0.1.0")
+app.state.ckpt_dir = Path(os.environ.get("SCIML_CKPT_DIR", "checkpoints"))
+_MODEL_CACHE: dict[str, tuple[Any, Any, float]] = {}
+
+
+class PointsRequest(BaseModel):
+    points: list[list[float]]
+
+
+def _ckpt_path(model_id: str) -> Path:
+    ckpt_dir = Path(getattr(app.state, "ckpt_dir", Path("checkpoints")))
+    return ckpt_dir / f"{model_id}.pt"
+
+
+def _load_trained(model_id: str) -> tuple[Any, Any]:
+    try:
+        spec = registry.get_spec(model_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"Unknown model id: {model_id}") from exc
+
+    ckpt = _ckpt_path(spec.id)
+    if not ckpt.exists():
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "error": "not_trained",
+                "id": spec.id,
+                "tier": spec.tier,
+                "status": spec.status,
+                "message": f"Model {spec.id} has no checkpoint at {ckpt}",
+            },
+        )
+
+    mtime = ckpt.stat().st_mtime
+    cached = _MODEL_CACHE.get(spec.id)
+    if cached is not None and cached[2] == mtime:
+        return cached[0], cached[1]
+
+    problem, model = registry.get(spec.id)
+    load_checkpoint(model, ckpt)
+    model.eval()
+    _MODEL_CACHE[spec.id] = (problem, model, mtime)
+    return problem, model
+
+
+def _validate_points(spec: Any, points: list[list[float]]) -> torch.Tensor:
+    if not points:
+        raise HTTPException(status_code=422, detail="points must be non-empty")
+    keys = spec.coord_keys
+    expected_dim = len(keys)
+    for row_idx, row in enumerate(points):
+        if len(row) != expected_dim:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Row {row_idx} has dim {len(row)}, expected {expected_dim} ({keys})",
+            )
+        for col_idx, k in enumerate(keys):
+            lo, hi = spec.bounds[k]
+            val = row[col_idx]
+            if val < lo - 1e-6 or val > hi + 1e-6:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Coordinate '{k}'={val} at row {row_idx} outside bounds [{lo}, {hi}]",
+                )
+    return torch.tensor(points, dtype=torch.float32)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/models")
+def list_models(
+    domain: str | None = None,
+    backbone: str | None = None,
+    tier: str | None = None,
+) -> list[dict[str, Any]]:
+    specs = registry.list_specs(domain=domain, backbone=backbone, tier=tier)
+    return [
+        {
+            "id": s.id,
+            "name": s.name,
+            "domain": s.domain,
+            "backbone": s.backbone,
+            "tier": s.tier,
+            "status": s.status,
+            "trained": _ckpt_path(s.id).exists(),
+        }
+        for s in specs
+    ]
+
+
+@app.get("/models/{model_id}")
+def get_model_info(model_id: str) -> dict[str, Any]:
+    try:
+        spec = registry.get_spec(model_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"Unknown model id: {model_id}") from exc
+    data = spec.model_dump()
+    data["trained"] = _ckpt_path(spec.id).exists()
+    return data
+
+
+@app.post("/predict/{model_id}")
+def predict(model_id: str, req: PointsRequest) -> dict[str, Any]:
+    problem, model = _load_trained(model_id)
+    x = _validate_points(problem.spec, req.points)
+    with torch.no_grad():
+        preds = model(x)
+    return {
+        "id": problem.spec.id,
+        "name": problem.spec.name,
+        "tier": problem.spec.tier,
+        "status": problem.spec.status,
+        "outputs": problem.spec.outputs,
+        "predictions": preds.tolist(),
+    }
+
+
+@app.post("/residual/{model_id}")
+def residual(model_id: str, req: PointsRequest) -> dict[str, Any]:
+    problem, model = _load_trained(model_id)
+    x = _validate_points(problem.spec, req.points).requires_grad_(True)
+    res_dict = problem.residuals(model, x)
+    return {
+        "id": problem.spec.id,
+        "name": problem.spec.name,
+        "tier": problem.spec.tier,
+        "status": problem.spec.status,
+        "residuals": {k: v.detach().tolist() for k, v in res_dict.items()},
+    }
