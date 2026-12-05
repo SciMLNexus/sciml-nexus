@@ -8,7 +8,7 @@
 | Phase 3 | 14 equation templates (T1-T14) + test_templates.py | done | 17/17 passed | All 14 templates verified with float64 manufactured solutions & invariants |
 | Phase 4a | Fluid dynamics (001-015) | done | 15/15 passed | All 15 pass Gate 1; 004, 014, 015 marked reduced in REDUCTIONS.md |
 | Phase 4b | Heat transfer and thermodynamics (016-030) | done | 15/15 passed | All 15 pass Gate 1 including inverse PINNs (021, 028), PI-DeepONet (024), UDE (026) |
-| Phase 4c | Solid mechanics and acoustics (031-045) | pending | - | - |
+| Phase 4c | Solid mechanics and acoustics (031-045) | done | 15/15 passed | All 15 pass Gate 1; 035, 043 marked reduced in REDUCTIONS.md |
 | Phase 4d | Electromagnetics and photonics (046-060) | pending | - | - |
 | Phase 4e | Chemical, bioprocess and reaction-diffusion (061-075) | pending | - | - |
 | Phase 4f | Energy, batteries and grid (076-090) | pending | - | - |

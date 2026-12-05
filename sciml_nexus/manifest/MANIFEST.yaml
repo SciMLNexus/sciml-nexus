@@ -561,7 +561,7 @@ models:
     reference: {kind: analytic, method: euler_bernoulli_polynomial}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "032"
     name: timoshenko_beam
@@ -579,7 +579,7 @@ models:
     reference: {kind: analytic, method: timoshenko_exact}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "033"
     name: kirchhoff_love_plate
@@ -597,7 +597,7 @@ models:
     reference: {kind: analytic, method: navier_plate_series}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "034"
     name: kirsch_plate_hole
@@ -615,7 +615,7 @@ models:
     reference: {kind: analytic, method: kirsch_stress_field}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "035"
     name: neo_hookean_membrane
@@ -633,7 +633,7 @@ models:
     reference: {kind: manufactured, method: neohookean_2d_patch}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "036"
     name: vibrating_string
@@ -651,7 +651,7 @@ models:
     reference: {kind: analytic, method: dalambert_standing_wave}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "037"
     name: acoustic_helmholtz_scattering
@@ -669,7 +669,7 @@ models:
     reference: {kind: analytic, method: bessel_hankel_scattering}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "038"
     name: elastic_waves_heterogeneous
@@ -687,7 +687,7 @@ models:
     reference: {kind: numeric, method: fd_2d_wave}
     datagen: {generator: elastic_wave_2d_fd, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "039"
     name: beam_load_to_deflection
@@ -705,7 +705,7 @@ models:
     reference: {kind: analytic, method: beam_greens_function}
     datagen: {generator: beam_green_operator, sensors: 16, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "040"
     name: truss_frame_stress_mesh
@@ -723,7 +723,7 @@ models:
     reference: {kind: numeric, method: direct_stiffness_solver}
     datagen: {generator: truss_stiffness_mesh, nodes: 18, samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "041"
     name: elasto_plastic_bar
@@ -741,7 +741,7 @@ models:
     reference: {kind: numeric, method: return_mapping_1d}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "042"
     name: inverse_youngs_modulus
@@ -759,7 +759,7 @@ models:
     reference: {kind: analytic, method: elastography_displacement_data}
     datagen: {generator: elastography_2d_sensors, samples: 128}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "043"
     name: phase_field_brittle_fracture
@@ -777,7 +777,7 @@ models:
     reference: {kind: analytic, method: at2_1d_bar}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "044"
     name: drumhead_eigenvalue
@@ -795,7 +795,7 @@ models:
     reference: {kind: analytic, method: bessel_j0_zero}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "045"
     name: duffing_oscillator
@@ -813,7 +813,7 @@ models:
     reference: {kind: numeric, method: rk4_duffing}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   # ==================== ELECTROMAGNETICS & PHOTONICS (046-060) ====================
   - id: "046"

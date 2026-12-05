@@ -44,6 +44,8 @@ class PINNMLP(BaseBackbone):
         self._init_weights()
 
         self.hard_bc_fn = hard_bc_fn
+        self._step_counter = 0
+        self._cached_weights: dict[str, float] | None = None
         # Learnable physical parameters for pinn_inverse (initialized slightly perturbed)
         self.inverse_params = nn.ParameterDict()
         if spec.backbone == "pinn_inverse":
@@ -115,4 +117,14 @@ class PINNMLP(BaseBackbone):
             terms["data"] = torch.mean((y_pred - batch["y_data"]) ** 2)
 
         shared = list(self.net.parameters()) if len(terms) >= 3 else None
-        return aggregate_losses(terms, adaptive=(len(terms) >= 3), shared_params=shared)
+        if len(terms) >= 3 and shared is not None and (self._step_counter % 10 == 0 or self._cached_weights is None):
+            from sciml_nexus.core.losses import gradnorm_balance
+
+            self._cached_weights = gradnorm_balance(terms, shared)
+        self._step_counter += 1
+        return aggregate_losses(
+            terms,
+            adaptive=(len(terms) >= 3),
+            shared_params=shared,
+            cached_weights=self._cached_weights,
+        )

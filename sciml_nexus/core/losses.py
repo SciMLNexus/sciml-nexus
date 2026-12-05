@@ -92,6 +92,7 @@ def aggregate_losses(
     terms: dict[str, Tensor],
     adaptive: bool = True,
     shared_params: list[Tensor] | None = None,
+    cached_weights: dict[str, float] | None = None,
 ) -> tuple[Tensor, dict[str, float]]:
     """Aggregate named loss terms, enabling adaptive balancing when >= 3 active terms exist."""
     active = {k: v for k, v in terms.items() if torch.is_tensor(v)}
@@ -99,9 +100,12 @@ def aggregate_losses(
         zero = torch.zeros(())
         return zero, {}
 
-    weights = {k: 1.0 for k in active}
-    if adaptive and len(active) >= 3 and shared_params:
+    if cached_weights is not None and set(cached_weights.keys()) == set(active.keys()):
+        weights = cached_weights
+    elif adaptive and len(active) >= 3 and shared_params:
         weights = gradnorm_balance(active, shared_params)
+    else:
+        weights = {k: 1.0 for k in active}
 
     total = torch.zeros((), dtype=next(iter(active.values())).dtype, device=next(iter(active.values())).device)
     scalars: dict[str, float] = {}

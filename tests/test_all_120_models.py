@@ -74,16 +74,27 @@ def test_model_gate1_smoke(model_id: str, tmp_path: Path):
         u_exact, src = problem.manufactured(x64)
         assert torch.isfinite(u_exact).all(), f"{model_id} manufactured solution non-finite"
 
-        def exact_fn(_pts: torch.Tensor) -> torch.Tensor:
-            return u_exact
+        def _pert_offset(pts: torch.Tensor) -> torch.Tensor:
+            off = 0.25 * (1.0 + torch.sin(1.7 * pts[:, 0:1]) + 0.3 * (pts[:, 0:1] ** 2))
+            if pts.shape[1] > 1:
+                off = off + 0.2 * torch.cos(1.3 * pts[:, 1:2])
+            return off
 
-        pert = 0.25 * (1.0 + torch.sin(1.7 * x64[:, 0:1]) + 0.3 * (x64[:, 0:1] ** 2))
-        if x64.shape[1] > 1:
-            pert = pert + 0.2 * torch.cos(1.3 * x64[:, 1:2])
-        u_pert = u_exact + pert.expand_as(u_exact)
+        if hasattr(problem, "manufactured_callable"):
+            def exact_fn(pts: torch.Tensor) -> torch.Tensor:
+                return problem.manufactured_callable(pts)
 
-        def pert_fn(_pts: torch.Tensor) -> torch.Tensor:
-            return u_pert
+            def pert_fn(pts: torch.Tensor) -> torch.Tensor:
+                base = problem.manufactured_callable(pts)
+                return base + _pert_offset(pts).expand_as(base)
+        else:
+            def exact_fn(_pts: torch.Tensor) -> torch.Tensor:
+                return u_exact
+
+            u_pert = u_exact + _pert_offset(x64).expand_as(u_exact)
+
+            def pert_fn(_pts: torch.Tensor) -> torch.Tensor:
+                return u_pert
 
         res_ex = problem.residuals(exact_fn, x64)
         res_pt = problem.residuals(pert_fn, x64)
