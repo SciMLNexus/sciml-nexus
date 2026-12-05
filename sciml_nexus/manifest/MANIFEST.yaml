@@ -19,7 +19,7 @@ models:
     reference: {kind: analytic, method: cole_hopf}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "002"
     name: burgers_1d_inviscid_shock
@@ -37,7 +37,7 @@ models:
     reference: {kind: analytic, method: riemann_shock_rarefaction}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "003"
     name: lid_driven_cavity_ns
@@ -55,7 +55,7 @@ models:
     reference: {kind: numeric, method: ghia_centerline}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "004"
     name: cylinder_wake_vortex_shedding
@@ -73,7 +73,7 @@ models:
     reference: {kind: numeric, method: cylinder_wake_surrogate}
     datagen: {generator: cylinder_wake_2d, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "005"
     name: kovasznay_flow
@@ -91,7 +91,7 @@ models:
     reference: {kind: analytic, method: kovasznay_exact}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "006"
     name: beltrami_flow_2d
@@ -109,7 +109,7 @@ models:
     reference: {kind: analytic, method: taylor_green_vortex}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "007"
     name: shallow_water_dam_break_1d
@@ -127,7 +127,7 @@ models:
     reference: {kind: analytic, method: stoker_dam_break}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "008"
     name: darcy_flow_2d
@@ -145,7 +145,7 @@ models:
     reference: {kind: numeric, method: fd_2d_darcy}
     datagen: {generator: darcy_2d_fd, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "009"
     name: kolmogorov_turbulence_2d
@@ -163,7 +163,7 @@ models:
     reference: {kind: numeric, method: pseudospectral_2d}
     datagen: {generator: kolmogorov_2d_spectral, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "010"
     name: poiseuille_womersley_flow
@@ -181,7 +181,7 @@ models:
     reference: {kind: analytic, method: womersley_series}
     datagen: {generator: womersley_series, sensors: 16, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "011"
     name: naca0012_subsonic_pressure
@@ -199,7 +199,7 @@ models:
     reference: {kind: numeric, method: panel_potential_flow}
     datagen: {generator: naca0012_mesh, nodes: 64, samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "012"
     name: microfluidic_t_junction
@@ -217,7 +217,7 @@ models:
     reference: {kind: manufactured, method: prescribed_vel_adr}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "013"
     name: sod_shock_tube
@@ -235,7 +235,7 @@ models:
     reference: {kind: analytic, method: exact_riemann}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "014"
     name: rayleigh_benard_convection
@@ -253,7 +253,7 @@ models:
     reference: {kind: numeric, method: boussinesq_low_ra_fd}
     datagen: {generator: rayleigh_benard_2d, samples: 32}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   - id: "015"
     name: aero_3d_point_cloud
@@ -271,7 +271,7 @@ models:
     reference: {kind: analytic, method: potential_flow_ellipsoid}
     datagen: {generator: ellipsoid_pointcloud_3d, points: 96, samples: 48}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   # ==================== HEAT TRANSFER & THERMODYNAMICS (016-030) ====================
   - id: "016"

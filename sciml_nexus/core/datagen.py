@@ -61,28 +61,49 @@ def solve_poisson_2d_fd(
     max_iter: int = 500,
     tol: float = 1e-6,
 ) -> np.ndarray:
-    """Solve -div(k grad p) = rhs on a 2D uniform grid with zero Dirichlet BCs via Gauss-Seidel."""
+    """Solve -div(k grad p) = rhs on a 2D uniform grid with zero Dirichlet BCs via sparse direct solve."""
+    from scipy import sparse
+    from scipy.sparse.linalg import spsolve
+
     nx, ny = k_field.shape
-    p = np.zeros((nx, ny), dtype=np.float64)
+    ix_n, iy_n = nx - 2, ny - 2
+    n_int = ix_n * iy_n
+    if n_int <= 0:
+        return np.zeros((nx, ny), dtype=np.float64)
+
     kx_p = 0.5 * (k_field[1:-1, 1:-1] + k_field[2:, 1:-1]) / (dx * dx)
     kx_m = 0.5 * (k_field[1:-1, 1:-1] + k_field[:-2, 1:-1]) / (dx * dx)
     ky_p = 0.5 * (k_field[1:-1, 1:-1] + k_field[1:-1, 2:]) / (dy * dy)
     ky_m = 0.5 * (k_field[1:-1, 1:-1] + k_field[1:-1, :-2]) / (dy * dy)
-    denom = kx_p + kx_m + ky_p + ky_m + 1e-12
-    f_int = rhs_field[1:-1, 1:-1]
+    diag = (kx_p + kx_m + ky_p + ky_m).ravel()
 
-    for _ in range(max_iter):
-        p_new = (
-            f_int
-            + kx_p * p[2:, 1:-1]
-            + kx_m * p[:-2, 1:-1]
-            + ky_p * p[1:-1, 2:]
-            + ky_m * p[1:-1, :-2]
-        ) / denom
-        diff = np.max(np.abs(p_new - p[1:-1, 1:-1]))
-        p[1:-1, 1:-1] = p_new
-        if diff < tol:
-            break
+    rows, cols, vals = [np.arange(n_int)], [np.arange(n_int)], [diag]
+    idx = np.arange(n_int).reshape(ix_n, iy_n)
+
+    # +x neighbor
+    r = idx[:-1, :].ravel()
+    c = idx[1:, :].ravel()
+    rows.append(r); cols.append(c); vals.append(-kx_p[:-1, :].ravel())
+    # -x neighbor
+    r = idx[1:, :].ravel()
+    c = idx[:-1, :].ravel()
+    rows.append(r); cols.append(c); vals.append(-kx_m[1:, :].ravel())
+    # +y neighbor
+    r = idx[:, :-1].ravel()
+    c = idx[:, 1:].ravel()
+    rows.append(r); cols.append(c); vals.append(-ky_p[:, :-1].ravel())
+    # -y neighbor
+    r = idx[:, 1:].ravel()
+    c = idx[:, :-1].ravel()
+    rows.append(r); cols.append(c); vals.append(-ky_m[:, 1:].ravel())
+
+    A = sparse.coo_matrix(
+        (np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
+        shape=(n_int, n_int),
+    ).tocsc()
+    b = rhs_field[1:-1, 1:-1].ravel()
+    p = np.zeros((nx, ny), dtype=np.float64)
+    p[1:-1, 1:-1] = spsolve(A, b).reshape(ix_n, iy_n)
     return p
 
 

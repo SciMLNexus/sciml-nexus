@@ -83,8 +83,9 @@ def gradnorm_balance(
         norms[k] = max(sq ** 0.5, eps)
 
     mean_norm = sum(norms.values()) / max(len(norms), 1)
-    weights = {k: min(max(mean_norm / n, 0.1), 10.0) for k, n in norms.items()}
-    return weights
+    raw = {k: min(max(mean_norm / n, 0.25), 4.0) for k, n in norms.items()}
+    norm_factor = len(raw) / max(sum(raw.values()), 1e-8)
+    return {k: v * norm_factor for k, v in raw.items()}
 
 
 def aggregate_losses(
