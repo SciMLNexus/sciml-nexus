@@ -5,7 +5,7 @@
 | Phase 0 | Setup, SPEC.md, MANIFEST.yaml (120 rows), test_manifest.py | done | 3/3 passed | All 120 rows validated against SPEC B6 & B8 |
 | Phase 1 | core/ infrastructure + autodiff/scalers tests | done | 9/9 passed | Closed-form autodiff (float64) and chain-rule scaler invariance verified |
 | Phase 2 | 7 architecture backbones + test_architectures.py | done | 10/10 passed | All 7 backbones (10 variants) pass shape, grad, 50-step loss drop, and TorchScript export |
-| Phase 3 | 14 equation templates (T1-T14) + test_templates.py | pending | - | - |
+| Phase 3 | 14 equation templates (T1-T14) + test_templates.py | done | 17/17 passed | All 14 templates verified with float64 manufactured solutions & invariants |
 | Phase 4a | Fluid dynamics (001-015) | pending | - | - |
 | Phase 4b | Heat transfer and thermodynamics (016-030) | pending | - | - |
 | Phase 4c | Solid mechanics and acoustics (031-045) | pending | - | - |

@@ -25,14 +25,19 @@ def grad(y: Tensor, x: Tensor, component: int | None = None) -> Tensor:
     else:
         raise ValueError(f"Expected scalar output or component index, got shape {y.shape}")
 
+    if not target.requires_grad:
+        return torch.zeros_like(x)
+
     (dy_dx,) = torch.autograd.grad(
         target,
         x,
         grad_outputs=torch.ones_like(target),
         create_graph=True,
         retain_graph=True,
-        allow_unused=False,
+        allow_unused=True,
     )
+    if dy_dx is None:
+        return torch.zeros_like(x)
     return dy_dx
 
 
@@ -46,6 +51,8 @@ def second_partial(
 ) -> Tensor:
     """Compute second partial derivative d^2 y_component / (dx_dim1 dx_dim2) of shape (N, 1)."""
     first = partial(y, x, dim=dim1, component=component)
+    if not first.requires_grad:
+        return torch.zeros_like(first)
     (d2,) = torch.autograd.grad(
         first,
         x,
@@ -68,6 +75,8 @@ def nth_partial(
     y2 = _ensure_2d_output(y)
     cur = y2[:, component : component + 1]
     for _ in range(order):
+        if not cur.requires_grad:
+            return torch.zeros_like(cur)
         (grads,) = torch.autograd.grad(
             cur,
             x,
@@ -97,6 +106,9 @@ def hessian(y: Tensor, x: Tensor, component: int = 0) -> Tensor:
     rows = []
     for i in range(in_dim):
         gi = g[:, i : i + 1]
+        if not gi.requires_grad:
+            rows.append(torch.zeros_like(x))
+            continue
         (hi,) = torch.autograd.grad(
             gi,
             x,
@@ -124,6 +136,8 @@ def laplacian(
     total = torch.zeros((x.shape[0], 1), dtype=x.dtype, device=x.device)
     for d in dims:
         gd = g[:, d : d + 1]
+        if not gd.requires_grad:
+            continue
         (d2,) = torch.autograd.grad(
             gd,
             x,
