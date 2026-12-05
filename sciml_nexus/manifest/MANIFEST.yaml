@@ -290,7 +290,7 @@ models:
     reference: {kind: analytic, method: fourier_series_heat}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "017"
     name: steady_plate_dirichlet_neumann
@@ -308,7 +308,7 @@ models:
     reference: {kind: analytic, method: laplace_fourier_plate}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "018"
     name: transient_multimaterial_conduction
@@ -326,7 +326,7 @@ models:
     reference: {kind: numeric, method: fd_2d_conduction}
     datagen: {generator: multimaterial_heat_2d, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "019"
     name: stefan_melting_front
@@ -344,7 +344,7 @@ models:
     reference: {kind: analytic, method: neumann_similarity}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "020"
     name: radiative_conductive_fin
@@ -362,7 +362,7 @@ models:
     reference: {kind: numeric, method: shooting_bvp}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "021"
     name: inverse_thermal_conductivity
@@ -380,7 +380,7 @@ models:
     reference: {kind: analytic, method: noisy_sensor_heat_1d}
     datagen: {generator: heat_1d_noisy_sensors, samples: 128}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "022"
     name: cold_plate_conjugate_heat
@@ -398,7 +398,7 @@ models:
     reference: {kind: numeric, method: fd_conjugate_mesh}
     datagen: {generator: cold_plate_mesh, nodes: 64, samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "023"
     name: heat_sink_fin_array
@@ -416,7 +416,7 @@ models:
     reference: {kind: analytic, method: fin_efficiency_3d}
     datagen: {generator: heatsink_pointcloud, points: 96, samples: 48}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "024"
     name: boundary_heat_flux_operator
@@ -434,7 +434,7 @@ models:
     reference: {kind: analytic, method: duhamel_series}
     datagen: {generator: boundary_flux_heat, sensors: 16, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "025"
     name: laser_welding_moving_source
@@ -452,7 +452,7 @@ models:
     reference: {kind: analytic, method: rosenthal_quasi_steady}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "026"
     name: cryogenic_tank_boiloff
@@ -470,7 +470,7 @@ models:
     reference: {kind: numeric, method: rk4_cryo_stratified}
     datagen: {generator: cryo_boiloff_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "027"
     name: counter_flow_heat_exchanger
@@ -488,7 +488,7 @@ models:
     reference: {kind: analytic, method: counter_flow_steady}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "028"
     name: inverse_boundary_heat_flux
@@ -506,7 +506,7 @@ models:
     reference: {kind: analytic, method: inverse_flux_sensors}
     datagen: {generator: inverse_flux_sensors, samples: 128}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "029"
     name: telegraph_hyperbolic_heat
@@ -524,7 +524,7 @@ models:
     reference: {kind: analytic, method: cattaneo_vernotte_mode}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "030"
     name: frank_kamenetskii_ignition
@@ -542,7 +542,7 @@ models:
     reference: {kind: analytic, method: fk_1d_slab}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   # ==================== SOLID MECHANICS & ACOUSTICS (031-045) ====================
   - id: "031"

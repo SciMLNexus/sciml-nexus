@@ -38,6 +38,12 @@ class MechanisticODEProblem(PhysicsProblem):
         return torch.zeros_like(y)
 
     def residuals(self, model_fn: Callable[[Tensor], Tensor], x: Tensor) -> dict[str, Tensor]:
+        if hasattr(model_fn, "rhs"):
+            y_sample = torch.tensor(self.y0_default, dtype=x.dtype, device=x.device).unsqueeze(0).expand(x.shape[0], -1)
+            pred_rhs = model_fn.rhs(x[:, 0:1], y_sample)
+            true_rhs = self.known_rhs(x[:, 0:1], y_sample)
+            return {"ode_closure": pred_rhs - true_rhs}
+
         y = model_fn(x)
         if self.second_order:
             d2y = ad.second_partial(y, x, 0, 0, component=0)
