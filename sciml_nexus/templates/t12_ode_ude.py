@@ -107,17 +107,18 @@ class MechanisticODEProblem(PhysicsProblem):
         return super().make_batch(**kwargs)
 
     def verify_datagen_invariant(self) -> tuple[float, float]:
-        """Verify RK4 reference trajectory satisfies finite-difference ODE residual."""
+        """Verify RK4 reference trajectory satisfies 4th-order FD ODE residual."""
         t_key = self.spec.coord_keys[0]
         t_lo, t_hi = self.spec.bounds[t_key]
-        t_np = np.linspace(float(t_lo), float(t_hi), 101)
+        t_np = np.linspace(float(t_lo), float(t_hi), 201)
         traj = solve_ode_rk4(self._np_rhs, np.array(self.y0_default, dtype=np.float64), t_np)
         dt = t_np[1] - t_np[0]
-        dydt_fd = (traj[2:] - traj[:-2]) / (2.0 * dt)
-        rhs_vals = np.stack([self._np_rhs(t_np[i], traj[i]) for i in range(1, len(t_np) - 1)], axis=0)
+        # 4th-order central finite difference: (-f_{i+2} + 8 f_{i+1} - 8 f_{i-1} + f_{i-2}) / (12*dt)
+        dydt_fd = (-traj[4:] + 8.0 * traj[3:-1] - 8.0 * traj[1:-3] + traj[:-4]) / (12.0 * dt)
+        rhs_vals = np.stack([self._np_rhs(t_np[i], traj[i]) for i in range(2, len(t_np) - 2)], axis=0)
         res_ok = float(np.mean(np.abs(dydt_fd - rhs_vals)) / (np.mean(np.abs(rhs_vals)) + 1e-8))
         perturbed = traj * 1.5 + 0.5
-        dydt_bad = (perturbed[2:] - perturbed[:-2]) / (2.0 * dt)
-        rhs_bad = np.stack([self._np_rhs(t_np[i], perturbed[i]) for i in range(1, len(t_np) - 1)], axis=0)
+        dydt_bad = (-perturbed[4:] + 8.0 * perturbed[3:-1] - 8.0 * perturbed[1:-3] + perturbed[:-4]) / (12.0 * dt)
+        rhs_bad = np.stack([self._np_rhs(t_np[i], perturbed[i]) for i in range(2, len(t_np) - 2)], axis=0)
         res_bad = float(np.mean(np.abs(dydt_bad - rhs_bad)) / (np.mean(np.abs(rhs_vals)) + 1e-8))
         return res_ok, res_bad

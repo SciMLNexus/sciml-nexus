@@ -1103,7 +1103,7 @@ models:
     reference: {kind: numeric, method: spectral_gray_scott_1d}
     datagen: {generator: gray_scott_1d, grid: [64], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "062"
     name: brusselator_turing_2d
@@ -1121,7 +1121,7 @@ models:
     reference: {kind: numeric, method: spectral_brusselator_2d}
     datagen: {generator: brusselator_2d, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "063"
     name: fisher_kpp
@@ -1139,7 +1139,7 @@ models:
     reference: {kind: analytic, method: ablowitz_zeppetella_wave}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "064"
     name: allen_cahn
@@ -1157,7 +1157,7 @@ models:
     reference: {kind: numeric, method: fd_allen_cahn}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "065"
     name: cahn_hilliard
@@ -1175,7 +1175,7 @@ models:
     reference: {kind: numeric, method: spectral_cahn_hilliard}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "066"
     name: fed_batch_monod_bioreactor
@@ -1193,7 +1193,7 @@ models:
     reference: {kind: numeric, method: rk4_monod}
     datagen: {generator: monod_bioreactor_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "067"
     name: non_isothermal_cstr
@@ -1211,7 +1211,7 @@ models:
     reference: {kind: numeric, method: rk4_cstr}
     datagen: {generator: cstr_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "068"
     name: plug_flow_reactor_dispersion
@@ -1229,7 +1229,7 @@ models:
     reference: {kind: analytic, method: danckwerts_pfr_steady}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "069"
     name: belousov_zhabotinsky_oregonator
@@ -1247,7 +1247,7 @@ models:
     reference: {kind: numeric, method: radau_oregonator}
     datagen: {generator: oregonator_stiff_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "070"
     name: three_compartment_pk
@@ -1265,7 +1265,7 @@ models:
     reference: {kind: analytic, method: matrix_exp_pk}
     datagen: {generator: pk_3comp_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "071"
     name: seir_time_varying_beta
@@ -1283,7 +1283,7 @@ models:
     reference: {kind: numeric, method: rk4_seir_beta_t}
     datagen: {generator: seir_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "072"
     name: lotka_volterra_closure
@@ -1301,7 +1301,7 @@ models:
     reference: {kind: numeric, method: rk4_lotka_volterra}
     datagen: {generator: lotka_volterra_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "073"
     name: michaelis_menten_stiff
@@ -1319,7 +1319,7 @@ models:
     reference: {kind: numeric, method: radau_michaelis_menten}
     datagen: {generator: michaelis_menten_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "074"
     name: packed_bed_breakthrough
@@ -1337,7 +1337,7 @@ models:
     reference: {kind: analytic, method: ogata_banks_breakthrough}
     datagen: {generator: packed_bed_operator, sensors: 16, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "075"
     name: keller_segel_chemotaxis_2d
@@ -1355,7 +1355,7 @@ models:
     reference: {kind: manufactured, method: keller_segel_preblowup}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: reduced
 
   # ==================== ENERGY, BATTERIES & GRID (076-090) ====================
   - id: "076"
@@ -1374,7 +1374,7 @@ models:
     reference: {kind: analytic, method: spherical_diffusion_series}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "077"
     name: reduced_dfn_electrolyte
@@ -1392,7 +1392,7 @@ models:
     reference: {kind: numeric, method: fd_electrolyte_1d}
     datagen: {generator: dfn_electrolyte_1d, sensors: 16, samples: 48}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "078"
     name: battery_ecm_thermal_aging
@@ -1410,7 +1410,7 @@ models:
     reference: {kind: numeric, method: rk4_ecm_thermal}
     datagen: {generator: battery_ecm_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "079"
     name: soh_capacity_fade
@@ -1428,7 +1428,7 @@ models:
     reference: {kind: numeric, method: synthetic_fade_curve}
     datagen: {generator: soh_fade_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "080"
     name: swing_equation_stability
@@ -1446,7 +1446,7 @@ models:
     reference: {kind: numeric, method: rk4_swing_eqn}
     datagen: {generator: swing_equation_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "081"
     name: ac_power_flow_bus_voltage
@@ -1464,7 +1464,7 @@ models:
     reference: {kind: numeric, method: newton_raphson_ieee_bus}
     datagen: {generator: ac_power_flow_graph, nodes: 6, samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "082"
     name: wind_turbine_wake_deficit
@@ -1482,7 +1482,7 @@ models:
     reference: {kind: numeric, method: jensen_gaussian_wake}
     datagen: {generator: wind_wake_2d, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "083"
     name: solar_pv_drift_diffusion
@@ -1500,7 +1500,7 @@ models:
     reference: {kind: numeric, method: fd_pn_junction}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "084"
     name: pem_fuel_cell_membrane
@@ -1518,7 +1518,7 @@ models:
     reference: {kind: numeric, method: fd_pem_membrane}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "085"
     name: district_heating_thermal_delay
@@ -1536,7 +1536,7 @@ models:
     reference: {kind: numeric, method: plug_flow_pipe_network}
     datagen: {generator: district_heating_graph, nodes: 8, samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "086"
     name: geothermal_heat_extraction
@@ -1554,7 +1554,7 @@ models:
     reference: {kind: numeric, method: fd_2d_geothermal}
     datagen: {generator: geothermal_2d_fd, grid: [32, 32], samples: 48}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "087"
     name: hydro_surge_tank_oscillation
@@ -1572,7 +1572,7 @@ models:
     reference: {kind: analytic, method: surge_tank_linear_limit}
     datagen: {generator: hydro_surge_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "088"
     name: supercapacitor_transmission_line
@@ -1590,7 +1590,7 @@ models:
     reference: {kind: analytic, method: rc_line_series}
     datagen: null
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   - id: "089"
     name: building_multizone_rc
@@ -1608,7 +1608,7 @@ models:
     reference: {kind: numeric, method: rk4_rc_building}
     datagen: {generator: building_rc_ode, steps: 50, samples: 16}
     export: {torchscript: true, onnx: unsupported}
-    status: planned
+    status: done
 
   - id: "090"
     name: transformer_hotspot_thermal
@@ -1626,7 +1626,7 @@ models:
     reference: {kind: analytic, method: iec_lumped_hotspot}
     datagen: {generator: transformer_thermal_operator, sensors: 16, samples: 64}
     export: {torchscript: true, onnx: expected}
-    status: planned
+    status: done
 
   # ==================== AEROSPACE, ORBITAL & GEOPHYSICAL (091-105) ====================
   - id: "091"
