@@ -1,0 +1,18 @@
+# sciml-nexus Progress Log
+
+| Phase | Scope | Status | Gate Result | Notes |
+| --- | --- | --- | --- | --- |
+| Phase 0 | Setup, SPEC.md, MANIFEST.yaml (120 rows), test_manifest.py | done | 3/3 passed | All 120 rows validated against SPEC B6 & B8 |
+| Phase 1 | core/ infrastructure + autodiff/scalers tests | pending | - | - |
+| Phase 2 | 7 architecture backbones + test_architectures.py | pending | - | - |
+| Phase 3 | 14 equation templates (T1-T14) + test_templates.py | pending | - | - |
+| Phase 4a | Fluid dynamics (001-015) | pending | - | - |
+| Phase 4b | Heat transfer and thermodynamics (016-030) | pending | - | - |
+| Phase 4c | Solid mechanics and acoustics (031-045) | pending | - | - |
+| Phase 4d | Electromagnetics and photonics (046-060) | pending | - | - |
+| Phase 4e | Chemical, bioprocess and reaction-diffusion (061-075) | pending | - | - |
+| Phase 4f | Energy, batteries and grid (076-090) | pending | - | - |
+| Phase 4g | Aerospace, orbital and geophysical (091-105) | pending | - | - |
+| Phase 4h | Quant finance and stochastic control (106-120) | pending | - | - |
+| Phase 5 | CLI & FastAPI server + tests | pending | - | - |
+| Phase 6 | Gate 2 convergence, REDUCTIONS.md, README.md, release audit | pending | - | - |
