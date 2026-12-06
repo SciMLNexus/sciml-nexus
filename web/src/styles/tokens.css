@@ -1,0 +1,61 @@
+/* sciml-nexus Design System Tokens (B10) */
+:root {
+  --bg: #FFF9F2;
+  --surface: #FFFFFF;
+  --surface-subtle: #FAF3EB;
+  --text: #2B2833;
+  --text-muted: #7A7585;
+  --primary: #8B7CFF;
+  --primary-ink: #FFFFFF;
+  --success: #6BCB9B;
+  --warning: #FFC970;
+  --error: #FF8A9B;
+  --border: rgba(43, 40, 51, 0.10);
+  --shadow-soft: 0 10px 28px rgba(43, 40, 51, 0.06);
+
+  --radius-card: 20px;
+  --radius-input: 14px;
+  --radius-pill: 9999px;
+
+  /* Domain pastel accents */
+  --domain-fluids: #9ADCFF;
+  --domain-heat: #FFB39A;
+  --domain-solids: #B7D9A8;
+  --domain-em: #CDB8FF;
+  --domain-chemistry: #9AE6D0;
+  --domain-energy: #FFE08A;
+  --domain-aerospace: #A9B8FF;
+  --domain-finance: #FFB8D2;
+}
+
+[data-theme="dark"] {
+  --bg: #1B1A22;
+  --surface: #25242E;
+  --surface-subtle: #2E2C38;
+  --text: #F3EFF8;
+  --text-muted: #A39FB0;
+  --primary: #A89CFF;
+  --primary-ink: #1B1A22;
+  --success: #7DDBAB;
+  --warning: #FFD28A;
+  --error: #FF9FAD;
+  --border: rgba(243, 239, 248, 0.12);
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes nexi-bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nexi-float {
+    animation: nexi-bounce 3s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexi-float {
+    animation: none;
+  }
+}

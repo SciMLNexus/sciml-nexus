@@ -54,6 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def _lifespan(application: FastAPI):
         nonlocal worker_thread
+        torch.set_num_threads(int(os.environ.get("SCIML_TORCH_THREADS", "1")))
         ckpt_dir = Path(getattr(application.state, "ckpt_dir", cfg.ckpt_dir))
         existing_cache = getattr(application.state, "model_cache", None)
         if not isinstance(existing_cache, ModelCache) or existing_cache.ckpt_dir != ckpt_dir:

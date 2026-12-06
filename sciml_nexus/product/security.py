@@ -188,35 +188,61 @@ def require_role(allowed_roles: set[str], required_scope: str | None = None) -> 
     return _dep
 
 
-class BodySizeLimitMiddleware(BaseHTTPMiddleware):
-    """Reject oversized HTTP bodies early with 413 before JSON parsing."""
+class BodySizeLimitMiddleware:
+    """Pure ASGI middleware rejecting oversized HTTP bodies early with 413."""
 
     def __init__(self, app: Any, max_bytes: int):
-        super().__init__(app)
+        self.app = app
         self.max_bytes = max_bytes
 
-    async def dispatch(self, request: Request, call_next: Any) -> Response:
-        cl = request.headers.get("content-length")
-        if cl is not None and cl.isdigit() and int(cl) > self.max_bytes:
-            rid = getattr(request.state, "request_id", str(uuid.uuid4()))
-            return Response(
-                content=json.dumps(
-                    {"error": {"code": "PAYLOAD_TOO_LARGE", "message": f"Body exceeds {self.max_bytes} bytes", "request_id": rid}}
-                ),
-                status_code=413,
-                media_type="application/json",
-            )
-        body = await request.body()
-        if len(body) > self.max_bytes:
-            rid = getattr(request.state, "request_id", str(uuid.uuid4()))
-            return Response(
-                content=json.dumps(
-                    {"error": {"code": "PAYLOAD_TOO_LARGE", "message": f"Body exceeds {self.max_bytes} bytes", "request_id": rid}}
-                ),
-                status_code=413,
-                media_type="application/json",
-            )
-        return await call_next(request)
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        headers = dict(scope.get("headers", []))
+        cl_raw = headers.get(b"content-length")
+        if cl_raw is not None and cl_raw.isdigit() and int(cl_raw) > self.max_bytes:
+            rid = uuid.uuid4().hex
+            payload = json.dumps(
+                {"error": {"code": "PAYLOAD_TOO_LARGE", "message": f"Body exceeds {self.max_bytes} bytes", "request_id": rid}}
+            ).encode("utf-8")
+            await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json")]})
+            await send({"type": "http.response.body", "body": payload})
+            return
+
+        total = 0
+        chunks: list[bytes] = []
+        more = True
+        while more:
+            message = await receive()
+            if message["type"] == "http.request":
+                chunk = message.get("body", b"")
+                total += len(chunk)
+                if total > self.max_bytes:
+                    rid = uuid.uuid4().hex
+                    payload = json.dumps(
+                        {"error": {"code": "PAYLOAD_TOO_LARGE", "message": f"Body exceeds {self.max_bytes} bytes", "request_id": rid}}
+                    ).encode("utf-8")
+                    await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json")]})
+                    await send({"type": "http.response.body", "body": payload})
+                    return
+                chunks.append(chunk)
+                more = message.get("more_body", False)
+            else:
+                more = False
+
+        buffered = b"".join(chunks)
+        sent = False
+
+        async def _replay_receive() -> dict[str, Any]:
+            nonlocal sent
+            if not sent:
+                sent = True
+                return {"type": "http.request", "body": buffered, "more_body": False}
+            return {"type": "http.disconnect"}
+
+        await self.app(scope, _replay_receive, send)
 
 
 class RequestContextAndSecurityMiddleware(BaseHTTPMiddleware):
