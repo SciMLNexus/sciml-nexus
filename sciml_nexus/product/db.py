@@ -390,11 +390,12 @@ class TenantDAL:
 
     def delete_tenant_operational_data(self) -> dict[str, int]:
         """Honor customer delete-on-request policy for jobs and webhook payloads."""
-        jobs_del = self.session.execute(delete(Job).where(Job.org_id == self.org_id)).rowcount or 0
-        wh_del = (
-            self.session.execute(delete(WebhookDelivery).where(WebhookDelivery.org_id == self.org_id)).rowcount or 0
-        )
-        return {"deleted_jobs": int(jobs_del), "deleted_webhook_deliveries": int(wh_del)}
+        jobs_res: Any = self.session.execute(delete(Job).where(Job.org_id == self.org_id))
+        wh_res: Any = self.session.execute(delete(WebhookDelivery).where(WebhookDelivery.org_id == self.org_id))
+        return {
+            "deleted_jobs": int(getattr(jobs_res, "rowcount", 0) or 0),
+            "deleted_webhook_deliveries": int(getattr(wh_res, "rowcount", 0) or 0),
+        }
 
 
 DEMO_API_KEY = "sciml_demo_local_dev_key_do_not_use_in_prod"

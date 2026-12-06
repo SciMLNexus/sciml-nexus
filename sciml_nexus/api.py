@@ -21,6 +21,7 @@ from sciml_nexus import registry
 from sciml_nexus.core.runtime import ModelCache, parse_hot_set_env
 from sciml_nexus.product.config import Settings, load_settings
 from sciml_nexus.product.db import build_engine, init_db, seed_demo_data
+from sciml_nexus.product.license import verify_license_file
 from sciml_nexus.product.security import (
     ApiError,
     BodySizeLimitMiddleware,
@@ -53,8 +54,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def _lifespan(application: FastAPI):
         nonlocal worker_thread
         ckpt_dir = Path(getattr(application.state, "ckpt_dir", cfg.ckpt_dir))
-        cache: ModelCache = getattr(application.state, "model_cache", None)
-        if cache is None or cache.ckpt_dir != ckpt_dir:
+        existing_cache = getattr(application.state, "model_cache", None)
+        if not isinstance(existing_cache, ModelCache) or existing_cache.ckpt_dir != ckpt_dir:
             cache = ModelCache(
                 ckpt_dir=ckpt_dir,
                 max_models=cfg.model_cache_size,
@@ -63,6 +64,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 strict_hash=cfg.strict_checkpoint_hash,
             )
             application.state.model_cache = cache
+        else:
+            cache = existing_cache
         if cfg.preload_on_startup:
             cache.preload(parse_hot_set_env())
         if cfg.embedded_worker and os.environ.get("SCIML_DISABLE_EMBEDDED_WORKER_FOR_TESTS", "0") != "1":
@@ -83,6 +86,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.engine = engine
     application.state.session_factory = session_factory
     application.state.ckpt_dir = cfg.ckpt_dir
+    application.state.license_status = verify_license_file(cfg.license_file, cfg.secret_key)
     application.state.rate_limiter = TokenBucketLimiter(rate_per_minute=cfg.rate_limit_rpm)
     application.state.infer_semaphore = threading.BoundedSemaphore(cfg.max_concurrent_infer)
     application.state.model_cache = ModelCache(

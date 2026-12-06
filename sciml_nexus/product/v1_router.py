@@ -20,6 +20,7 @@ from sciml_nexus import registry
 from sciml_nexus.core.runtime import ModelCache
 from sciml_nexus.product.config import Settings, get_settings
 from sciml_nexus.product.db import ModelOverride, Organization, TenantDAL, User, utcnow
+from sciml_nexus.product.license import LicenseStatus, verify_license_file
 from sciml_nexus.product.schemas import (
     ApiKeyCreateRequest,
     JobCreateRequest,
@@ -117,6 +118,31 @@ def version() -> dict[str, Any]:
         "git_commit": _git_commit(),
         "model_count": len(registry.load_manifest()),
     }
+
+
+@v1_router.get("/license")
+def license_status_v1(request: Request) -> dict[str, Any]:
+    lic: LicenseStatus = getattr(request.app.state, "license_status", verify_license_file(None, ""))
+    return {
+        "configured": lic.configured,
+        "valid": lic.valid,
+        "mode": lic.mode,
+        "org": lic.org,
+        "expires_at": lic.expires_at,
+        "allowed_models": lic.allowed_models,
+        "seat_count": lic.seat_count,
+        "warning": lic.warning,
+    }
+
+
+def _ensure_license_writable(request: Request) -> None:
+    lic: LicenseStatus | None = getattr(request.app.state, "license_status", None)
+    if lic is not None and lic.configured and lic.mode == "read_only":
+        raise ApiError(
+            402,
+            "LICENSE_READ_ONLY",
+            lic.warning or "Self-hosted license expired or invalid; mutations disabled in read-only mode",
+        )
 
 
 @v1_router.post("/auth/oidc/login")
@@ -442,6 +468,7 @@ def create_job_v1(
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
     principal: Principal = Depends(require_role({"owner", "admin", "member"}, required_scope="jobs")),
 ) -> dict[str, Any]:
+    _ensure_license_writable(request)
     spec, _, _ = _check_model_available(request, body.model_id)
     idem = idempotency_key or body.idempotency_key
     settings: Settings = getattr(request.app.state, "settings", get_settings())
@@ -583,6 +610,7 @@ def create_key_v1(
     body: ApiKeyCreateRequest,
     principal: Principal = Depends(require_role({"owner", "admin", "member"})),
 ) -> dict[str, Any]:
+    _ensure_license_writable(request)
     settings: Settings = getattr(request.app.state, "settings", get_settings())
     with request.app.state.session_factory() as db:
         dal = TenantDAL(db, principal.org_id)

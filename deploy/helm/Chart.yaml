@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sciml-nexus
+description: Single-unit deployment chart for sciml-nexus (serve + worker + migrate)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

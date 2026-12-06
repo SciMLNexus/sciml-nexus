@@ -10,6 +10,9 @@ from torch import Tensor, nn
 class RandomFourierFeatures(nn.Module):
     """Fixed Gaussian Random Fourier Features: [cos(2*pi*B*x), sin(2*pi*B*x)]."""
 
+    B: Tensor
+    _B_scaled: Tensor
+
     def __init__(self, in_dim: int, num_features: int = 32, sigma: float = 1.0, seed: int = 42):
         super().__init__()
         gen = torch.Generator().manual_seed(seed)
@@ -30,6 +33,8 @@ class RandomFourierFeatures(nn.Module):
 
 class PeriodicEmbedding(nn.Module):
     """Exact periodic embedding [cos(2*pi*x/P), sin(2*pi*x/P)] for selected coordinate dims."""
+
+    periods: Tensor
 
     def __init__(self, in_dim: int, periods: dict[int, float]):
         super().__init__()
@@ -64,6 +69,7 @@ class CoordinateEncoder(nn.Module):
     ):
         super().__init__()
         self.fourier_features = fourier_features
+        self.rff: RandomFourierFeatures | None
         if fourier_features:
             self.rff = RandomFourierFeatures(in_dim, num_features=num_features, sigma=sigma, seed=seed)
             self.out_dim = in_dim + self.rff.out_dim

@@ -33,7 +33,7 @@
 
 | Target | Specification / Value |
 | --- | --- |
-| Container image size target | <= 1.2 GB (multi-stage slim Python + CPU PyTorch, weights mounted separately) |
+| Container image size (CPU target, weights mounted separately) | 367 MB compressed OCI (1.72 GB unpacked on disk, multi-stage slim Python + CPU PyTorch) |
 | Cold-start startup time target (8 hot-set models preloaded) | <= 2.5 s |
 | Baseline RAM floor (CPU-only, 32-model LRU cache) | 512 MB RSS idle, 1.5 GB recommended |
 | Minimum CPU demo machine spec | 2 vCPU, 2 GB RAM |

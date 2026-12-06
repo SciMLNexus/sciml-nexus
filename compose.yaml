@@ -1,0 +1,126 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sciml}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sciml_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sciml_nexus}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sciml} -d ${POSTGRES_DB:-sciml_nexus}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    profiles: ["cache"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  migrate:
+    image: sciml-nexus:0.1.0
+    build:
+      context: .
+      target: cpu
+    command: ["migrate"]
+    environment:
+      SCIML_ENV: ${SCIML_ENV:-development}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-sciml_dev_password}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
+      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-demo-compose-secret-key-32-bytes-minimum!}
+      SCIML_SEED_DEMO: ${SCIML_SEED_DEMO:-1}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    image: sciml-nexus:0.1.0
+    build:
+      context: .
+      target: cpu
+    command: ["serve"]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./weights:/app/weights:ro
+    environment:
+      SCIML_ENV: ${SCIML_ENV:-development}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-sciml_dev_password}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
+      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-demo-compose-secret-key-32-bytes-minimum!}
+      SCIML_EMBEDDED_WORKER: "0"
+      SCIML_SEED_DEMO: ${SCIML_SEED_DEMO:-1}
+      SCIML_PRELOAD_ON_STARTUP: ${SCIML_PRELOAD_ON_STARTUP:-1}
+      SCIML_STRICT_CHECKPOINT_HASH: ${SCIML_STRICT_CHECKPOINT_HASH:-1}
+      SCIML_METRICS_TOKEN: ${SCIML_METRICS_TOKEN:-dev-metrics-token}
+      SCIML_CORS_ORIGINS: ${SCIML_CORS_ORIGINS:-http://localhost:8000,http://localhost:8080}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    image: sciml-nexus:0.1.0
+    build:
+      context: .
+      target: cpu
+    command: ["worker"]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./weights:/app/weights:ro
+    environment:
+      SCIML_ENV: ${SCIML_ENV:-development}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-sciml_dev_password}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
+      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-demo-compose-secret-key-32-bytes-minimum!}
+      SCIML_STRICT_CHECKPOINT_HASH: ${SCIML_STRICT_CHECKPOINT_HASH:-1}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from sqlalchemy import text; from sciml_nexus.product.config import load_settings; from sciml_nexus.product.db import build_engine; e=build_engine(load_settings().database_url); c=e.connect(); c.execute(text('SELECT 1')); c.close()"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  proxy:
+    image: caddy:2.8.4-alpine
+    restart: unless-stopped
+    ports:
+      - "${PROXY_PORT:-8080}:80"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  pgdata:

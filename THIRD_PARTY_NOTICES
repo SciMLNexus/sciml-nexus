@@ -1,0 +1,26 @@
+# sciml-nexus Third-Party Software Notices
+
+`sciml-nexus` incorporates the following open-source Python packages (verified from installed package metadata):
+
+| Package | Version | License |
+| --- | --- | --- |
+| PyTorch (`torch`) | 2.12.1 | BSD-3-Clause |
+| FastAPI (`fastapi`) | 0.139.2 | MIT |
+| Uvicorn (`uvicorn`) | 0.49.0 | BSD-3-Clause |
+| Pydantic (`pydantic`) | 2.10.3 | MIT |
+| SQLAlchemy (`sqlalchemy`) | 2.1.10 | MIT |
+| Alembic (`alembic`) | 1.20.1 | MIT |
+| psycopg2-binary | 2.9.12 | LGPL with exceptions |
+| prometheus-client | 0.22.1 | Apache-2.0 AND BSD-2-Clause |
+| httpx | 0.28.1 | BSD-3-Clause |
+| PyJWT | 2.13.0 | MIT |
+| cryptography | 49.0.0 | Apache-2.0 OR BSD-3-Clause |
+| NumPy (`numpy`) | 2.2.6 | BSD-3-Clause (NumPy Developers) |
+| SciPy (`scipy`) | 1.13.1 | BSD-3-Clause (SciPy Developers) |
+| PyYAML (`pyyaml`) | 6.0.2 | MIT |
+| Typer (`typer`) | 0.26.8 | MIT |
+
+Container & runtime components in `compose.yaml`:
+- PostgreSQL 16 (`postgres:16.6-alpine`): PostgreSQL License
+- Redis 7 (`redis:7.4-alpine`): RSALv2 / SSPLv1 (optional caching profile)
+- Caddy 2 (`caddy:2.8-alpine`): Apache-2.0

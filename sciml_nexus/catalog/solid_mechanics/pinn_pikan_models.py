@@ -12,7 +12,6 @@ from torch import Tensor
 
 from sciml_nexus.core import autodiff as ad
 from sciml_nexus.core.base_problem import PhysicsProblem, ProblemSpec
-from sciml_nexus.core.datagen import solve_ode_rk4
 from sciml_nexus.registry import register_problem
 from sciml_nexus.templates.t05_poisson_helmholtz import PoissonHelmholtzProblem
 from sciml_nexus.templates.t06_wave_maxwell import WaveTelegraphProblem

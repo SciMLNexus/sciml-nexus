@@ -5,13 +5,11 @@ from __future__ import annotations
 import math
 from typing import Callable
 
-import numpy as np
 import torch
 from torch import Tensor
 
 from sciml_nexus.core import autodiff as ad
 from sciml_nexus.core.base_problem import PhysicsProblem, ProblemSpec
-from sciml_nexus.core.datagen import solve_ode_rk4
 from sciml_nexus.registry import register_problem
 from sciml_nexus.templates.t01_conservation import ConservationADRProblem
 from sciml_nexus.templates.t03_euler import CompressibleEuler1DProblem

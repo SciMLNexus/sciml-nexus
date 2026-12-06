@@ -5,7 +5,6 @@ from __future__ import annotations
 import math
 from typing import Any, Callable
 
-import numpy as np
 import torch
 from torch import Tensor
 

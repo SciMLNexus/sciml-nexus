@@ -1,0 +1,26 @@
+image:
+  repository: ghcr.io/sciml-nexus/sciml-nexus
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+workerReplicas: 1
+
+env:
+  SCIML_ENV: production
+  SCIML_MODEL_CACHE_SIZE: "32"
+  SCIML_PRELOAD_ON_STARTUP: "1"
+  SCIML_EMBEDDED_WORKER: "0"
+  SCIML_STRICT_CHECKPOINT_HASH: "1"
+
+resources:
+  requests:
+    cpu: "1"
+    memory: "1Gi"
+  limits:
+    cpu: "2"
+    memory: "2Gi"
+
+service:
+  type: ClusterIP
+  port: 80

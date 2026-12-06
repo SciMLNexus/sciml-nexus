@@ -1,0 +1,1 @@
+# Keep web/ present before Phase 6 UI build so Dockerfile multi-stage build stays valid across phases.

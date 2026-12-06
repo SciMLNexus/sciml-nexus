@@ -63,7 +63,7 @@ class CachedModelEntry:
 
 
 def _compile_runner(
-    model: torch.nn.Module,
+    model: Any,
     model_id: str,
     exported_dir: Path | None = None,
     prefer_runtime: str = "auto",

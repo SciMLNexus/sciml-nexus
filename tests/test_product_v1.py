@@ -246,7 +246,6 @@ def test_rate_limit_kill_switch_oidc_and_data_delete(isolated_env) -> None:
 def test_async_worker_webhooks_crash_recovery_and_sdk(isolated_env, monkeypatch) -> None:
     app = isolated_env["app"]
     c: TestClient = isolated_env["client"]
-    h_a = {"X-API-Key": isolated_env["key_a"]}
 
     captured_webhooks = []
 

@@ -47,7 +47,7 @@ class TrainHistory:
 class Trainer:
     """Unified trainer for all 7 SciML backbones."""
 
-    def __init__(self, model: nn.Module, problem: Any, config: TrainConfig | None = None):
+    def __init__(self, model: Any, problem: Any, config: TrainConfig | None = None):
         self.model = model
         self.problem = problem
         self.config = config or TrainConfig()
@@ -73,7 +73,7 @@ class Trainer:
         best_state = copy.deepcopy(self.model.state_dict())
         no_improve = 0
 
-        for step in range(self.config.steps):
+        for _step in range(self.config.steps):
             optimizer.zero_grad(set_to_none=True)
             loss, terms = self.model.compute_loss(self.problem, batch)
 

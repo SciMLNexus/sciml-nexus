@@ -51,7 +51,7 @@ class SelfAdaptiveWeights(nn.Module):
     def __init__(self, names: list[str], init_weight: float = 1.0):
         super().__init__()
         self.names = list(names)
-        init_raw = torch.log(torch.expm1(torch.tensor(float(init_weight))))
+        init_raw = float(torch.log(torch.expm1(torch.tensor(float(init_weight)))).item())
         self.raw_weights = nn.Parameter(torch.full((len(self.names),), init_raw))
 
     def forward(self, losses: dict[str, Tensor]) -> Tensor:

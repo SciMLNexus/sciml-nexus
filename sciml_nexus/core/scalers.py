@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
+from typing import cast
 
 import torch
 from torch import Tensor, nn
@@ -10,6 +11,11 @@ from torch import Tensor, nn
 
 class AffineScaler(nn.Module):
     """Affine mapping x_hat = (x - offset) / scale with exact chain-rule helpers."""
+
+    offset: Tensor
+    scale: Tensor
+    _offset_f32: Tensor
+    _scale_f32: Tensor
 
     def __init__(self, offset: Tensor | list[float], scale: Tensor | list[float]):
         super().__init__()
@@ -96,7 +102,7 @@ class ScaledModelWrapper(nn.Module):
 
     def forward(self, x: Tensor) -> Tensor:
         x_hat = self.in_scaler.encode(x)
-        y_hat = self._callable(x_hat)
+        y_hat = cast(Tensor, self._callable(x_hat))
         if self.out_scaler is not None:
             return self.out_scaler.decode(y_hat)
         return y_hat
