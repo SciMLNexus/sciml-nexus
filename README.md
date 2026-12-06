@@ -1,51 +1,51 @@
 # sciml-nexus
 
-A PyTorch Scientific Machine Learning (SciML) framework separating **7 architecture backbones** and **14 reusable equation templates** from **120 declarative physics problems**, exposed via Python SDK, Typer CLI, and FastAPI.
+A hardened, observable, single-unit SciML platform combining **7 architecture backbones**, **14 equation templates**, and **120 validated physics problems** with a versioned FastAPI `/v1` product API, multi-tenant Postgres worker, metered billing, typed Python SDK, and the minimalist **Nexi** React Studio UI.
 
 ## Architecture Overview
 
-- **7 Backbones:** `PINNMLP` (`pinn`, `pinn_hard`, `pinn_causal`, `pinn_inverse`), `FNOBackbone` (`fno1d`, `fno2d`), `DeepONetBackbone` (`deeponet`, `pi_deeponet`), `UDENeuralODEBackbone` (`ude`, `neural_ode`), `MeshGraphNetBackbone` (`mgn`, pure PyTorch `index_add_`, no `torch-geometric`), `PIKANBackbone` (`pikan`), and `TransolverBackbone` (`transolver`).
-- **14 Equation Templates (`T1`–`T14`):** Conservation/ADR, Incompressible NS 2D, Compressible Euler 1D, Heat/Diffusion, Poisson/Helmholtz, Wave/Maxwell, Elasticity/Beams, Schrödinger, Black-Scholes, HJB Control, Fokker-Planck, Mechanistic ODE/UDE, Mesh-Graph Physics, and Operator Datasets.
-- **Single Source of Truth:** `sciml_nexus/manifest/MANIFEST.yaml`.
+- **Modular Monolith (One Codebase, One Image, Three Roles):** `serve` (API + static UI), `worker` (async Postgres jobs + signed webhooks), and `migrate` (Alembic migrations).
+- **7 Backbones:** `PINNMLP` (`pinn`, `pinn_hard`, `pinn_causal`, `pinn_inverse`), `FNOBackbone` (`fno1d`, `fno2d`), `DeepONetBackbone` (`deeponet`, `pi_deeponet`), `UDENeuralODEBackbone` (`ude`, `neural_ode`), `MeshGraphNetBackbone` (`mgn`), `PIKANBackbone` (`pikan`), and `TransolverBackbone` (`transolver`).
+- **14 Equation Templates (`T1`–`T14`) & 120 Models:** Validated with golden regression outputs (`golden/*.npz`), model cards (`modelcards/*.md`), validation JSONs (`validation/*.json`), and `release_status` (`51 production`, `69 preview`) in [`MANIFEST.yaml`](sciml_nexus/manifest/MANIFEST.yaml).
 
-## Install
+## Measured Runtime Targets (CPU Reference)
+
+| Metric | Measured / Target |
+| --- | --- |
+| Container Image Size (`sciml-nexus:0.1.0`, CPU, weights mounted external) | **367 MB** OCI content size (`1.72 GB` unpacked on disk) |
+| Cold-Start Target (8 hot-set models preloaded) | **<= 2.5 s** (`perf/REPORT.md`) |
+| Memory Floor (CPU-only, 32-model LRU cache) | **512 MB** RSS idle · **1.5 GB** recommended |
+| Minimum Machine Spec (CPU Demo Stack) | **2 vCPU, 2 GB RAM** |
+| Cached Inference Speedups | Up to **45.75x** (`neural_ode`), **17.56x** (`pikan`), **16.94x** (`ude`) via `torch.inference_mode()` + cached buffers + frozen TorchScript |
+
+## Single-Command Product Quickstart (`docker compose up`)
+
+```bash
+docker compose up -d --wait
+```
+- **Nexi Web Studio UI:** `http://localhost:8080`
+- **Versioned `/v1` API & Readiness:** `http://localhost:8080/v1/health/ready`
+- **Demo API Key (seeded when `SCIML_SEED_DEMO=1`):** `sciml_demo_local_dev_key_do_not_use_in_prod`
+
+## Local Development & SDK
 
 ```bash
 pip install -e ".[dev]"
-# Optional extras (torchdiffeq, onnx, onnxruntime):
-pip install -e ".[dev,extras]"
-```
-
-## 5-Minute Quickstart
-
-### Python SDK
-```python
-from sciml_nexus import registry
-from sciml_nexus.core.trainer import Trainer, TrainConfig
-
-problem, model = registry.get("001")  # Viscous Burgers 1D
-history = Trainer(model, problem, TrainConfig(steps=200, lr=3e-3)).fit()
-print(f"Final loss: {history.best_loss:.4e}")
-```
-
-### CLI
-```bash
-sciml list --domain fluid_dynamics
-sciml info 001
-sciml train 001 --steps 100 --out checkpoints
-sciml eval 001 --ckpt checkpoints/001.pt
-sciml export 001 --ckpt checkpoints/001.pt --format torchscript
-sciml serve --port 8000
-```
-
-### Verification Gates
-```bash
-# Gate 1 (all 120 models) + Gate 3 (autodiff, scalers, CLI, API)
 pytest -v
-
-# Gate 2 (Tier A convergence benchmark -> convergence_report.json)
-python -m sciml_nexus.convergence
 ```
+
+See [docs/API.md](docs/API.md) for `/v1` endpoints & `sciml-nexus-client` SDK usage.
+
+## Product Documentation
+
+- [Product API & SDK Guide](docs/API.md)
+- [Deployment Guide (`compose`, Helm, Terraform)](docs/DEPLOY.md)
+- [Operations Runbook](docs/RUNBOOK.md)
+- [Service Level Objectives (SLOs)](docs/SLO.md)
+- [Security Architecture](docs/SECURITY.md) · [One-Page Security Questionnaire](docs/SECURITY_QUESTIONNAIRE.md)
+- [Customer Data Policy](docs/DATA_POLICY.md)
+- [Performance Report](perf/REPORT.md) · [Load & Failure Drills](perf/LOAD.md)
+- [Launch Readiness Audit](LAUNCH_CHECKLIST.md) · [Changelog](CHANGELOG.md) · [Third-Party Notices](THIRD_PARTY_NOTICES)
 
 ## Catalog of All 120 Models
 
