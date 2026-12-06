@@ -13,4 +13,11 @@ outputs/
 *.pt
 *.pth
 *.onnx
+*.db
+*.sqlite*
+.env
+.ruff_cache/
+.mypy_cache/
+web/node_modules/
+web/dist/
 .DS_Store
