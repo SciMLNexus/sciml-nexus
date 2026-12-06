@@ -1,0 +1,36 @@
+# Config-driven subscription plans, quotas, and metered overage pricing (B11)
+free_tier_limits:
+  daily_ip_unit_limit: 5000
+  require_verified_email: true
+
+plans:
+  - id: free
+    name: Free Sandbox
+    monthly_usd: 0.0
+    included_units: 10000
+    overage_per_1k_usd: 0.0
+    hard_cap: true
+    features:
+      - "10,000 monthly prediction units"
+      - "All preview & production models"
+      - "Community rate limits & verified-email guard"
+  - id: pro
+    name: Pro Studio
+    monthly_usd: 49.0
+    included_units: 250000
+    overage_per_1k_usd: 0.25
+    hard_cap: false
+    features:
+      - "250,000 monthly units + metered overage ($0.25 / 1k)"
+      - "Async PostgreSQL batch jobs & signed webhooks"
+      - "Audit log CSV/JSON export"
+  - id: enterprise
+    name: Enterprise
+    monthly_usd: 499.0
+    included_units: 5000000
+    overage_per_1k_usd: 0.10
+    hard_cap: false
+    features:
+      - "5,000,000 monthly units + $0.10 / 1k overage"
+      - "Self-hosted signed license & SAML SSO"
+      - "Dedicated SLO & compliance reporting"

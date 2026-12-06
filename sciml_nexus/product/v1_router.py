@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from sciml_nexus import registry
 from sciml_nexus.core.runtime import ModelCache
+from sciml_nexus.product.billing import enforce_free_tier_guards
 from sciml_nexus.product.config import Settings, get_settings
 from sciml_nexus.product.db import ModelOverride, Organization, TenantDAL, User, utcnow
 from sciml_nexus.product.license import LicenseStatus, verify_license_file
@@ -343,6 +344,10 @@ def predict_v1(
 ) -> dict[str, Any]:
     settings: Settings = getattr(request.app.state, "settings", get_settings())
     spec, val, eff_rel = _check_model_available(request, model_id)
+    client_ip = request.client.host if request.client else None
+    with request.app.state.session_factory() as db:
+        org_pre = TenantDAL(db, principal.org_id).get_org()
+        enforce_free_tier_guards(db, org_pre, principal.actor_id, len(body.points), client_ip)
     sem = request.app.state.infer_semaphore
     if not sem.acquire(blocking=False):
         raise ApiError(503, "SERVER_BUSY", "Inference concurrency capacity reached; retry shortly", headers={"Retry-After": "2"})
@@ -418,6 +423,10 @@ def residual_v1(
 ) -> dict[str, Any]:
     settings: Settings = getattr(request.app.state, "settings", get_settings())
     spec, val, eff_rel = _check_model_available(request, model_id)
+    client_ip = request.client.host if request.client else None
+    with request.app.state.session_factory() as db:
+        org_pre = TenantDAL(db, principal.org_id).get_org()
+        enforce_free_tier_guards(db, org_pre, principal.actor_id, len(body.points), client_ip)
     sem = request.app.state.infer_semaphore
     if not sem.acquire(blocking=False):
         raise ApiError(503, "SERVER_BUSY", "Inference concurrency capacity reached; retry shortly", headers={"Retry-After": "2"})

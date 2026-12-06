@@ -19,6 +19,7 @@ from pydantic import BaseModel
 
 from sciml_nexus import registry
 from sciml_nexus.core.runtime import ModelCache, parse_hot_set_env
+from sciml_nexus.product.billing import billing_router
 from sciml_nexus.product.config import Settings, load_settings
 from sciml_nexus.product.db import build_engine, init_db, seed_demo_data
 from sciml_nexus.product.license import verify_license_file
@@ -159,6 +160,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     application.include_router(v1_router)
+    application.include_router(billing_router)
     application.include_router(metrics_router)
 
     # Legacy compatibility routes preserved for CLI/Phase-1/Phase-2 tests

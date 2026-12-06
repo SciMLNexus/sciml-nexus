@@ -44,6 +44,9 @@ sciml = "sciml_nexus.cli:app"
 [tool.setuptools.packages.find]
 include = ["sciml_nexus*"]
 
+[tool.setuptools.package-data]
+sciml_nexus = ["manifest/*.yaml", "product/*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
