@@ -1,0 +1,18 @@
+{
+  "model_id": "114",
+  "name": "ou_spread_density",
+  "domain": "quant_finance",
+  "backbone": "pikan",
+  "template": "T11",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 1.021855,
+  "residual_norm": 0.6561532,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "b34ecb5f5dcc333fc78088b4b1602e1b0123ee527971b03e829bf6c2592e1a76"
+}

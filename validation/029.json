@@ -1,0 +1,18 @@
+{
+  "model_id": "029",
+  "name": "telegraph_hyperbolic_heat",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T6",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.129099,
+  "residual_norm": 0.30888221,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "4a59522709fffe036e0515cd92cf2aca4e47e56d3f239ad754a073c15644519b"
+}

@@ -1,0 +1,12 @@
+# sciml-nexus Productization Progress Log
+
+| Phase | Scope | Status | Gate Result | Notes |
+| --- | --- | --- | --- | --- |
+| Phase 1 | Correctness freeze (B1): validation JSONs, model cards, golden outputs, release_status | done | 125/125 pytest pass (`51 production`, `69 preview`, `0 hidden`) | All 120 validation JSONs, model cards, golden NPZs, checkpoints, and `weights/bundle.json` verified |
+| Phase 2 | Performance optimization (B2): baseline, inference_mode, ONNX/TS, LRU cache, perf/REPORT.md | pending | - | - |
+| Phase 3 | Product API & Security (B3-B4): /v1 endpoints, auth, org_id isolation, rate limits, audit log | pending | - | - |
+| Phase 4 | Supply chain & Packaging (B5-B6): lockfiles, Dockerfile, compose.yaml, weights bundle, SBOM | pending | - | - |
+| Phase 5 | Observability & Reliability (B7-B8): JSON logs, Prometheus /metrics, runbook, load & drills | pending | - | - |
+| Phase 6 | Minimalist UI (B10): tokens.css, Nexi mascot, 6 React screens, Playwright e2e | pending | - | - |
+| Phase 7 | Billing & Metering (B11): usage events, plans config, Stripe sandbox webhooks, reconciliation | pending | - | - |
+| Phase 8 | CI/CD, Docs & Launch Audit (B9, B12, B13): GitHub Actions, full docs, LAUNCH_CHECKLIST.md | pending | - | - |

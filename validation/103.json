@@ -1,0 +1,18 @@
+{
+  "model_id": "103",
+  "name": "shallow_ice_approximation",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.053573,
+  "residual_norm": 0.11864971,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "f8caf89b00a9e3e7060d4854e582e296d3bbfaec9767dcd1ff4ded6aee5d6abf"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "050",
+  "name": "schrodinger_harmonic_oscillator",
+  "domain": "electromagnetics",
+  "backbone": "pikan",
+  "template": "T8",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.000178,
+  "residual_norm": 0.00189802,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "d3863156ab542c6b0565fbbbddea94dbe387b0a8ac0423b51d2746e6eff04e0d"
+}

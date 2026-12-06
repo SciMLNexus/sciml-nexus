@@ -1,0 +1,18 @@
+{
+  "model_id": "074",
+  "name": "packed_bed_breakthrough",
+  "domain": "chemical_bio",
+  "backbone": "deeponet",
+  "template": "T14",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.06,
+  "rel_l2": 0.079832,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "094b7287eadfebb3f5091a433e40ebf311e28ad43f1136859dd190e673c34b56"
+}

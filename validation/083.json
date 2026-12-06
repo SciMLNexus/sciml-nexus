@@ -1,0 +1,18 @@
+{
+  "model_id": "083",
+  "name": "solar_pv_drift_diffusion",
+  "domain": "energy_grid",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.255567,
+  "residual_norm": 0.10848575,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "23b4349ea76dd6e4d3bad4ee276ca468c90a7041974e3685792739bfee2dd310"
+}

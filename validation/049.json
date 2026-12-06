@@ -1,0 +1,18 @@
+{
+  "model_id": "049",
+  "name": "photonic_crystal_scattering",
+  "domain": "electromagnetics",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.075514,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "8e8ba11974986b759e3387b43e2171a387694e1fa9bb1e8fb7ff5ad2bd048af4"
+}

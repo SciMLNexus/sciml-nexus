@@ -1,0 +1,18 @@
+{
+  "model_id": "058",
+  "name": "sine_gordon_josephson",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T6",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.158632,
+  "residual_norm": 0.02869743,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "21eba5e184f16ac7f13ac1d98e614d8f2e72c7bb3c85cdd8d7a19d32c2a658b3"
+}

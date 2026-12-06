@@ -1,0 +1,18 @@
+{
+  "model_id": "081",
+  "name": "ac_power_flow_bus_voltage",
+  "domain": "energy_grid",
+  "backbone": "mgn",
+  "template": "T13",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.026643,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "83a7019c01730074e33d7efb3d68ee1e5624c0aee92900091e815af3f0f19678"
+}

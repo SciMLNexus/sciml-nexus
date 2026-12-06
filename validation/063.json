@@ -1,0 +1,18 @@
+{
+  "model_id": "063",
+  "name": "fisher_kpp",
+  "domain": "chemical_bio",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.008177,
+  "residual_norm": 0.00680426,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "16fbd9ac0fb7fd712a806c68bcbc1bb56779dc804ed64a76b47e2536a448c8d9"
+}

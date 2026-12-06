@@ -1,0 +1,18 @@
+{
+  "model_id": "071",
+  "name": "seir_time_varying_beta",
+  "domain": "chemical_bio",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.004446,
+  "residual_norm": 0.00656245,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "0280d83aa2fb785840874fb1d26f8e45eda60aba7e08e98fd87645ca2930360b"
+}

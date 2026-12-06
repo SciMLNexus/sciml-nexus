@@ -47,6 +47,7 @@ class ProblemSpec(BaseModel):
     datagen: dict[str, Any] | None = None
     export: ExportSpec
     status: Literal["planned", "done", "reduced"] = "planned"
+    release_status: Literal["production", "preview", "hidden"] = "preview"
 
     @property
     def input_dim(self) -> int:

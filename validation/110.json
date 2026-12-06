@@ -1,0 +1,18 @@
+{
+  "model_id": "110",
+  "name": "dupire_local_vol",
+  "domain": "quant_finance",
+  "backbone": "pinn_inverse",
+  "template": "T9",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.285965,
+  "residual_norm": 0.50643897,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "60e0b420b4317c3a294301ac17b109d5bb503f8d76751707dfbcb83cd76d253d"
+}

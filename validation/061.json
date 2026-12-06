@@ -1,0 +1,18 @@
+{
+  "model_id": "061",
+  "name": "gray_scott_1d",
+  "domain": "chemical_bio",
+  "backbone": "fno1d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.005738,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "f3929d02e810b23fa8f9858c510023b4cbe7f494d825809cdda5b70d60f09209"
+}

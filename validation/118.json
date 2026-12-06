@@ -1,0 +1,18 @@
+{
+  "model_id": "118",
+  "name": "vasicek_cir_bond_pde",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T9",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.003322,
+  "residual_norm": 0.00302594,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "62bdd992f7ca6d823e5c1c42ace5155e55c49e417b98b32178bacd51260cfc96"
+}

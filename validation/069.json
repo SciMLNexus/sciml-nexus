@@ -1,0 +1,18 @@
+{
+  "model_id": "069",
+  "name": "belousov_zhabotinsky_oregonator",
+  "domain": "chemical_bio",
+  "backbone": "neural_ode",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.052041,
+  "residual_norm": 0.34148681,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "5c9baca6bed9caa45d152198c78833feb52376074f0fbb939c0c4a698e88602f"
+}

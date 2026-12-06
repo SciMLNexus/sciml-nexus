@@ -1,0 +1,18 @@
+{
+  "model_id": "001",
+  "name": "burgers_1d_viscous",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.287991,
+  "residual_norm": 0.01696963,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "27d2d959bce70d7ec21e47b4fe6004c4f65e8fba2f6ca81cf0911b3ae9a7127d"
+}

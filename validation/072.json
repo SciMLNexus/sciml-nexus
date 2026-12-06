@@ -1,0 +1,18 @@
+{
+  "model_id": "072",
+  "name": "lotka_volterra_closure",
+  "domain": "chemical_bio",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.331664,
+  "residual_norm": 1.64556718,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "5b1a69cb288ed1838357a0d7c6d03aa79697ca7d6dce5ad6d2e5ade4894fd37b"
+}

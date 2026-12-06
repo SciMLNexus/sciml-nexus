@@ -1,0 +1,18 @@
+{
+  "model_id": "084",
+  "name": "pem_fuel_cell_membrane",
+  "domain": "energy_grid",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.033818,
+  "residual_norm": 0.04692909,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "d4114642518b0ab96109a9606a2c7fe76938739de9f9ced7237255b2c053bfdb"
+}

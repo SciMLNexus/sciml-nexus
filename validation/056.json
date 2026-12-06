@@ -1,0 +1,18 @@
+{
+  "model_id": "056",
+  "name": "eikonal_traveltime",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.041628,
+  "residual_norm": 0.02865067,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "9a3129111a310391245e457c091bb924dd3865b450afca6760da9c17ffea2067"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "038",
+  "name": "elastic_waves_heterogeneous",
+  "domain": "solid_mechanics",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.735806,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T17:03:29Z",
+  "checkpoint_sha256": "0cc19ca02a639123f8cc3dd7f60bf262ff0b8df904ff0c535f6d304873320c63"
+}

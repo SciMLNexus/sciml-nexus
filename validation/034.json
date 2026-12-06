@@ -1,0 +1,18 @@
+{
+  "model_id": "034",
+  "name": "kirsch_plate_hole",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T7",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.011958,
+  "residual_norm": 0.00162088,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "219c130d90ddc9c8366b8af375e5233e87e5fb56f85dedd6990ae88a41040cff"
+}

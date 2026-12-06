@@ -1,0 +1,18 @@
+{
+  "model_id": "004",
+  "name": "cylinder_wake_vortex_shedding",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T2",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.15,
+  "rel_l2": 0.222956,
+  "residual_norm": 0.10405107,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "6788592bac2402b2b4dde977f036112f48dbbab731962b086e5c276721117859"
+}

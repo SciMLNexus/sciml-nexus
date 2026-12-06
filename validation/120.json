@@ -1,0 +1,18 @@
+{
+  "model_id": "120",
+  "name": "neural_sde_microstructure",
+  "domain": "quant_finance",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.000462,
+  "residual_norm": 0.01104435,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "399422fdc9dd44a32a67fd102cb31db060150ffac7f8b9fdc08b5604a2559b74"
+}

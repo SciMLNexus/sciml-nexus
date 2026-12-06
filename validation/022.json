@@ -1,0 +1,18 @@
+{
+  "model_id": "022",
+  "name": "cold_plate_conjugate_heat",
+  "domain": "heat_transfer",
+  "backbone": "mgn",
+  "template": "T13",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.697205,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "e38aa3b1e07be5e1477b7442ffe35729ab4b76cd7f8731b37ea0dbd6137c6817"
+}

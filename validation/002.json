@@ -1,0 +1,18 @@
+{
+  "model_id": "002",
+  "name": "burgers_1d_inviscid_shock",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn_causal",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.446571,
+  "residual_norm": 0.07111469,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "fdd2f81f1482c1dc1ff22442ca05a01ecee30fac5e15730df61c06d64e500599"
+}

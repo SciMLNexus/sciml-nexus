@@ -1,0 +1,18 @@
+{
+  "model_id": "037",
+  "name": "acoustic_helmholtz_scattering",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.797557,
+  "residual_norm": 1.38291955,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "9f8e9aa321094307b6b8bccb15682dd332459a7cdccd234ff38466101877cb8c"
+}

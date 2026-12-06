@@ -1,0 +1,18 @@
+{
+  "model_id": "031",
+  "name": "cantilever_euler_bernoulli",
+  "domain": "solid_mechanics",
+  "backbone": "pinn_hard",
+  "template": "T7",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.02,
+  "rel_l2": 0.000189,
+  "residual_norm": 0.00309927,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "2fbc76e1b287ffc48b6016fda7612a9499844a9a8a796c47a04b14d9303ab7b4"
+}

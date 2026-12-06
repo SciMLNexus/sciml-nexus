@@ -1,0 +1,18 @@
+{
+  "model_id": "043",
+  "name": "phase_field_brittle_fracture",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T7",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.993576,
+  "residual_norm": 0.00438168,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "a58797e8aaaf777953e21fccbf97db2cbaef9265a79c98b84af48f89754d85af"
+}

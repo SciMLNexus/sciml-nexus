@@ -1,0 +1,18 @@
+{
+  "model_id": "088",
+  "name": "supercapacitor_transmission_line",
+  "domain": "energy_grid",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.122849,
+  "residual_norm": 0.01658496,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "1f5563add53a3f8c9f704d131d9cdb3a36c775443e5fbb9803952417994ab5ff"
+}

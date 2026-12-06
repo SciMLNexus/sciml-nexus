@@ -1,0 +1,18 @@
+{
+  "model_id": "104",
+  "name": "buckley_leverett_co2",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.393669,
+  "residual_norm": 0.23330101,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "80a314bfb04424776a094fdf6f2f41db378bda68259c6f7924d05decfe7dea0b"
+}

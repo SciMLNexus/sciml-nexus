@@ -1,0 +1,18 @@
+{
+  "model_id": "107",
+  "name": "basket_option_2d",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T9",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.513814,
+  "residual_norm": 1.26357341,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "a0f2c8b8de441b81ed17b515a2f28198746b7ff0339a1b47d3a7dce1ea676d93"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "057",
+  "name": "inverse_permittivity_tomography",
+  "domain": "electromagnetics",
+  "backbone": "pinn_inverse",
+  "template": "T6",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.155537,
+  "residual_norm": 6.66749763,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "2ab1ab0f8aedce46b5c1aab131e33cc8108d708212c4e6bb34fbccfe1b294e0c"
+}

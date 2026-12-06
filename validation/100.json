@@ -1,0 +1,18 @@
+{
+  "model_id": "100",
+  "name": "lorenz63_closure",
+  "domain": "aerospace_geo",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 106.618088,
+  "residual_norm": 9.32775402,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "003ee159533bed367134a0deb2af672821d9aa2cbf05bb012cf43536f0bfaf1f"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "115",
+  "name": "merton_portfolio_hjb",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T10",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.966682,
+  "residual_norm": 0.23128098,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "20e08ad1fe4cd34467209ce8d60b3354e39bfb25b25b0a285a7a824472fdada6"
+}

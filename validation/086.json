@@ -1,0 +1,18 @@
+{
+  "model_id": "086",
+  "name": "geothermal_heat_extraction",
+  "domain": "energy_grid",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.020001,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "440af2c12f6f4784837d0fcb4a8b77ad28248a5e1ea4b39f4c75ccad7fcb645f"
+}

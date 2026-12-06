@@ -1,0 +1,18 @@
+{
+  "model_id": "040",
+  "name": "truss_frame_stress_mesh",
+  "domain": "solid_mechanics",
+  "backbone": "mgn",
+  "template": "T13",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.014704,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "98418a33d0e230420c4a47d1665757ba17a2b5e2d0f85a58596cc4ba30365f81"
+}

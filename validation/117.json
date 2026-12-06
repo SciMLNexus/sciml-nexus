@@ -1,0 +1,18 @@
+{
+  "model_id": "117",
+  "name": "kyle_back_equilibrium",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T10",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 1.681244,
+  "residual_norm": 0.07270303,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "f1cbdf47b0ad2252d8283c457af843d2ba24c54f1cf3cf495787127bcbd248c4"
+}

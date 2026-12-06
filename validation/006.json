@@ -1,0 +1,18 @@
+{
+  "model_id": "006",
+  "name": "beltrami_flow_2d",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T2",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 1.129617,
+  "residual_norm": 0.68741436,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "cc40d77128f1107ac848bfb75334e7260a9b993b199797e40f615258ae400e11"
+}

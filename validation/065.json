@@ -1,0 +1,18 @@
+{
+  "model_id": "065",
+  "name": "cahn_hilliard",
+  "domain": "chemical_bio",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 1.624532,
+  "residual_norm": 0.01244659,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "8e33d7ff7b8e176c8cf214d4d4570c18d98168b29bace0cb78801457eba0be06"
+}

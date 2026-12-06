@@ -1,0 +1,18 @@
+{
+  "model_id": "099",
+  "name": "kdv_soliton",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.009668,
+  "residual_norm": 0.00330867,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "e2c2cb355b1f0a6b37fa2e9a73a4fe7acb2d5d90e536ab7d3da932f8c3fad0f8"
+}

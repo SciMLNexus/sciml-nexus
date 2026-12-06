@@ -1,0 +1,18 @@
+{
+  "model_id": "060",
+  "name": "fiber_pulse_nlse",
+  "domain": "electromagnetics",
+  "backbone": "fno1d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.056971,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "57a38f8f3688f0aef7ecc6e4421d5055cb819caba45ac272d8ed3996b3f5baf6"
+}

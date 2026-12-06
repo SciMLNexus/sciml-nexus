@@ -1,0 +1,18 @@
+{
+  "model_id": "106",
+  "name": "black_scholes_vanilla",
+  "domain": "quant_finance",
+  "backbone": "pinn_hard",
+  "template": "T9",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.011652,
+  "residual_norm": 2.13811827,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "13877d65182922e48fb803c44b1268a9d14d729e390c5084a2dcd3dccf47a3ba"
+}

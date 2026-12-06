@@ -1,0 +1,18 @@
+{
+  "model_id": "076",
+  "name": "single_particle_model_diffusion",
+  "domain": "energy_grid",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.003641,
+  "residual_norm": 0.01422856,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "2349e1ca20c4572d6d38b0a26657c5a695caa82a9e7519e3bfa7ccdb6b9253e2"
+}

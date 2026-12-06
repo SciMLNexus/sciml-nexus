@@ -1,0 +1,18 @@
+{
+  "model_id": "024",
+  "name": "boundary_heat_flux_operator",
+  "domain": "heat_transfer",
+  "backbone": "pi_deeponet",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.06,
+  "rel_l2": 0.092164,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "098c8503fe8717e9842bfe97411cd6f5a68b6fa4b1ae1a3da2f01d29362e9209"
+}

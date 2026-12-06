@@ -1,0 +1,18 @@
+{
+  "model_id": "025",
+  "name": "laser_welding_moving_source",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.06,
+  "rel_l2": 0.164158,
+  "residual_norm": 0.07651549,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "2580ad3b0cc7cdc9739efc95dcb996055928e5f3d7793aba09d7566a756215c0"
+}

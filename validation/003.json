@@ -1,0 +1,18 @@
+{
+  "model_id": "003",
+  "name": "lid_driven_cavity_ns",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T2",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 1.292473,
+  "residual_norm": 0.01170202,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "1109451b227b539b9d5f3467238b984e8c1554cc48e2c8ea9673941692610b76"
+}

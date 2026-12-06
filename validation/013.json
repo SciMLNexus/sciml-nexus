@@ -1,0 +1,18 @@
+{
+  "model_id": "013",
+  "name": "sod_shock_tube",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T3",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.432749,
+  "residual_norm": 0.07743856,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "a94524099b89f4b9d0d6e0040d9bdd65c9c020ef1b4d2247952dcb1a42d9996e"
+}

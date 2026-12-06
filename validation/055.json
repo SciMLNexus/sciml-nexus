@@ -1,0 +1,18 @@
+{
+  "model_id": "055",
+  "name": "plasma_drift_diffusion_sheath",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.159593,
+  "residual_norm": 0.00609903,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "7461202e571b1f1fd5ea0bdeb3a34986be598c1d82f366829aa4a19b2f460936"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "010",
+  "name": "poiseuille_womersley_flow",
+  "domain": "fluid_dynamics",
+  "backbone": "deeponet",
+  "template": "T14",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.180302,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "43b656b4dd4d98620d85c33f8decba5eead9364629211653ee407597b51058b2"
+}

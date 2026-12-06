@@ -1,0 +1,18 @@
+{
+  "model_id": "045",
+  "name": "duffing_oscillator",
+  "domain": "solid_mechanics",
+  "backbone": "pikan",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.06,
+  "rel_l2": 0.012644,
+  "residual_norm": 0.0158389,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "45c71adc65f087063e82f25ab047e81612990720fa891f7362b84764b7547c28"
+}

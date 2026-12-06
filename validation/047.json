@@ -1,0 +1,18 @@
+{
+  "model_id": "047",
+  "name": "maxwell_1d_tem",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T6",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.014734,
+  "residual_norm": 0.04312855,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "37d55d68080fa09ec78708f9fba91088f659f3865761625d468fefc748fa3b43"
+}

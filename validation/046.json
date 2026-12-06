@@ -1,0 +1,18 @@
+{
+  "model_id": "046",
+  "name": "electrostatics_2d_dipole",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.387201,
+  "residual_norm": 0.40465546,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "5d4d7b65110bbe28be47ab69cf6b92239d0ff71b00630ac2111c2e811deaf15a"
+}

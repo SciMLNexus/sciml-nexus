@@ -1,0 +1,18 @@
+{
+  "model_id": "048",
+  "name": "tmz_dielectric_waveguide",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T6",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 1.024288,
+  "residual_norm": 0.75076044,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "f03a02cae0a8bafdf335a3fc51962f2a0171bb093d72db467f396c070a79201e"
+}

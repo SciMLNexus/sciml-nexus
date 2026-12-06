@@ -1,0 +1,18 @@
+{
+  "model_id": "064",
+  "name": "allen_cahn",
+  "domain": "chemical_bio",
+  "backbone": "pinn_causal",
+  "template": "T1",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 1.267436,
+  "residual_norm": 0.18287651,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "70f4f9ab27e8b6afb5e1df2d5be262cc5ca9d68e9f05dbb159cbfa213c64628e"
+}

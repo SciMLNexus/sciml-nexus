@@ -1,0 +1,18 @@
+{
+  "model_id": "093",
+  "name": "cr3bp_halo_orbit",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.31681,
+  "residual_norm": 0.04402343,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "6daa97b5ec813ac78d9f0753ca41fc9011047d57ba2762c02aac2b0c32a7bc34"
+}

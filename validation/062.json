@@ -1,0 +1,18 @@
+{
+  "model_id": "062",
+  "name": "brusselator_turing_2d",
+  "domain": "chemical_bio",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.006182,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "75e2c7da82168d915860b728f8097d5a7ddb291eb46bd9f7b73c3f5a5a5e31de"
+}

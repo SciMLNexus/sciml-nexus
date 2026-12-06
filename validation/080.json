@@ -1,0 +1,18 @@
+{
+  "model_id": "080",
+  "name": "swing_equation_stability",
+  "domain": "energy_grid",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.001691,
+  "residual_norm": 0.00575427,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "aa9a8b3f1355b3ff962bfd40c385e421ba2c520a5605d05a245260f0d01614d1"
+}

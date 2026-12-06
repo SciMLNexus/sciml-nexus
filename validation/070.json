@@ -1,0 +1,18 @@
+{
+  "model_id": "070",
+  "name": "three_compartment_pk",
+  "domain": "chemical_bio",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.021098,
+  "residual_norm": 0.10533903,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "b78263918402fb3baca9b9218f31b762f6151ca698ce1d6779ab4ad2aa734adf"
+}

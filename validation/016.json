@@ -1,0 +1,18 @@
+{
+  "model_id": "016",
+  "name": "transient_heat_rod_1d",
+  "domain": "heat_transfer",
+  "backbone": "pinn_hard",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.02,
+  "rel_l2": 0.00156,
+  "residual_norm": 0.00619765,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "440b0c574cdda4d2b568bd937dadfa57d6bd861b07bb57adef52cd71ed99fbb5"
+}

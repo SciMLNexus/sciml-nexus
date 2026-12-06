@@ -1,0 +1,18 @@
+{
+  "model_id": "095",
+  "name": "rigid_body_attitude_euler",
+  "domain": "aerospace_geo",
+  "backbone": "neural_ode",
+  "template": "T12",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.032573,
+  "residual_norm": 0.10763555,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "8fa016ea2a1a838c66d1ab797bfbae103cc58aa52f13f3a082ab8ed1bd4db3d4"
+}

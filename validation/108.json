@@ -1,0 +1,18 @@
+{
+  "model_id": "108",
+  "name": "american_option_free_boundary",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T9",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.81587,
+  "residual_norm": 1665.88867188,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "33989321c63a5e91fa8523a5b02f56f5d83e221b0009d9d8a60cfec2f6df9216"
+}

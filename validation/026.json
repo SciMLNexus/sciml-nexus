@@ -1,0 +1,18 @@
+{
+  "model_id": "026",
+  "name": "cryogenic_tank_boiloff",
+  "domain": "heat_transfer",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 2e-05,
+  "residual_norm": 0.00949129,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "36c2f312cf622905fc19193ccf12126bdb7ae1d652dcfc69eeaa9a873d63d298"
+}

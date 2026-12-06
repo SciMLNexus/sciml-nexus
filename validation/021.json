@@ -1,0 +1,18 @@
+{
+  "model_id": "021",
+  "name": "inverse_thermal_conductivity",
+  "domain": "heat_transfer",
+  "backbone": "pinn_inverse",
+  "template": "T4",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.267936,
+  "residual_norm": 0.04505292,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "d0986b78d262c0c8f1a4fb86b58d27dfd66eff6399f3013d798b6b40cb6dadc1"
+}

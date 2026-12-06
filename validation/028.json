@@ -1,0 +1,18 @@
+{
+  "model_id": "028",
+  "name": "inverse_boundary_heat_flux",
+  "domain": "heat_transfer",
+  "backbone": "pinn_inverse",
+  "template": "T4",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.074405,
+  "residual_norm": 0.01506751,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "4138a1680b4dcad7ffb1feeebeb6619f8944e0539ec8a8f93360f8045843c782"
+}

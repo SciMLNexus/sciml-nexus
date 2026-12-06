@@ -1,0 +1,18 @@
+{
+  "model_id": "111",
+  "name": "sabr_smile_dynamics",
+  "domain": "quant_finance",
+  "backbone": "deeponet",
+  "template": "T14",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.064833,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "fcec23210b0b9af17c5676365e737e9cbd5226f1459b996a529ab87e38531b9e"
+}

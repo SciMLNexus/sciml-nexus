@@ -1,0 +1,18 @@
+{
+  "model_id": "075",
+  "name": "keller_segel_chemotaxis_2d",
+  "domain": "chemical_bio",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.125148,
+  "residual_norm": 0.03962851,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "935ec945c86f822e7cdb53a9a633dd2d60721e93a41bfe4316b2a9ab0bcd0d6d"
+}

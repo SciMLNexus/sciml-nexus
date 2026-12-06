@@ -1,0 +1,18 @@
+{
+  "model_id": "044",
+  "name": "drumhead_eigenvalue",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 1.012464,
+  "residual_norm": 0.77791286,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "775184447aee8fc30c60cb6b0509193153aeab756f0673cbafbab1a10ffffb7a"
+}

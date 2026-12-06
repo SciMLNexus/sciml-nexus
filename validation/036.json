@@ -1,0 +1,18 @@
+{
+  "model_id": "036",
+  "name": "vibrating_string",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T6",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.326961,
+  "residual_norm": 2.55424404,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "babf163112799fa4c1934839ac1048e8a78cda29dbd874454b1ee8eb093a8f1d"
+}

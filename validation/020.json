@@ -1,0 +1,18 @@
+{
+  "model_id": "020",
+  "name": "radiative_conductive_fin",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.197993,
+  "residual_norm": 0.11187324,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "ec9755a255378668e74aace4e433941d7cafaf9606f832b23b9e3e09e58e4be1"
+}

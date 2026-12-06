@@ -1,0 +1,18 @@
+{
+  "model_id": "041",
+  "name": "elasto_plastic_bar",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T7",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.228419,
+  "residual_norm": 0.00160016,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "021e68458db4264374ba4aed4212c9b1bd1cb73fccae76c2cdde0580b795e40e"
+}

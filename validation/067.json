@@ -1,0 +1,18 @@
+{
+  "model_id": "067",
+  "name": "non_isothermal_cstr",
+  "domain": "chemical_bio",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.0051,
+  "residual_norm": 0.16809537,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "bc1a375e58b5a1d9e7f4be77ca71b217f4b5b30bdd1c0c9fd3a97f53626857ca"
+}

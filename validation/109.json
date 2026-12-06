@@ -1,0 +1,18 @@
+{
+  "model_id": "109",
+  "name": "heston_pde",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T9",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.06,
+  "rel_l2": 0.611235,
+  "residual_norm": 1.72008657,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "8e00a91489666e47c297e9326ec1ca1f4a2c006b6c18bf68f85bb6beca9fcf56"
+}

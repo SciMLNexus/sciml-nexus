@@ -1,0 +1,18 @@
+{
+  "model_id": "008",
+  "name": "darcy_flow_2d",
+  "domain": "fluid_dynamics",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.08127,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "72ed3508acb494482d713a0b47043c44941a805908deed0998fd3a6cb5caac0f"
+}

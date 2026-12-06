@@ -1,0 +1,18 @@
+{
+  "model_id": "082",
+  "name": "wind_turbine_wake_deficit",
+  "domain": "energy_grid",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.028773,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "a8547f6170daada4abb4e8fab6a1382491e306b2e209313e7c2ed368bf51916f"
+}

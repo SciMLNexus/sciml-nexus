@@ -1,0 +1,18 @@
+{
+  "model_id": "102",
+  "name": "barotropic_vorticity_jet",
+  "domain": "aerospace_geo",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.012165,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "35c9fc9f64dfa5d193b46bc41405aeccc79eb91b0a8ed3ca59311ce1a76c23af"
+}

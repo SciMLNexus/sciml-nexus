@@ -1,0 +1,18 @@
+{
+  "model_id": "051",
+  "name": "nls_soliton",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T8",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.910003,
+  "residual_norm": 0.00791089,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "97b2107e40af127b06ed11f999276ef32203d12534011383e651303fc6e9f9e6"
+}

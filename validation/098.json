@@ -1,0 +1,18 @@
+{
+  "model_id": "098",
+  "name": "seismic_velocity_inversion",
+  "domain": "aerospace_geo",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.050752,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "c433ff8da891039f1f1af33b4f12adefdc6b6ab57d37d015d14507ab3550d548"
+}

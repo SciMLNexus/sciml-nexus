@@ -1,0 +1,18 @@
+{
+  "model_id": "087",
+  "name": "hydro_surge_tank_oscillation",
+  "domain": "energy_grid",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.008882,
+  "residual_norm": 0.0029318,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "593274f045aa654e48683e62662f02652048fb377f57e9eb0774ea244f3be40c"
+}

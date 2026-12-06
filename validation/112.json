@@ -1,0 +1,18 @@
+{
+  "model_id": "112",
+  "name": "merton_jump_diffusion_pide",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T9",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.788486,
+  "residual_norm": 0.82568914,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "63132c34751c20595b9c3dbfaa4ca62d19479c02150179054f6dd163e11eed89"
+}

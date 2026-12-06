@@ -1,0 +1,18 @@
+{
+  "model_id": "091",
+  "name": "two_body_kepler",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T12",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.03,
+  "rel_l2": 1.653248,
+  "residual_norm": 0.03883222,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "a97ad6d63bf91e3f391d7111525f27cb34f8fd9384cceaa0b64030f033380a1a"
+}

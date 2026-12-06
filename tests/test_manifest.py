@@ -88,6 +88,8 @@ def test_manifest_schema_completeness():
         assert row["tier"] in {"A", "B", "C"}, f"Invalid tier on {row['id']}"
         assert row["template"].startswith("T") and 1 <= int(row["template"][1:]) <= 14
         assert row["status"] in {"planned", "done", "reduced"}
+        if "release_status" in row:
+            assert row["release_status"] in {"production", "preview", "hidden"}
         assert isinstance(row["inputs"], list) and len(row["inputs"]) >= 1
         assert isinstance(row["outputs"], list) and len(row["outputs"]) >= 1
         assert isinstance(row["bounds"], dict) and len(row["bounds"]) >= 1

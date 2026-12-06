@@ -1,0 +1,18 @@
+{
+  "model_id": "017",
+  "name": "steady_plate_dirichlet_neumann",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.546173,
+  "residual_norm": 0.0114938,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "7411aadc50047afe096bf5a480b6741187df38eced656d1dd935e5fe49939c4d"
+}

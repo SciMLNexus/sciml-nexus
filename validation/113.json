@@ -1,0 +1,18 @@
+{
+  "model_id": "113",
+  "name": "fokker_planck_ou",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T11",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.995911,
+  "residual_norm": 0.00959234,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "bc34e8d61106e408af29f6fda6ecd6215f1079434a050f55a82d42291fc4ce72"
+}

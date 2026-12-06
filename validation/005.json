@@ -1,0 +1,18 @@
+{
+  "model_id": "005",
+  "name": "kovasznay_flow",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn_hard",
+  "template": "T2",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.022824,
+  "residual_norm": 0.04866799,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "5367afd4d4810ea9f38ffbc7ee2fb8945814d276d9aaec72ee8a8886b81b7ba5"
+}

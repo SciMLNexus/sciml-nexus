@@ -1,0 +1,18 @@
+{
+  "model_id": "009",
+  "name": "kolmogorov_turbulence_2d",
+  "domain": "fluid_dynamics",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.15,
+  "rel_l2": 0.055379,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "31ab550378ba5fc02fddaeeeb177e37af5bd4aa8a6d682de0411441f6b51896d"
+}

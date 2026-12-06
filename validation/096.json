@@ -1,0 +1,18 @@
+{
+  "model_id": "096",
+  "name": "quasi_1d_nozzle",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T3",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.107475,
+  "residual_norm": 0.03811197,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "d7653e06d7f88f645779c5b2e12759cee371a9f5290f3db81652bd316c10d124"
+}

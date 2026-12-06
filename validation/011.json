@@ -1,0 +1,18 @@
+{
+  "model_id": "011",
+  "name": "naca0012_subsonic_pressure",
+  "domain": "fluid_dynamics",
+  "backbone": "mgn",
+  "template": "T13",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.160522,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "95a20da0dd214f7c123f6550061c7e217ce0f3e9d03e21fffa8670e01c749bbc"
+}

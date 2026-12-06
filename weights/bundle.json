@@ -1,0 +1,1086 @@
+{
+  "version": "0.1.0",
+  "git_commit": "3b4570e",
+  "models": [
+    {
+      "id": "001",
+      "name": "burgers_1d_viscous",
+      "version": "0.1.0",
+      "file": "checkpoints/001.pt",
+      "sha256": "27d2d959bce70d7ec21e47b4fe6004c4f65e8fba2f6ca81cf0911b3ae9a7127d",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "002",
+      "name": "burgers_1d_inviscid_shock",
+      "version": "0.1.0",
+      "file": "checkpoints/002.pt",
+      "sha256": "fdd2f81f1482c1dc1ff22442ca05a01ecee30fac5e15730df61c06d64e500599",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "003",
+      "name": "lid_driven_cavity_ns",
+      "version": "0.1.0",
+      "file": "checkpoints/003.pt",
+      "sha256": "1109451b227b539b9d5f3467238b984e8c1554cc48e2c8ea9673941692610b76",
+      "size_bytes": 55735,
+      "release_status": "preview"
+    },
+    {
+      "id": "004",
+      "name": "cylinder_wake_vortex_shedding",
+      "version": "0.1.0",
+      "file": "checkpoints/004.pt",
+      "sha256": "6788592bac2402b2b4dde977f036112f48dbbab731962b086e5c276721117859",
+      "size_bytes": 64624,
+      "release_status": "preview"
+    },
+    {
+      "id": "005",
+      "name": "kovasznay_flow",
+      "version": "0.1.0",
+      "file": "checkpoints/005.pt",
+      "sha256": "5367afd4d4810ea9f38ffbc7ee2fb8945814d276d9aaec72ee8a8886b81b7ba5",
+      "size_bytes": 55735,
+      "release_status": "production"
+    },
+    {
+      "id": "006",
+      "name": "beltrami_flow_2d",
+      "version": "0.1.0",
+      "file": "checkpoints/006.pt",
+      "sha256": "cc40d77128f1107ac848bfb75334e7260a9b993b199797e40f615258ae400e11",
+      "size_bytes": 64624,
+      "release_status": "preview"
+    },
+    {
+      "id": "007",
+      "name": "shallow_water_dam_break_1d",
+      "version": "0.1.0",
+      "file": "checkpoints/007.pt",
+      "sha256": "32611a25b8de0a77d7f02e1e79769b315575e39c9fa1f82485d68dc20ba9a88e",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "008",
+      "name": "darcy_flow_2d",
+      "version": "0.1.0",
+      "file": "checkpoints/008.pt",
+      "sha256": "72ed3508acb494482d713a0b47043c44941a805908deed0998fd3a6cb5caac0f",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "009",
+      "name": "kolmogorov_turbulence_2d",
+      "version": "0.1.0",
+      "file": "checkpoints/009.pt",
+      "sha256": "31ab550378ba5fc02fddaeeeb177e37af5bd4aa8a6d682de0411441f6b51896d",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "010",
+      "name": "poiseuille_womersley_flow",
+      "version": "0.1.0",
+      "file": "checkpoints/010.pt",
+      "sha256": "43b656b4dd4d98620d85c33f8decba5eead9364629211653ee407597b51058b2",
+      "size_bytes": 94022,
+      "release_status": "preview"
+    },
+    {
+      "id": "011",
+      "name": "naca0012_subsonic_pressure",
+      "version": "0.1.0",
+      "file": "checkpoints/011.pt",
+      "sha256": "95a20da0dd214f7c123f6550061c7e217ce0f3e9d03e21fffa8670e01c749bbc",
+      "size_bytes": 422385,
+      "release_status": "preview"
+    },
+    {
+      "id": "012",
+      "name": "microfluidic_t_junction",
+      "version": "0.1.0",
+      "file": "checkpoints/012.pt",
+      "sha256": "467dc1246476a8afa71849939a5398ec8cf0e568c009a4db556bb36feb0112ee",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "013",
+      "name": "sod_shock_tube",
+      "version": "0.1.0",
+      "file": "checkpoints/013.pt",
+      "sha256": "a94524099b89f4b9d0d6e0040d9bdd65c9c020ef1b4d2247952dcb1a42d9996e",
+      "size_bytes": 55735,
+      "release_status": "preview"
+    },
+    {
+      "id": "014",
+      "name": "rayleigh_benard_convection",
+      "version": "0.1.0",
+      "file": "checkpoints/014.pt",
+      "sha256": "fe8a3fcc60c3bd65f17f59009f68003dd27a31587bd5a6b06b5ed58ad35c1f30",
+      "size_bytes": 56247,
+      "release_status": "preview"
+    },
+    {
+      "id": "015",
+      "name": "aero_3d_point_cloud",
+      "version": "0.1.0",
+      "file": "checkpoints/015.pt",
+      "sha256": "d4027b081d886ec43fe989de02a7868e57fe754c87a112a0691146746700da95",
+      "size_bytes": 291075,
+      "release_status": "preview"
+    },
+    {
+      "id": "016",
+      "name": "transient_heat_rod_1d",
+      "version": "0.1.0",
+      "file": "checkpoints/016.pt",
+      "sha256": "440b0c574cdda4d2b568bd937dadfa57d6bd861b07bb57adef52cd71ed99fbb5",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "017",
+      "name": "steady_plate_dirichlet_neumann",
+      "version": "0.1.0",
+      "file": "checkpoints/017.pt",
+      "sha256": "7411aadc50047afe096bf5a480b6741187df38eced656d1dd935e5fe49939c4d",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "018",
+      "name": "transient_multimaterial_conduction",
+      "version": "0.1.0",
+      "file": "checkpoints/018.pt",
+      "sha256": "aa5d39c2f15483ebc6d2deb0e3d1fa9f318de6b3131e5658d9742a41afc2bc53",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "019",
+      "name": "stefan_melting_front",
+      "version": "0.1.0",
+      "file": "checkpoints/019.pt",
+      "sha256": "18cf6b688add1be321c650c5c892f71e3a1e59e557dbeae171ae5eee8d1bca51",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "020",
+      "name": "radiative_conductive_fin",
+      "version": "0.1.0",
+      "file": "checkpoints/020.pt",
+      "sha256": "ec9755a255378668e74aace4e433941d7cafaf9606f832b23b9e3e09e58e4be1",
+      "size_bytes": 54967,
+      "release_status": "preview"
+    },
+    {
+      "id": "021",
+      "name": "inverse_thermal_conductivity",
+      "version": "0.1.0",
+      "file": "checkpoints/021.pt",
+      "sha256": "d0986b78d262c0c8f1a4fb86b58d27dfd66eff6399f3013d798b6b40cb6dadc1",
+      "size_bytes": 55472,
+      "release_status": "preview"
+    },
+    {
+      "id": "022",
+      "name": "cold_plate_conjugate_heat",
+      "version": "0.1.0",
+      "file": "checkpoints/022.pt",
+      "sha256": "e38aa3b1e07be5e1477b7442ffe35729ab4b76cd7f8731b37ea0dbd6137c6817",
+      "size_bytes": 422001,
+      "release_status": "preview"
+    },
+    {
+      "id": "023",
+      "name": "heat_sink_fin_array",
+      "version": "0.1.0",
+      "file": "checkpoints/023.pt",
+      "sha256": "088ba7a4b139e09bea9c0d6fca63138f747e9159232d8966a46db0dd395f3ca7",
+      "size_bytes": 291075,
+      "release_status": "preview"
+    },
+    {
+      "id": "024",
+      "name": "boundary_heat_flux_operator",
+      "version": "0.1.0",
+      "file": "checkpoints/024.pt",
+      "sha256": "098c8503fe8717e9842bfe97411cd6f5a68b6fa4b1ae1a3da2f01d29362e9209",
+      "size_bytes": 94022,
+      "release_status": "preview"
+    },
+    {
+      "id": "025",
+      "name": "laser_welding_moving_source",
+      "version": "0.1.0",
+      "file": "checkpoints/025.pt",
+      "sha256": "2580ad3b0cc7cdc9739efc95dcb996055928e5f3d7793aba09d7566a756215c0",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "026",
+      "name": "cryogenic_tank_boiloff",
+      "version": "0.1.0",
+      "file": "checkpoints/026.pt",
+      "sha256": "36c2f312cf622905fc19193ccf12126bdb7ae1d652dcfc69eeaa9a873d63d298",
+      "size_bytes": 23685,
+      "release_status": "production"
+    },
+    {
+      "id": "027",
+      "name": "counter_flow_heat_exchanger",
+      "version": "0.1.0",
+      "file": "checkpoints/027.pt",
+      "sha256": "5e856de1fda8e77581c86266c29533e3bd6b58f845c59c9349bb1cd87ab835e2",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "028",
+      "name": "inverse_boundary_heat_flux",
+      "version": "0.1.0",
+      "file": "checkpoints/028.pt",
+      "sha256": "4138a1680b4dcad7ffb1feeebeb6619f8944e0539ec8a8f93360f8045843c782",
+      "size_bytes": 55472,
+      "release_status": "production"
+    },
+    {
+      "id": "029",
+      "name": "telegraph_hyperbolic_heat",
+      "version": "0.1.0",
+      "file": "checkpoints/029.pt",
+      "sha256": "4a59522709fffe036e0515cd92cf2aca4e47e56d3f239ad754a073c15644519b",
+      "size_bytes": 63792,
+      "release_status": "preview"
+    },
+    {
+      "id": "030",
+      "name": "frank_kamenetskii_ignition",
+      "version": "0.1.0",
+      "file": "checkpoints/030.pt",
+      "sha256": "67a0b16f0149c422bc335623721668bbfeb28bbe7f71787c4b64a4dc1689e613",
+      "size_bytes": 54967,
+      "release_status": "production"
+    },
+    {
+      "id": "031",
+      "name": "cantilever_euler_bernoulli",
+      "version": "0.1.0",
+      "file": "checkpoints/031.pt",
+      "sha256": "2fbc76e1b287ffc48b6016fda7612a9499844a9a8a796c47a04b14d9303ab7b4",
+      "size_bytes": 54967,
+      "release_status": "production"
+    },
+    {
+      "id": "032",
+      "name": "timoshenko_beam",
+      "version": "0.1.0",
+      "file": "checkpoints/032.pt",
+      "sha256": "1fcbb22eeca610f76609a59dd255768c2430d29094aea399a362d7597fa21551",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "033",
+      "name": "kirchhoff_love_plate",
+      "version": "0.1.0",
+      "file": "checkpoints/033.pt",
+      "sha256": "6061361fa3dd5a422b130f951f3ed97204eb845a2432cc01e668cdab4fee8636",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "034",
+      "name": "kirsch_plate_hole",
+      "version": "0.1.0",
+      "file": "checkpoints/034.pt",
+      "sha256": "219c130d90ddc9c8366b8af375e5233e87e5fb56f85dedd6990ae88a41040cff",
+      "size_bytes": 55479,
+      "release_status": "production"
+    },
+    {
+      "id": "035",
+      "name": "neo_hookean_membrane",
+      "version": "0.1.0",
+      "file": "checkpoints/035.pt",
+      "sha256": "197b8e7962dbf342748b41898fd0a5254dff276259a526922206d11450068034",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "036",
+      "name": "vibrating_string",
+      "version": "0.1.0",
+      "file": "checkpoints/036.pt",
+      "sha256": "babf163112799fa4c1934839ac1048e8a78cda29dbd874454b1ee8eb093a8f1d",
+      "size_bytes": 63792,
+      "release_status": "preview"
+    },
+    {
+      "id": "037",
+      "name": "acoustic_helmholtz_scattering",
+      "version": "0.1.0",
+      "file": "checkpoints/037.pt",
+      "sha256": "9f8e9aa321094307b6b8bccb15682dd332459a7cdccd234ff38466101877cb8c",
+      "size_bytes": 64048,
+      "release_status": "preview"
+    },
+    {
+      "id": "038",
+      "name": "elastic_waves_heterogeneous",
+      "version": "0.1.0",
+      "file": "checkpoints/038.pt",
+      "sha256": "0cc19ca02a639123f8cc3dd7f60bf262ff0b8df904ff0c535f6d304873320c63",
+      "size_bytes": 305101,
+      "release_status": "preview"
+    },
+    {
+      "id": "039",
+      "name": "beam_load_to_deflection",
+      "version": "0.1.0",
+      "file": "checkpoints/039.pt",
+      "sha256": "d7cef294fe0f20a7c7c6be8fa6a2b3113dbf8fe914af582d6536f3602e97ff1a",
+      "size_bytes": 93766,
+      "release_status": "preview"
+    },
+    {
+      "id": "040",
+      "name": "truss_frame_stress_mesh",
+      "version": "0.1.0",
+      "file": "checkpoints/040.pt",
+      "sha256": "98418a33d0e230420c4a47d1665757ba17a2b5e2d0f85a58596cc4ba30365f81",
+      "size_bytes": 422385,
+      "release_status": "production"
+    },
+    {
+      "id": "041",
+      "name": "elasto_plastic_bar",
+      "version": "0.1.0",
+      "file": "checkpoints/041.pt",
+      "sha256": "021e68458db4264374ba4aed4212c9b1bd1cb73fccae76c2cdde0580b795e40e",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "042",
+      "name": "inverse_youngs_modulus",
+      "version": "0.1.0",
+      "file": "checkpoints/042.pt",
+      "sha256": "dcdbc22d7b714c886ce78768bfefdb5c04f80af1427e88df0e5e34b003ffccb5",
+      "size_bytes": 55728,
+      "release_status": "production"
+    },
+    {
+      "id": "043",
+      "name": "phase_field_brittle_fracture",
+      "version": "0.1.0",
+      "file": "checkpoints/043.pt",
+      "sha256": "a58797e8aaaf777953e21fccbf97db2cbaef9265a79c98b84af48f89754d85af",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "044",
+      "name": "drumhead_eigenvalue",
+      "version": "0.1.0",
+      "file": "checkpoints/044.pt",
+      "sha256": "775184447aee8fc30c60cb6b0509193153aeab756f0673cbafbab1a10ffffb7a",
+      "size_bytes": 63792,
+      "release_status": "preview"
+    },
+    {
+      "id": "045",
+      "name": "duffing_oscillator",
+      "version": "0.1.0",
+      "file": "checkpoints/045.pt",
+      "sha256": "45c71adc65f087063e82f25ab047e81612990720fa891f7362b84764b7547c28",
+      "size_bytes": 19902,
+      "release_status": "production"
+    },
+    {
+      "id": "046",
+      "name": "electrostatics_2d_dipole",
+      "version": "0.1.0",
+      "file": "checkpoints/046.pt",
+      "sha256": "5d4d7b65110bbe28be47ab69cf6b92239d0ff71b00630ac2111c2e811deaf15a",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "047",
+      "name": "maxwell_1d_tem",
+      "version": "0.1.0",
+      "file": "checkpoints/047.pt",
+      "sha256": "37d55d68080fa09ec78708f9fba91088f659f3865761625d468fefc748fa3b43",
+      "size_bytes": 64048,
+      "release_status": "production"
+    },
+    {
+      "id": "048",
+      "name": "tmz_dielectric_waveguide",
+      "version": "0.1.0",
+      "file": "checkpoints/048.pt",
+      "sha256": "f03a02cae0a8bafdf335a3fc51962f2a0171bb093d72db467f396c070a79201e",
+      "size_bytes": 63792,
+      "release_status": "preview"
+    },
+    {
+      "id": "049",
+      "name": "photonic_crystal_scattering",
+      "version": "0.1.0",
+      "file": "checkpoints/049.pt",
+      "sha256": "8e8ba11974986b759e3387b43e2171a387694e1fa9bb1e8fb7ff5ad2bd048af4",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "050",
+      "name": "schrodinger_harmonic_oscillator",
+      "version": "0.1.0",
+      "file": "checkpoints/050.pt",
+      "sha256": "d3863156ab542c6b0565fbbbddea94dbe387b0a8ac0423b51d2746e6eff04e0d",
+      "size_bytes": 19390,
+      "release_status": "production"
+    },
+    {
+      "id": "051",
+      "name": "nls_soliton",
+      "version": "0.1.0",
+      "file": "checkpoints/051.pt",
+      "sha256": "97b2107e40af127b06ed11f999276ef32203d12534011383e651303fc6e9f9e6",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "052",
+      "name": "magnetostatics_vector_potential",
+      "version": "0.1.0",
+      "file": "checkpoints/052.pt",
+      "sha256": "207d7018cf0e97d169efc6adbc73e91aa7d9de88c8c3728a2979dbe58a85b73b",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "053",
+      "name": "telegrapher_transmission_line",
+      "version": "0.1.0",
+      "file": "checkpoints/053.pt",
+      "sha256": "ee378c264314264928bd53f6cc3bb3b6badc889beb2d1ae276d133bafaf8f3ad",
+      "size_bytes": 110726,
+      "release_status": "preview"
+    },
+    {
+      "id": "054",
+      "name": "metasurface_scattering",
+      "version": "0.1.0",
+      "file": "checkpoints/054.pt",
+      "sha256": "aeb16968c6e4f25840761cf2c2a54f8876be15bc430fc9166d82523d7ea696a7",
+      "size_bytes": 291075,
+      "release_status": "preview"
+    },
+    {
+      "id": "055",
+      "name": "plasma_drift_diffusion_sheath",
+      "version": "0.1.0",
+      "file": "checkpoints/055.pt",
+      "sha256": "7461202e571b1f1fd5ea0bdeb3a34986be598c1d82f366829aa4a19b2f460936",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "056",
+      "name": "eikonal_traveltime",
+      "version": "0.1.0",
+      "file": "checkpoints/056.pt",
+      "sha256": "9a3129111a310391245e457c091bb924dd3865b450afca6760da9c17ffea2067",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "057",
+      "name": "inverse_permittivity_tomography",
+      "version": "0.1.0",
+      "file": "checkpoints/057.pt",
+      "sha256": "2ab1ab0f8aedce46b5c1aab131e33cc8108d708212c4e6bb34fbccfe1b294e0c",
+      "size_bytes": 64297,
+      "release_status": "preview"
+    },
+    {
+      "id": "058",
+      "name": "sine_gordon_josephson",
+      "version": "0.1.0",
+      "file": "checkpoints/058.pt",
+      "sha256": "21eba5e184f16ac7f13ac1d98e614d8f2e72c7bb3c85cdd8d7a19d32c2a658b3",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "059",
+      "name": "grad_shafranov_equilibrium",
+      "version": "0.1.0",
+      "file": "checkpoints/059.pt",
+      "sha256": "6327e26148668cf913b75937e0cce262c0a5739d7acb04ef3bda3c7e0197a0de",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "060",
+      "name": "fiber_pulse_nlse",
+      "version": "0.1.0",
+      "file": "checkpoints/060.pt",
+      "sha256": "57a38f8f3688f0aef7ecc6e4421d5055cb819caba45ac272d8ed3996b3f5baf6",
+      "size_bytes": 33961,
+      "release_status": "production"
+    },
+    {
+      "id": "061",
+      "name": "gray_scott_1d",
+      "version": "0.1.0",
+      "file": "checkpoints/061.pt",
+      "sha256": "f3929d02e810b23fa8f9858c510023b4cbe7f494d825809cdda5b70d60f09209",
+      "size_bytes": 34025,
+      "release_status": "production"
+    },
+    {
+      "id": "062",
+      "name": "brusselator_turing_2d",
+      "version": "0.1.0",
+      "file": "checkpoints/062.pt",
+      "sha256": "75e2c7da82168d915860b728f8097d5a7ddb291eb46bd9f7b73c3f5a5a5e31de",
+      "size_bytes": 305293,
+      "release_status": "production"
+    },
+    {
+      "id": "063",
+      "name": "fisher_kpp",
+      "version": "0.1.0",
+      "file": "checkpoints/063.pt",
+      "sha256": "16fbd9ac0fb7fd712a806c68bcbc1bb56779dc804ed64a76b47e2536a448c8d9",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "064",
+      "name": "allen_cahn",
+      "version": "0.1.0",
+      "file": "checkpoints/064.pt",
+      "sha256": "70f4f9ab27e8b6afb5e1df2d5be262cc5ca9d68e9f05dbb159cbfa213c64628e",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "065",
+      "name": "cahn_hilliard",
+      "version": "0.1.0",
+      "file": "checkpoints/065.pt",
+      "sha256": "8e33d7ff7b8e176c8cf214d4d4570c18d98168b29bace0cb78801457eba0be06",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "066",
+      "name": "fed_batch_monod_bioreactor",
+      "version": "0.1.0",
+      "file": "checkpoints/066.pt",
+      "sha256": "aa37e281fbd60d900f35dabc0b0122b0caee2284a431d3035486ed9f8c1f303a",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "067",
+      "name": "non_isothermal_cstr",
+      "version": "0.1.0",
+      "file": "checkpoints/067.pt",
+      "sha256": "bc1a375e58b5a1d9e7f4be77ca71b217f4b5b30bdd1c0c9fd3a97f53626857ca",
+      "size_bytes": 23685,
+      "release_status": "production"
+    },
+    {
+      "id": "068",
+      "name": "plug_flow_reactor_dispersion",
+      "version": "0.1.0",
+      "file": "checkpoints/068.pt",
+      "sha256": "970d4446ff0c915616bbbeb60c049ba747af2c376d72a32851da7503810741da",
+      "size_bytes": 54967,
+      "release_status": "preview"
+    },
+    {
+      "id": "069",
+      "name": "belousov_zhabotinsky_oregonator",
+      "version": "0.1.0",
+      "file": "checkpoints/069.pt",
+      "sha256": "5c9baca6bed9caa45d152198c78833feb52376074f0fbb939c0c4a698e88602f",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "070",
+      "name": "three_compartment_pk",
+      "version": "0.1.0",
+      "file": "checkpoints/070.pt",
+      "sha256": "b78263918402fb3baca9b9218f31b762f6151ca698ce1d6779ab4ad2aa734adf",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "071",
+      "name": "seir_time_varying_beta",
+      "version": "0.1.0",
+      "file": "checkpoints/071.pt",
+      "sha256": "0280d83aa2fb785840874fb1d26f8e45eda60aba7e08e98fd87645ca2930360b",
+      "size_bytes": 24453,
+      "release_status": "production"
+    },
+    {
+      "id": "072",
+      "name": "lotka_volterra_closure",
+      "version": "0.1.0",
+      "file": "checkpoints/072.pt",
+      "sha256": "5b1a69cb288ed1838357a0d7c6d03aa79697ca7d6dce5ad6d2e5ade4894fd37b",
+      "size_bytes": 23685,
+      "release_status": "preview"
+    },
+    {
+      "id": "073",
+      "name": "michaelis_menten_stiff",
+      "version": "0.1.0",
+      "file": "checkpoints/073.pt",
+      "sha256": "b7cf6333bceea6075fc6b9ab9b21ea0454018e34aa7e49e9642752663205f50f",
+      "size_bytes": 24453,
+      "release_status": "production"
+    },
+    {
+      "id": "074",
+      "name": "packed_bed_breakthrough",
+      "version": "0.1.0",
+      "file": "checkpoints/074.pt",
+      "sha256": "094b7287eadfebb3f5091a433e40ebf311e28ad43f1136859dd190e673c34b56",
+      "size_bytes": 94022,
+      "release_status": "preview"
+    },
+    {
+      "id": "075",
+      "name": "keller_segel_chemotaxis_2d",
+      "version": "0.1.0",
+      "file": "checkpoints/075.pt",
+      "sha256": "935ec945c86f822e7cdb53a9a633dd2d60721e93a41bfe4316b2a9ab0bcd0d6d",
+      "size_bytes": 55735,
+      "release_status": "preview"
+    },
+    {
+      "id": "076",
+      "name": "single_particle_model_diffusion",
+      "version": "0.1.0",
+      "file": "checkpoints/076.pt",
+      "sha256": "2349e1ca20c4572d6d38b0a26657c5a695caa82a9e7519e3bfa7ccdb6b9253e2",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "077",
+      "name": "reduced_dfn_electrolyte",
+      "version": "0.1.0",
+      "file": "checkpoints/077.pt",
+      "sha256": "ad0dbbd61019b976f2e417f276041547e26a9c69522c1801ec98047667365e06",
+      "size_bytes": 94022,
+      "release_status": "production"
+    },
+    {
+      "id": "078",
+      "name": "battery_ecm_thermal_aging",
+      "version": "0.1.0",
+      "file": "checkpoints/078.pt",
+      "sha256": "309097b6f7e162362449ff22fa1b59162f8e532aa763228976b1763a3117cb59",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "079",
+      "name": "soh_capacity_fade",
+      "version": "0.1.0",
+      "file": "checkpoints/079.pt",
+      "sha256": "2e1108909d142b6fd4e9bd9a9e794bb7fc1baba5796e0cc75f160ece13538ad8",
+      "size_bytes": 23301,
+      "release_status": "preview"
+    },
+    {
+      "id": "080",
+      "name": "swing_equation_stability",
+      "version": "0.1.0",
+      "file": "checkpoints/080.pt",
+      "sha256": "aa9a8b3f1355b3ff962bfd40c385e421ba2c520a5605d05a245260f0d01614d1",
+      "size_bytes": 23685,
+      "release_status": "production"
+    },
+    {
+      "id": "081",
+      "name": "ac_power_flow_bus_voltage",
+      "version": "0.1.0",
+      "file": "checkpoints/081.pt",
+      "sha256": "83a7019c01730074e33d7efb3d68ee1e5624c0aee92900091e815af3f0f19678",
+      "size_bytes": 422193,
+      "release_status": "production"
+    },
+    {
+      "id": "082",
+      "name": "wind_turbine_wake_deficit",
+      "version": "0.1.0",
+      "file": "checkpoints/082.pt",
+      "sha256": "a8547f6170daada4abb4e8fab6a1382491e306b2e209313e7c2ed368bf51916f",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "083",
+      "name": "solar_pv_drift_diffusion",
+      "version": "0.1.0",
+      "file": "checkpoints/083.pt",
+      "sha256": "23b4349ea76dd6e4d3bad4ee276ca468c90a7041974e3685792739bfee2dd310",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "084",
+      "name": "pem_fuel_cell_membrane",
+      "version": "0.1.0",
+      "file": "checkpoints/084.pt",
+      "sha256": "d4114642518b0ab96109a9606a2c7fe76938739de9f9ced7237255b2c053bfdb",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "085",
+      "name": "district_heating_thermal_delay",
+      "version": "0.1.0",
+      "file": "checkpoints/085.pt",
+      "sha256": "381043ff948aa91601c81c295a7ea0e648cf93a06df0244b8c53d8a4d12177af",
+      "size_bytes": 422001,
+      "release_status": "production"
+    },
+    {
+      "id": "086",
+      "name": "geothermal_heat_extraction",
+      "version": "0.1.0",
+      "file": "checkpoints/086.pt",
+      "sha256": "440af2c12f6f4784837d0fcb4a8b77ad28248a5e1ea4b39f4c75ccad7fcb645f",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "087",
+      "name": "hydro_surge_tank_oscillation",
+      "version": "0.1.0",
+      "file": "checkpoints/087.pt",
+      "sha256": "593274f045aa654e48683e62662f02652048fb377f57e9eb0774ea244f3be40c",
+      "size_bytes": 23685,
+      "release_status": "production"
+    },
+    {
+      "id": "088",
+      "name": "supercapacitor_transmission_line",
+      "version": "0.1.0",
+      "file": "checkpoints/088.pt",
+      "sha256": "1f5563add53a3f8c9f704d131d9cdb3a36c775443e5fbb9803952417994ab5ff",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "089",
+      "name": "building_multizone_rc",
+      "version": "0.1.0",
+      "file": "checkpoints/089.pt",
+      "sha256": "a8fa12539122ce37ac8dfe33d0b526678ddf32b04701268cf6cf76f313e12f03",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "090",
+      "name": "transformer_hotspot_thermal",
+      "version": "0.1.0",
+      "file": "checkpoints/090.pt",
+      "sha256": "7e0f783b2bf70fd32fd1c16df88b215c8a7a6d99e96be4e50c7b3986a65a565b",
+      "size_bytes": 93766,
+      "release_status": "production"
+    },
+    {
+      "id": "091",
+      "name": "two_body_kepler",
+      "version": "0.1.0",
+      "file": "checkpoints/091.pt",
+      "sha256": "a97ad6d63bf91e3f391d7111525f27cb34f8fd9384cceaa0b64030f033380a1a",
+      "size_bytes": 64240,
+      "release_status": "preview"
+    },
+    {
+      "id": "092",
+      "name": "j2_drag_closure",
+      "version": "0.1.0",
+      "file": "checkpoints/092.pt",
+      "sha256": "e8cf52ac300e13d2d6839f821c3e0ab90854f66cd99266a005c58f808afd8517",
+      "size_bytes": 25221,
+      "release_status": "production"
+    },
+    {
+      "id": "093",
+      "name": "cr3bp_halo_orbit",
+      "version": "0.1.0",
+      "file": "checkpoints/093.pt",
+      "sha256": "6daa97b5ec813ac78d9f0753ca41fc9011047d57ba2762c02aac2b0c32a7bc34",
+      "size_bytes": 56247,
+      "release_status": "preview"
+    },
+    {
+      "id": "094",
+      "name": "reentry_heating_deceleration",
+      "version": "0.1.0",
+      "file": "checkpoints/094.pt",
+      "sha256": "ad39ed7fd70237c7d7e361624c2970113cf720f2f72b40f38281fe8f56f8e653",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "095",
+      "name": "rigid_body_attitude_euler",
+      "version": "0.1.0",
+      "file": "checkpoints/095.pt",
+      "sha256": "8fa016ea2a1a838c66d1ab797bfbae103cc58aa52f13f3a082ab8ed1bd4db3d4",
+      "size_bytes": 24069,
+      "release_status": "production"
+    },
+    {
+      "id": "096",
+      "name": "quasi_1d_nozzle",
+      "version": "0.1.0",
+      "file": "checkpoints/096.pt",
+      "sha256": "d7653e06d7f88f645779c5b2e12759cee371a9f5290f3db81652bd316c10d124",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "097",
+      "name": "richards_soil_moisture",
+      "version": "0.1.0",
+      "file": "checkpoints/097.pt",
+      "sha256": "a9bb467ea4fb80b33597cac0e9e245d51b6cf9434e35806631c2e643dd74ba63",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "098",
+      "name": "seismic_velocity_inversion",
+      "version": "0.1.0",
+      "file": "checkpoints/098.pt",
+      "sha256": "c433ff8da891039f1f1af33b4f12adefdc6b6ab57d37d015d14507ab3550d548",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "099",
+      "name": "kdv_soliton",
+      "version": "0.1.0",
+      "file": "checkpoints/099.pt",
+      "sha256": "e2c2cb355b1f0a6b37fa2e9a73a4fe7acb2d5d90e536ab7d3da932f8c3fad0f8",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "100",
+      "name": "lorenz63_closure",
+      "version": "0.1.0",
+      "file": "checkpoints/100.pt",
+      "sha256": "003ee159533bed367134a0deb2af672821d9aa2cbf05bb012cf43536f0bfaf1f",
+      "size_bytes": 24069,
+      "release_status": "preview"
+    },
+    {
+      "id": "101",
+      "name": "lorenz96_parameterization",
+      "version": "0.1.0",
+      "file": "checkpoints/101.pt",
+      "sha256": "cececedfcb8e0df52e005670a90c8acd825f91a3d5a1247f9c666f5fb6dabbe6",
+      "size_bytes": 33833,
+      "release_status": "production"
+    },
+    {
+      "id": "102",
+      "name": "barotropic_vorticity_jet",
+      "version": "0.1.0",
+      "file": "checkpoints/102.pt",
+      "sha256": "35c9fc9f64dfa5d193b46bc41405aeccc79eb91b0a8ed3ca59311ce1a76c23af",
+      "size_bytes": 305101,
+      "release_status": "production"
+    },
+    {
+      "id": "103",
+      "name": "shallow_ice_approximation",
+      "version": "0.1.0",
+      "file": "checkpoints/103.pt",
+      "sha256": "f8caf89b00a9e3e7060d4854e582e296d3bbfaec9767dcd1ff4ded6aee5d6abf",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "104",
+      "name": "buckley_leverett_co2",
+      "version": "0.1.0",
+      "file": "checkpoints/104.pt",
+      "sha256": "80a314bfb04424776a094fdf6f2f41db378bda68259c6f7924d05decfe7dea0b",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "105",
+      "name": "lane_emden",
+      "version": "0.1.0",
+      "file": "checkpoints/105.pt",
+      "sha256": "47edeefcf762ddb6a25da023a4bb1d73a1621aa3aca6a827c2625ae2e4bc9464",
+      "size_bytes": 19390,
+      "release_status": "production"
+    },
+    {
+      "id": "106",
+      "name": "black_scholes_vanilla",
+      "version": "0.1.0",
+      "file": "checkpoints/106.pt",
+      "sha256": "13877d65182922e48fb803c44b1268a9d14d729e390c5084a2dcd3dccf47a3ba",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "107",
+      "name": "basket_option_2d",
+      "version": "0.1.0",
+      "file": "checkpoints/107.pt",
+      "sha256": "a0f2c8b8de441b81ed17b515a2f28198746b7ff0339a1b47d3a7dce1ea676d93",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "108",
+      "name": "american_option_free_boundary",
+      "version": "0.1.0",
+      "file": "checkpoints/108.pt",
+      "sha256": "33989321c63a5e91fa8523a5b02f56f5d83e221b0009d9d8a60cfec2f6df9216",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "109",
+      "name": "heston_pde",
+      "version": "0.1.0",
+      "file": "checkpoints/109.pt",
+      "sha256": "8e00a91489666e47c297e9326ec1ca1f4a2c006b6c18bf68f85bb6beca9fcf56",
+      "size_bytes": 55479,
+      "release_status": "preview"
+    },
+    {
+      "id": "110",
+      "name": "dupire_local_vol",
+      "version": "0.1.0",
+      "file": "checkpoints/110.pt",
+      "sha256": "60e0b420b4317c3a294301ac17b109d5bb503f8d76751707dfbcb83cd76d253d",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "111",
+      "name": "sabr_smile_dynamics",
+      "version": "0.1.0",
+      "file": "checkpoints/111.pt",
+      "sha256": "fcec23210b0b9af17c5676365e737e9cbd5226f1459b996a529ab87e38531b9e",
+      "size_bytes": 93766,
+      "release_status": "preview"
+    },
+    {
+      "id": "112",
+      "name": "merton_jump_diffusion_pide",
+      "version": "0.1.0",
+      "file": "checkpoints/112.pt",
+      "sha256": "63132c34751c20595b9c3dbfaa4ca62d19479c02150179054f6dd163e11eed89",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "113",
+      "name": "fokker_planck_ou",
+      "version": "0.1.0",
+      "file": "checkpoints/113.pt",
+      "sha256": "bc34e8d61106e408af29f6fda6ecd6215f1079434a050f55a82d42291fc4ce72",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "114",
+      "name": "ou_spread_density",
+      "version": "0.1.0",
+      "file": "checkpoints/114.pt",
+      "sha256": "b34ecb5f5dcc333fc78088b4b1602e1b0123ee527971b03e829bf6c2592e1a76",
+      "size_bytes": 19902,
+      "release_status": "preview"
+    },
+    {
+      "id": "115",
+      "name": "merton_portfolio_hjb",
+      "version": "0.1.0",
+      "file": "checkpoints/115.pt",
+      "sha256": "20e08ad1fe4cd34467209ce8d60b3354e39bfb25b25b0a285a7a824472fdada6",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "116",
+      "name": "almgren_chriss_execution",
+      "version": "0.1.0",
+      "file": "checkpoints/116.pt",
+      "sha256": "fd95067ebea7bd2978cd3abd4d652beba77ec5b6a1675e16857fa57c3ba7597c",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "117",
+      "name": "kyle_back_equilibrium",
+      "version": "0.1.0",
+      "file": "checkpoints/117.pt",
+      "sha256": "f1cbdf47b0ad2252d8283c457af843d2ba24c54f1cf3cf495787127bcbd248c4",
+      "size_bytes": 55223,
+      "release_status": "preview"
+    },
+    {
+      "id": "118",
+      "name": "vasicek_cir_bond_pde",
+      "version": "0.1.0",
+      "file": "checkpoints/118.pt",
+      "sha256": "62bdd992f7ca6d823e5c1c42ace5155e55c49e417b98b32178bacd51260cfc96",
+      "size_bytes": 55223,
+      "release_status": "production"
+    },
+    {
+      "id": "119",
+      "name": "rough_bergomi_surrogate",
+      "version": "0.1.0",
+      "file": "checkpoints/119.pt",
+      "sha256": "d1f08b11054aa7dfc2b31167e9c3598a90940f1f9262e36fe85c13530bcf8804",
+      "size_bytes": 93766,
+      "release_status": "preview"
+    },
+    {
+      "id": "120",
+      "name": "neural_sde_microstructure",
+      "version": "0.1.0",
+      "file": "checkpoints/120.pt",
+      "sha256": "399422fdc9dd44a32a67fd102cb31db060150ffac7f8b9fdc08b5604a2559b74",
+      "size_bytes": 23301,
+      "release_status": "production"
+    }
+  ]
+}

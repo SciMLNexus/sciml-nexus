@@ -1,0 +1,18 @@
+{
+  "model_id": "089",
+  "name": "building_multizone_rc",
+  "domain": "energy_grid",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 1.7e-05,
+  "residual_norm": 0.04996052,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "a8fa12539122ce37ac8dfe33d0b526678ddf32b04701268cf6cf76f313e12f03"
+}

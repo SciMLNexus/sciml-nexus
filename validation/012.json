@@ -1,0 +1,18 @@
+{
+  "model_id": "012",
+  "name": "microfluidic_t_junction",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.066626,
+  "residual_norm": 0.02407312,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "467dc1246476a8afa71849939a5398ec8cf0e568c009a4db556bb36feb0112ee"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "032",
+  "name": "timoshenko_beam",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T7",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.248195,
+  "residual_norm": 0.12474944,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "1fcbb22eeca610f76609a59dd255768c2430d29094aea399a362d7597fa21551"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "068",
+  "name": "plug_flow_reactor_dispersion",
+  "domain": "chemical_bio",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.02,
+  "rel_l2": 0.031402,
+  "residual_norm": 0.02411002,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "970d4446ff0c915616bbbeb60c049ba747af2c376d72a32851da7503810741da"
+}

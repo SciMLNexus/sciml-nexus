@@ -1,0 +1,18 @@
+{
+  "model_id": "033",
+  "name": "kirchhoff_love_plate",
+  "domain": "solid_mechanics",
+  "backbone": "pinn",
+  "template": "T7",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 10.383944,
+  "residual_norm": 3.47524595,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "6061361fa3dd5a422b130f951f3ed97204eb845a2432cc01e668cdab4fee8636"
+}

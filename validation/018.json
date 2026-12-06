@@ -1,0 +1,18 @@
+{
+  "model_id": "018",
+  "name": "transient_multimaterial_conduction",
+  "domain": "heat_transfer",
+  "backbone": "fno2d",
+  "template": "T14",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.1,
+  "rel_l2": 0.092326,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "aa5d39c2f15483ebc6d2deb0e3d1fa9f318de6b3131e5658d9742a41afc2bc53"
+}

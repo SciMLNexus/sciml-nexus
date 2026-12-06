@@ -1,0 +1,18 @@
+{
+  "model_id": "119",
+  "name": "rough_bergomi_surrogate",
+  "domain": "quant_finance",
+  "backbone": "deeponet",
+  "template": "T14",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.024856,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "d1f08b11054aa7dfc2b31167e9c3598a90940f1f9262e36fe85c13530bcf8804"
+}

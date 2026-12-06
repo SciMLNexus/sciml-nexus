@@ -1,0 +1,18 @@
+{
+  "model_id": "097",
+  "name": "richards_soil_moisture",
+  "domain": "aerospace_geo",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.033367,
+  "residual_norm": 0.00445774,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "a9bb467ea4fb80b33597cac0e9e245d51b6cf9434e35806631c2e643dd74ba63"
+}

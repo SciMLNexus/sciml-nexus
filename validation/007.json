@@ -1,0 +1,18 @@
+{
+  "model_id": "007",
+  "name": "shallow_water_dam_break_1d",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T1",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.43011,
+  "residual_norm": 0.09826146,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "32611a25b8de0a77d7f02e1e79769b315575e39c9fa1f82485d68dc20ba9a88e"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "085",
+  "name": "district_heating_thermal_delay",
+  "domain": "energy_grid",
+  "backbone": "mgn",
+  "template": "T13",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.001901,
+  "residual_norm": 0.0,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "381043ff948aa91601c81c295a7ea0e648cf93a06df0244b8c53d8a4d12177af"
+}

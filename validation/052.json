@@ -1,0 +1,18 @@
+{
+  "model_id": "052",
+  "name": "magnetostatics_vector_potential",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.488036,
+  "residual_norm": 0.15485434,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "207d7018cf0e97d169efc6adbc73e91aa7d9de88c8c3728a2979dbe58a85b73b"
+}

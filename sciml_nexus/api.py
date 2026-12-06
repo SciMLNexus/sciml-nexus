@@ -100,6 +100,7 @@ def list_models(
             "backbone": s.backbone,
             "tier": s.tier,
             "status": s.status,
+            "release_status": s.release_status,
             "trained": _ckpt_path(s.id).exists(),
         }
         for s in specs
@@ -128,6 +129,7 @@ def predict(model_id: str, req: PointsRequest) -> dict[str, Any]:
         "name": problem.spec.name,
         "tier": problem.spec.tier,
         "status": problem.spec.status,
+        "release_status": problem.spec.release_status,
         "outputs": problem.spec.outputs,
         "predictions": preds.tolist(),
     }
@@ -143,5 +145,6 @@ def residual(model_id: str, req: PointsRequest) -> dict[str, Any]:
         "name": problem.spec.name,
         "tier": problem.spec.tier,
         "status": problem.spec.status,
+        "release_status": problem.spec.release_status,
         "residuals": {k: v.detach().tolist() for k, v in res_dict.items()},
     }

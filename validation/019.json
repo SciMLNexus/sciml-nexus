@@ -1,0 +1,18 @@
+{
+  "model_id": "019",
+  "name": "stefan_melting_front",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.05,
+  "rel_l2": 0.418498,
+  "residual_norm": 0.03757629,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "18cf6b688add1be321c650c5c892f71e3a1e59e557dbeae171ae5eee8d1bca51"
+}

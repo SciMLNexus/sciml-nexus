@@ -1,0 +1,18 @@
+{
+  "model_id": "059",
+  "name": "grad_shafranov_equilibrium",
+  "domain": "electromagnetics",
+  "backbone": "pinn",
+  "template": "T5",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.06,
+  "rel_l2": 2.179295,
+  "residual_norm": 0.20142369,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "6327e26148668cf913b75937e0cce262c0a5739d7acb04ef3bda3c7e0197a0de"
+}

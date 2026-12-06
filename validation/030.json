@@ -1,0 +1,18 @@
+{
+  "model_id": "030",
+  "name": "frank_kamenetskii_ignition",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.000271,
+  "residual_norm": 0.00071379,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "67a0b16f0149c422bc335623721668bbfeb28bbe7f71787c4b64a4dc1689e613"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "079",
+  "name": "soh_capacity_fade",
+  "domain": "energy_grid",
+  "backbone": "neural_ode",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.06,
+  "rel_l2": 0.060689,
+  "residual_norm": 0.06633188,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "2e1108909d142b6fd4e9bd9a9e794bb7fc1baba5796e0cc75f160ece13538ad8"
+}

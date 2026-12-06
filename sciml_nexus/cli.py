@@ -24,7 +24,9 @@ def cmd_list(
     """List registered models with backbone, tier, and status."""
     specs = registry.list_specs(domain=domain, backbone=backbone, tier=tier)
     for s in specs:
-        typer.echo(f"{s.id} | {s.name:34s} | {s.domain:16s} | {s.backbone:12s} | tier={s.tier} | status={s.status}")
+        typer.echo(
+            f"{s.id} | {s.name:34s} | {s.domain:16s} | {s.backbone:12s} | tier={s.tier} | status={s.status} | release={s.release_status}"
+        )
     typer.echo(f"Total: {len(specs)}")
 
 

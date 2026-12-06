@@ -1,0 +1,18 @@
+{
+  "model_id": "027",
+  "name": "counter_flow_heat_exchanger",
+  "domain": "heat_transfer",
+  "backbone": "pinn",
+  "template": "T4",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.02,
+  "rel_l2": 0.004314,
+  "residual_norm": 0.00972046,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "5e856de1fda8e77581c86266c29533e3bd6b58f845c59c9349bb1cd87ab835e2"
+}

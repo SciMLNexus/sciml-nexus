@@ -1,0 +1,18 @@
+{
+  "model_id": "073",
+  "name": "michaelis_menten_stiff",
+  "domain": "chemical_bio",
+  "backbone": "neural_ode",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.05135,
+  "residual_norm": 0.40413252,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "b7cf6333bceea6075fc6b9ab9b21ea0454018e34aa7e49e9642752663205f50f"
+}

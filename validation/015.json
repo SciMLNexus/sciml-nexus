@@ -1,0 +1,18 @@
+{
+  "model_id": "015",
+  "name": "aero_3d_point_cloud",
+  "domain": "fluid_dynamics",
+  "backbone": "transolver",
+  "template": "T14",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.12,
+  "rel_l2": 0.16035,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "d4027b081d886ec43fe989de02a7868e57fe754c87a112a0691146746700da95"
+}

@@ -1,2171 +1,4694 @@
-# sciml-nexus single source of truth for all 120 declarative physics models.
-# Schema per SPEC.md B6; backbone counts enforced by tests/test_manifest.py per SPEC.md B8.
-
 models:
-  # ==================== FLUID DYNAMICS (001-015) ====================
-  - id: "001"
-    name: burgers_1d_viscous
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T1
-    tier: A
-    inputs: [x, t]
-    outputs: [u]
-    bounds: {x: [-1.0, 1.0], t: [0.0, 1.0]}
-    params: {nu: {value: 0.0031831, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: cole_hopf}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "002"
-    name: burgers_1d_inviscid_shock
-    domain: fluid_dynamics
-    backbone: pinn_causal
-    template: T1
-    tier: A
-    inputs: [x, t]
-    outputs: [u]
-    bounds: {x: [-1.0, 2.0], t: [0.0, 1.0]}
-    params: {nu_art: {value: 0.002, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: riemann_shock_rarefaction}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "003"
-    name: lid_driven_cavity_ns
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T2
-    tier: B
-    inputs: [x, y]
-    outputs: [u, v, p]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {Re: {value: 100.0, unit: "-"}, u_lid: {value: 1.0, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: ghia_centerline}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "004"
-    name: cylinder_wake_vortex_shedding
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T2
-    tier: C
-    inputs: [x, y, t]
-    outputs: [u, v, p]
-    bounds: {x: [-2.0, 8.0], y: [-2.0, 2.0], t: [0.0, 4.0]}
-    params: {Re: {value: 100.0, unit: "-"}, D: {value: 1.0, unit: "m"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.15
-    reference: {kind: numeric, method: cylinder_wake_surrogate}
-    datagen: {generator: cylinder_wake_2d, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "005"
-    name: kovasznay_flow
-    domain: fluid_dynamics
-    backbone: pinn_hard
-    template: T2
-    tier: A
-    inputs: [x, y]
-    outputs: [u, v, p]
-    bounds: {x: [-0.5, 1.0], y: [-0.5, 1.5]}
-    params: {Re: {value: 40.0, unit: "-"}}
-    hard_bc: true
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: kovasznay_exact}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "006"
-    name: beltrami_flow_2d
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T2
-    tier: A
-    inputs: [x, y, t]
-    outputs: [u, v, p]
-    bounds: {x: [0.0, 6.2831853], y: [0.0, 6.2831853], t: [0.0, 1.0]}
-    params: {nu: {value: 0.01, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: taylor_green_vortex}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "007"
-    name: shallow_water_dam_break_1d
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T1
-    tier: A
-    inputs: [x, t]
-    outputs: [h, u]
-    bounds: {x: [-5.0, 5.0], t: [0.0, 1.0]}
-    params: {g: {value: 9.81, unit: "m/s^2"}, h_L: {value: 2.0, unit: "m"}, h_R: {value: 0.5, unit: "m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: stoker_dam_break}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "008"
-    name: darcy_flow_2d
-    domain: fluid_dynamics
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [k_perm, x, y]
-    outputs: [p]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {f_src: {value: 1.0, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: fd_2d_darcy}
-    datagen: {generator: darcy_2d_fd, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "009"
-    name: kolmogorov_turbulence_2d
-    domain: fluid_dynamics
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [omega_0, x, y]
-    outputs: [omega_t]
-    bounds: {x: [0.0, 6.2831853], y: [0.0, 6.2831853]}
-    params: {nu: {value: 0.001, unit: "m^2/s"}, k_f: {value: 4.0, unit: "1/m"}, dt: {value: 0.1, unit: "s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.15
-    reference: {kind: numeric, method: pseudospectral_2d}
-    datagen: {generator: kolmogorov_2d_spectral, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "010"
-    name: poiseuille_womersley_flow
-    domain: fluid_dynamics
-    backbone: deeponet
-    template: T14
-    tier: A
-    inputs: [dp_dx, r, t]
-    outputs: [u]
-    bounds: {r: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {nu: {value: 0.01, unit: "m^2/s"}, R: {value: 1.0, unit: "m"}, omega: {value: 6.2831853, unit: "rad/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: womersley_series}
-    datagen: {generator: womersley_series, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "011"
-    name: naca0012_subsonic_pressure
-    domain: fluid_dynamics
-    backbone: mgn
-    template: T13
-    tier: B
-    inputs: [x, y, aoa]
-    outputs: [cp, u, v]
-    bounds: {x: [-1.0, 2.0], y: [-1.0, 1.0]}
-    params: {U_inf: {value: 1.0, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: panel_potential_flow}
-    datagen: {generator: naca0012_mesh, nodes: 64, samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "012"
-    name: microfluidic_t_junction
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [x, y]
-    outputs: [c]
-    bounds: {x: [0.0, 2.0], y: [-0.5, 0.5]}
-    params: {Pe: {value: 20.0, unit: "-"}, D: {value: 0.05, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: manufactured, method: prescribed_vel_adr}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "013"
-    name: sod_shock_tube
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T3
-    tier: A
-    inputs: [x, t]
-    outputs: [rho, u, p]
-    bounds: {x: [0.0, 1.0], t: [0.0, 0.2]}
-    params: {gamma: {value: 1.4, unit: "-"}, nu_art: {value: 0.002, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: exact_riemann}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "014"
-    name: rayleigh_benard_convection
-    domain: fluid_dynamics
-    backbone: pinn
-    template: T2
-    tier: C
-    inputs: [x, y, t]
-    outputs: [u, v, p, T]
-    bounds: {x: [0.0, 2.0], y: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {Ra: {value: 2000.0, unit: "-"}, Pr: {value: 0.71, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.15
-    reference: {kind: numeric, method: boussinesq_low_ra_fd}
-    datagen: {generator: rayleigh_benard_2d, samples: 32}
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "015"
-    name: aero_3d_point_cloud
-    domain: fluid_dynamics
-    backbone: transolver
-    template: T14
-    tier: C
-    inputs: [x, y, z, aoa]
-    outputs: [cp]
-    bounds: {x: [-2.0, 2.0], y: [-2.0, 2.0], z: [-2.0, 2.0]}
-    params: {U_inf: {value: 1.0, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: analytic, method: potential_flow_ellipsoid}
-    datagen: {generator: ellipsoid_pointcloud_3d, points: 96, samples: 48}
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  # ==================== HEAT TRANSFER & THERMODYNAMICS (016-030) ====================
-  - id: "016"
-    name: transient_heat_rod_1d
-    domain: heat_transfer
-    backbone: pinn_hard
-    template: T4
-    tier: A
-    inputs: [x, t]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {alpha: {value: 0.1, unit: "m^2/s"}}
-    hard_bc: true
-    fourier_features: false
-    target_rel_l2: 0.02
-    reference: {kind: analytic, method: fourier_series_heat}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "017"
-    name: steady_plate_dirichlet_neumann
-    domain: heat_transfer
-    backbone: pinn
-    template: T5
-    tier: A
-    inputs: [x, y]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {k: {value: 1.0, unit: "W/(m*K)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: laplace_fourier_plate}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "018"
-    name: transient_multimaterial_conduction
-    domain: heat_transfer
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [k_field, x, y]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {dt: {value: 0.05, unit: "s"}, rho_cp: {value: 1.0, unit: "J/(m^3*K)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: fd_2d_conduction}
-    datagen: {generator: multimaterial_heat_2d, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "019"
-    name: stefan_melting_front
-    domain: heat_transfer
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [x, t]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], t: [0.05, 1.0]}
-    params: {alpha: {value: 0.25, unit: "m^2/s"}, Ste: {value: 0.5, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: neumann_similarity}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "020"
-    name: radiative_conductive_fin
-    domain: heat_transfer
-    backbone: pinn
-    template: T4
-    tier: B
-    inputs: [x]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0]}
-    params: {N_rad: {value: 1.5, unit: "-"}, T_b: {value: 1.0, unit: "-"}, T_inf: {value: 0.2, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: numeric, method: shooting_bvp}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "021"
-    name: inverse_thermal_conductivity
-    domain: heat_transfer
-    backbone: pinn_inverse
-    template: T4
-    tier: B
-    inputs: [x, t]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {k_true: {value: 0.35, unit: "W/(m*K)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: noisy_sensor_heat_1d}
-    datagen: {generator: heat_1d_noisy_sensors, samples: 128}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "022"
-    name: cold_plate_conjugate_heat
-    domain: heat_transfer
-    backbone: mgn
-    template: T13
-    tier: B
-    inputs: [x, y, q_src]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], y: [0.0, 0.5]}
-    params: {k_solid: {value: 10.0, unit: "W/(m*K)"}, k_fluid: {value: 0.6, unit: "W/(m*K)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: fd_conjugate_mesh}
-    datagen: {generator: cold_plate_mesh, nodes: 64, samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "023"
-    name: heat_sink_fin_array
-    domain: heat_transfer
-    backbone: transolver
-    template: T14
-    tier: A
-    inputs: [x, y, z, h_conv]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0], z: [0.0, 0.5]}
-    params: {k: {value: 200.0, unit: "W/(m*K)"}, T_base: {value: 350.0, unit: "K"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: fin_efficiency_3d}
-    datagen: {generator: heatsink_pointcloud, points: 96, samples: 48}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "024"
-    name: boundary_heat_flux_operator
-    domain: heat_transfer
-    backbone: pi_deeponet
-    template: T4
-    tier: A
-    inputs: [q_b, x, t]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {alpha: {value: 0.1, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: duhamel_series}
-    datagen: {generator: boundary_flux_heat, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "025"
-    name: laser_welding_moving_source
-    domain: heat_transfer
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [x, y]
-    outputs: [T]
-    bounds: {x: [-1.0, 1.0], y: [0.05, 1.0]}
-    params: {v: {value: 0.5, unit: "m/s"}, alpha: {value: 0.1, unit: "m^2/s"}, q_pow: {value: 10.0, unit: "W/m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: rosenthal_quasi_steady}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "026"
-    name: cryogenic_tank_boiloff
-    domain: heat_transfer
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [T_liq, m_boil]
-    bounds: {t: [0.0, 10.0]}
-    params: {h_fg: {value: 200.0, unit: "kJ/kg"}, c_p: {value: 9.0, unit: "kJ/(kg*K)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_cryo_stratified}
-    datagen: {generator: cryo_boiloff_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "027"
-    name: counter_flow_heat_exchanger
-    domain: heat_transfer
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [x]
-    outputs: [T_h, T_c]
-    bounds: {x: [0.0, 1.0]}
-    params: {ntu_h: {value: 1.5, unit: "-"}, ntu_c: {value: 2.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.02
-    reference: {kind: analytic, method: counter_flow_steady}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "028"
-    name: inverse_boundary_heat_flux
-    domain: heat_transfer
-    backbone: pinn_inverse
-    template: T4
-    tier: B
-    inputs: [x, t]
-    outputs: [T]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {alpha: {value: 0.2, unit: "m^2/s"}, q_true: {value: 1.5, unit: "W/m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: inverse_flux_sensors}
-    datagen: {generator: inverse_flux_sensors, samples: 128}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "029"
-    name: telegraph_hyperbolic_heat
-    domain: heat_transfer
-    backbone: pinn
-    template: T6
-    tier: A
-    inputs: [x, t]
-    outputs: [T]
-    bounds: {x: [0.0, 3.14159265], t: [0.0, 1.0]}
-    params: {tau_q: {value: 0.2, unit: "s"}, alpha: {value: 0.5, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: cattaneo_vernotte_mode}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "030"
-    name: frank_kamenetskii_ignition
-    domain: heat_transfer
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [x]
-    outputs: [theta]
-    bounds: {x: [-1.0, 1.0]}
-    params: {delta_fk: {value: 0.5, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: fk_1d_slab}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  # ==================== SOLID MECHANICS & ACOUSTICS (031-045) ====================
-  - id: "031"
-    name: cantilever_euler_bernoulli
-    domain: solid_mechanics
-    backbone: pinn_hard
-    template: T7
-    tier: A
-    inputs: [x]
-    outputs: [w]
-    bounds: {x: [0.0, 1.0]}
-    params: {EI: {value: 1.0, unit: "N*m^2"}, q_0: {value: -1.0, unit: "N/m"}}
-    hard_bc: true
-    fourier_features: false
-    target_rel_l2: 0.02
-    reference: {kind: analytic, method: euler_bernoulli_polynomial}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "032"
-    name: timoshenko_beam
-    domain: solid_mechanics
-    backbone: pinn
-    template: T7
-    tier: A
-    inputs: [x]
-    outputs: [w, phi]
-    bounds: {x: [0.0, 1.0]}
-    params: {EI: {value: 1.0, unit: "N*m^2"}, kGA: {value: 10.0, unit: "N"}, q_0: {value: -1.0, unit: "N/m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: timoshenko_exact}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "033"
-    name: kirchhoff_love_plate
-    domain: solid_mechanics
-    backbone: pinn
-    template: T7
-    tier: A
-    inputs: [x, y]
-    outputs: [w]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {D_flex: {value: 1.0, unit: "N*m"}, q_0: {value: 1.0, unit: "Pa"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: navier_plate_series}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "034"
-    name: kirsch_plate_hole
-    domain: solid_mechanics
-    backbone: pinn
-    template: T7
-    tier: A
-    inputs: [x, y]
-    outputs: [u_x, u_y]
-    bounds: {x: [0.5, 2.0], y: [0.5, 2.0]}
-    params: {E: {value: 10.0, unit: "Pa"}, nu: {value: 0.3, unit: "-"}, a: {value: 0.3, unit: "m"}, sigma_inf: {value: 1.0, unit: "Pa"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: kirsch_stress_field}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "035"
-    name: neo_hookean_membrane
-    domain: solid_mechanics
-    backbone: pinn
-    template: T7
-    tier: C
-    inputs: [x, y]
-    outputs: [u_x, u_y]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {mu: {value: 1.0, unit: "Pa"}, lam: {value: 2.0, unit: "Pa"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: manufactured, method: neohookean_2d_patch}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "036"
-    name: vibrating_string
-    domain: solid_mechanics
-    backbone: pinn
-    template: T6
-    tier: A
-    inputs: [x, t]
-    outputs: [u]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {c: {value: 1.0, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: dalambert_standing_wave}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "037"
-    name: acoustic_helmholtz_scattering
-    domain: solid_mechanics
-    backbone: pinn
-    template: T5
-    tier: A
-    inputs: [x, y]
-    outputs: [p_re, p_im]
-    bounds: {x: [-2.0, 2.0], y: [-2.0, 2.0]}
-    params: {k_wave: {value: 3.0, unit: "1/m"}, r_cyl: {value: 0.5, unit: "m"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: bessel_hankel_scattering}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "038"
-    name: elastic_waves_heterogeneous
-    domain: solid_mechanics
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [c_field, x, y]
-    outputs: [u_t]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {dt: {value: 0.05, unit: "s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: fd_2d_wave}
-    datagen: {generator: elastic_wave_2d_fd, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "039"
-    name: beam_load_to_deflection
-    domain: solid_mechanics
-    backbone: deeponet
-    template: T14
-    tier: A
-    inputs: [q_load, x]
-    outputs: [w]
-    bounds: {x: [0.0, 1.0]}
-    params: {EI: {value: 1.0, unit: "N*m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: beam_greens_function}
-    datagen: {generator: beam_green_operator, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "040"
-    name: truss_frame_stress_mesh
-    domain: solid_mechanics
-    backbone: mgn
-    template: T13
-    tier: B
-    inputs: [x, y, f_load]
-    outputs: [u_x, u_y, sigma]
-    bounds: {x: [0.0, 4.0], y: [0.0, 1.0]}
-    params: {EA: {value: 100.0, unit: "N"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: direct_stiffness_solver}
-    datagen: {generator: truss_stiffness_mesh, nodes: 18, samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "041"
-    name: elasto_plastic_bar
-    domain: solid_mechanics
-    backbone: pinn
-    template: T7
-    tier: B
-    inputs: [x, t]
-    outputs: [u, eps_p]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {E: {value: 10.0, unit: "Pa"}, H_iso: {value: 2.0, unit: "Pa"}, sigma_y: {value: 1.0, unit: "Pa"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: return_mapping_1d}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "042"
-    name: inverse_youngs_modulus
-    domain: solid_mechanics
-    backbone: pinn_inverse
-    template: T7
-    tier: B
-    inputs: [x, y]
-    outputs: [u_x, u_y]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {E_true: {value: 5.0, unit: "Pa"}, nu: {value: 0.3, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: elastography_displacement_data}
-    datagen: {generator: elastography_2d_sensors, samples: 128}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "043"
-    name: phase_field_brittle_fracture
-    domain: solid_mechanics
-    backbone: pinn
-    template: T7
-    tier: C
-    inputs: [x]
-    outputs: [u, d]
-    bounds: {x: [-1.0, 1.0]}
-    params: {l_c: {value: 0.15, unit: "m"}, G_c: {value: 1.0, unit: "N/m"}, E: {value: 1.0, unit: "Pa"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: analytic, method: at2_1d_bar}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "044"
-    name: drumhead_eigenvalue
-    domain: solid_mechanics
-    backbone: pinn
-    template: T5
-    tier: A
-    inputs: [x, y]
-    outputs: [u]
-    bounds: {x: [-1.0, 1.0], y: [-1.0, 1.0]}
-    params: {k_eig: {value: 2.4048256, unit: "1/m"}, R: {value: 1.0, unit: "m"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: bessel_j0_zero}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "045"
-    name: duffing_oscillator
-    domain: solid_mechanics
-    backbone: pikan
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [x, v]
-    bounds: {t: [0.0, 5.0]}
-    params: {alpha: {value: 1.0, unit: "1/s^2"}, beta: {value: 0.5, unit: "1/(m^2*s^2)"}, delta: {value: 0.1, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: numeric, method: rk4_duffing}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  # ==================== ELECTROMAGNETICS & PHOTONICS (046-060) ====================
-  - id: "046"
-    name: electrostatics_2d_dipole
-    domain: electromagnetics
-    backbone: pinn
-    template: T5
-    tier: A
-    inputs: [x, y]
-    outputs: [phi]
-    bounds: {x: [-1.0, 1.0], y: [-1.0, 1.0]}
-    params: {eps_soft: {value: 0.15, unit: "m"}, q: {value: 1.0, unit: "C/m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: softened_dipole_2d}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "047"
-    name: maxwell_1d_tem
-    domain: electromagnetics
-    backbone: pinn
-    template: T6
-    tier: A
-    inputs: [x, t]
-    outputs: [E_y, H_z]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {eps: {value: 1.0, unit: "-"}, mu: {value: 1.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: tem_standing_mode}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "048"
-    name: tmz_dielectric_waveguide
-    domain: electromagnetics
-    backbone: pinn
-    template: T6
-    tier: A
-    inputs: [x, y]
-    outputs: [E_z]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {k_0: {value: 4.4428829, unit: "1/m"}, n_core: {value: 1.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: slab_waveguide_mode}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "049"
-    name: photonic_crystal_scattering
-    domain: electromagnetics
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [eps_field, x, y]
-    outputs: [E_z]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {k_0: {value: 4.0, unit: "1/m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: fd_2d_helmholtz}
-    datagen: {generator: photonic_crystal_2d, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "050"
-    name: schrodinger_harmonic_oscillator
-    domain: electromagnetics
-    backbone: pikan
-    template: T8
-    tier: A
-    inputs: [x]
-    outputs: [psi]
-    bounds: {x: [-3.0, 3.0]}
-    params: {omega: {value: 1.0, unit: "1/s"}, E_n: {value: 0.5, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: hermite_eigenstate}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "051"
-    name: nls_soliton
-    domain: electromagnetics
-    backbone: pinn
-    template: T8
-    tier: A
-    inputs: [x, t]
-    outputs: [u, v]
-    bounds: {x: [-5.0, 5.0], t: [0.0, 1.0]}
-    params: {beta: {value: 1.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: sech_soliton}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "052"
-    name: magnetostatics_vector_potential
-    domain: electromagnetics
-    backbone: pinn
-    template: T5
-    tier: A
-    inputs: [x, y]
-    outputs: [A_z]
-    bounds: {x: [-1.0, 1.0], y: [-1.0, 1.0]}
-    params: {mu_0: {value: 1.0, unit: "H/m"}, r_wire: {value: 0.2, unit: "m"}, J_0: {value: 1.0, unit: "A/m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: wire_vector_potential}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "053"
-    name: telegrapher_transmission_line
-    domain: electromagnetics
-    backbone: deeponet
-    template: T14
-    tier: A
-    inputs: [v_in, x, t]
-    outputs: [V, I]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {L: {value: 1.0, unit: "H/m"}, C: {value: 1.0, unit: "F/m"}, R: {value: 0.1, unit: "Ohm/m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: telegrapher_fd_series}
-    datagen: {generator: telegrapher_line, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "054"
-    name: metasurface_scattering
-    domain: electromagnetics
-    backbone: transolver
-    template: T14
-    tier: C
-    inputs: [x, y, eps_meta]
-    outputs: [E_re, E_im]
-    bounds: {x: [-1.0, 1.0], y: [-1.0, 1.0]}
-    params: {k_0: {value: 3.0, unit: "1/m"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: analytic, method: metasurface_2d_scatterer}
-    datagen: {generator: metasurface_pointcloud, points: 64, samples: 48}
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "055"
-    name: plasma_drift_diffusion_sheath
-    domain: electromagnetics
-    backbone: pinn
-    template: T5
-    tier: B
-    inputs: [x]
-    outputs: [n_e, n_i, phi]
-    bounds: {x: [0.0, 1.0]}
-    params: {lambda_D: {value: 0.1, unit: "m"}, mu_e: {value: 1.0, unit: "m^2/(V*s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: fd_1d_sheath}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "056"
-    name: eikonal_traveltime
-    domain: electromagnetics
-    backbone: pinn
-    template: T5
-    tier: A
-    inputs: [x, y]
-    outputs: [T_arr]
-    bounds: {x: [-1.0, 1.0], y: [-1.0, 1.0]}
-    params: {v_0: {value: 1.0, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: constant_vel_eikonal}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "057"
-    name: inverse_permittivity_tomography
-    domain: electromagnetics
-    backbone: pinn_inverse
-    template: T6
-    tier: B
-    inputs: [x, y]
-    outputs: [E_re, E_im]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {k_0: {value: 3.14159265, unit: "1/m"}, eps_true: {value: 2.25, unit: "-"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.10
-    reference: {kind: analytic, method: permittivity_tomography_sensors}
-    datagen: {generator: permittivity_2d_sensors, samples: 128}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "058"
-    name: sine_gordon_josephson
-    domain: electromagnetics
-    backbone: pinn
-    template: T6
-    tier: A
-    inputs: [x, t]
-    outputs: [phi]
-    bounds: {x: [-4.0, 4.0], t: [0.0, 1.0]}
-    params: {v: {value: 0.5, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: sine_gordon_kink}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "059"
-    name: grad_shafranov_equilibrium
-    domain: electromagnetics
-    backbone: pinn
-    template: T5
-    tier: C
-    inputs: [R, Z]
-    outputs: [psi]
-    bounds: {R: [0.5, 1.5], Z: [-0.5, 0.5]}
-    params: {R_0: {value: 1.0, unit: "m"}, F_0: {value: 1.0, unit: "T*m"}, p_0: {value: 0.5, unit: "Pa"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: solovev_equilibrium}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "060"
-    name: fiber_pulse_nlse
-    domain: electromagnetics
-    backbone: fno1d
-    template: T14
-    tier: B
-    inputs: [A_0, t]
-    outputs: [A_re, A_im]
-    bounds: {t: [-5.0, 5.0]}
-    params: {beta2: {value: -1.0, unit: "ps^2/km"}, gamma: {value: 1.0, unit: "1/(W*km)"}, z_prop: {value: 0.5, unit: "km"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: split_step_fourier}
-    datagen: {generator: fiber_nlse_1d, grid: [64], samples: 64}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  # ==================== CHEMICAL, BIOPROCESS & REACTION-DIFFUSION (061-075) ====================
-  - id: "061"
-    name: gray_scott_1d
-    domain: chemical_bio
-    backbone: fno1d
-    template: T14
-    tier: B
-    inputs: [u_0, v_0, x]
-    outputs: [u_t, v_t]
-    bounds: {x: [0.0, 2.5]}
-    params: {D_u: {value: 2e-5, unit: "m^2/s"}, D_v: {value: 1e-5, unit: "m^2/s"}, F: {value: 0.04, unit: "1/s"}, k: {value: 0.06, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: spectral_gray_scott_1d}
-    datagen: {generator: gray_scott_1d, grid: [64], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "062"
-    name: brusselator_turing_2d
-    domain: chemical_bio
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [u_0, v_0, x, y]
-    outputs: [u_t, v_t]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {D_u: {value: 0.002, unit: "m^2/s"}, D_v: {value: 0.016, unit: "m^2/s"}, a: {value: 2.0, unit: "-"}, b: {value: 5.2, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: spectral_brusselator_2d}
-    datagen: {generator: brusselator_2d, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "063"
-    name: fisher_kpp
-    domain: chemical_bio
-    backbone: pinn
-    template: T1
-    tier: A
-    inputs: [x, t]
-    outputs: [u]
-    bounds: {x: [-5.0, 5.0], t: [0.0, 1.0]}
-    params: {D: {value: 1.0, unit: "m^2/s"}, r: {value: 1.0, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: ablowitz_zeppetella_wave}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "064"
-    name: allen_cahn
-    domain: chemical_bio
-    backbone: pinn_causal
-    template: T1
-    tier: B
-    inputs: [x, t]
-    outputs: [u]
-    bounds: {x: [-1.0, 1.0], t: [0.0, 1.0]}
-    params: {eps2: {value: 0.0001, unit: "m^2"}, gamma: {value: 5.0, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: fd_allen_cahn}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "065"
-    name: cahn_hilliard
-    domain: chemical_bio
-    backbone: pinn
-    template: T1
-    tier: B
-    inputs: [x, t]
-    outputs: [c, mu]
-    bounds: {x: [-1.0, 1.0], t: [0.0, 0.5]}
-    params: {M: {value: 0.01, unit: "m^2/s"}, eps2: {value: 0.01, unit: "m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: spectral_cahn_hilliard}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "066"
-    name: fed_batch_monod_bioreactor
-    domain: chemical_bio
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [X, S, V]
-    bounds: {t: [0.0, 5.0]}
-    params: {mu_max: {value: 0.5, unit: "1/h"}, K_s: {value: 0.2, unit: "g/L"}, Y_xs: {value: 0.5, unit: "g/g"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_monod}
-    datagen: {generator: monod_bioreactor_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "067"
-    name: non_isothermal_cstr
-    domain: chemical_bio
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [C_A, T]
-    bounds: {t: [0.0, 4.0]}
-    params: {k_0: {value: 1.0, unit: "1/s"}, E_R: {value: 1.5, unit: "K"}, tau: {value: 1.0, unit: "s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_cstr}
-    datagen: {generator: cstr_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "068"
-    name: plug_flow_reactor_dispersion
-    domain: chemical_bio
-    backbone: pinn
-    template: T1
-    tier: A
-    inputs: [x]
-    outputs: [c]
-    bounds: {x: [0.0, 1.0]}
-    params: {Pe: {value: 5.0, unit: "-"}, Da: {value: 1.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.02
-    reference: {kind: analytic, method: danckwerts_pfr_steady}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "069"
-    name: belousov_zhabotinsky_oregonator
-    domain: chemical_bio
-    backbone: neural_ode
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [x, y, z]
-    bounds: {t: [0.0, 2.0]}
-    params: {eps: {value: 0.05, unit: "-"}, f_stiff: {value: 1.5, unit: "-"}, q: {value: 0.002, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: radau_oregonator}
-    datagen: {generator: oregonator_stiff_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "070"
-    name: three_compartment_pk
-    domain: chemical_bio
-    backbone: ude
-    template: T12
-    tier: A
-    inputs: [t]
-    outputs: [c1, c2, c3]
-    bounds: {t: [0.0, 6.0]}
-    params: {k10: {value: 0.4, unit: "1/h"}, k12: {value: 0.2, unit: "1/h"}, k21: {value: 0.15, unit: "1/h"}, k13: {value: 0.1, unit: "1/h"}, k31: {value: 0.05, unit: "1/h"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: matrix_exp_pk}
-    datagen: {generator: pk_3comp_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "071"
-    name: seir_time_varying_beta
-    domain: chemical_bio
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [S, E, I, R]
-    bounds: {t: [0.0, 10.0]}
-    params: {sigma: {value: 0.3, unit: "1/d"}, gamma: {value: 0.2, unit: "1/d"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_seir_beta_t}
-    datagen: {generator: seir_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "072"
-    name: lotka_volterra_closure
-    domain: chemical_bio
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [prey, pred]
-    bounds: {t: [0.0, 6.0]}
-    params: {alpha: {value: 1.5, unit: "1/s"}, beta: {value: 1.0, unit: "1/s"}, delta: {value: 0.75, unit: "1/s"}, gamma: {value: 1.0, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_lotka_volterra}
-    datagen: {generator: lotka_volterra_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "073"
-    name: michaelis_menten_stiff
-    domain: chemical_bio
-    backbone: neural_ode
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [S, E, C, P]
-    bounds: {t: [0.0, 4.0]}
-    params: {k_f: {value: 2.0, unit: "1/(M*s)"}, k_r: {value: 1.0, unit: "1/s"}, k_cat: {value: 0.5, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: radau_michaelis_menten}
-    datagen: {generator: michaelis_menten_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "074"
-    name: packed_bed_breakthrough
-    domain: chemical_bio
-    backbone: deeponet
-    template: T14
-    tier: A
-    inputs: [c_in, x, t]
-    outputs: [c]
-    bounds: {x: [0.0, 1.0], t: [0.0, 2.0]}
-    params: {u_sup: {value: 1.0, unit: "m/s"}, D_ax: {value: 0.05, unit: "m^2/s"}, k_ads: {value: 0.5, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: ogata_banks_breakthrough}
-    datagen: {generator: packed_bed_operator, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "075"
-    name: keller_segel_chemotaxis_2d
-    domain: chemical_bio
-    backbone: pinn
-    template: T1
-    tier: C
-    inputs: [x, y, t]
-    outputs: [rho, c]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0], t: [0.0, 0.2]}
-    params: {chi: {value: 0.2, unit: "m^2/s"}, D_rho: {value: 0.1, unit: "m^2/s"}, D_c: {value: 0.5, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: manufactured, method: keller_segel_preblowup}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  # ==================== ENERGY, BATTERIES & GRID (076-090) ====================
-  - id: "076"
-    name: single_particle_model_diffusion
-    domain: energy_grid
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [r, t]
-    outputs: [c_s]
-    bounds: {r: [0.05, 1.0], t: [0.0, 1.0]}
-    params: {D_s: {value: 0.2, unit: "m^2/s"}, j_n: {value: -0.1, unit: "mol/(m^2*s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: spherical_diffusion_series}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "077"
-    name: reduced_dfn_electrolyte
-    domain: energy_grid
-    backbone: pi_deeponet
-    template: T14
-    tier: B
-    inputs: [I_app, x, t]
-    outputs: [c_e]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {D_e: {value: 0.1, unit: "m^2/s"}, t_plus: {value: 0.38, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: fd_electrolyte_1d}
-    datagen: {generator: dfn_electrolyte_1d, sensors: 16, samples: 48}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "078"
-    name: battery_ecm_thermal_aging
-    domain: energy_grid
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [soc, T_cell, q_loss]
-    bounds: {t: [0.0, 5.0]}
-    params: {Q_nom: {value: 2.5, unit: "Ah"}, R_0: {value: 0.05, unit: "Ohm"}, C_th: {value: 50.0, unit: "J/K"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_ecm_thermal}
-    datagen: {generator: battery_ecm_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "079"
-    name: soh_capacity_fade
-    domain: energy_grid
-    backbone: neural_ode
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [soh]
-    bounds: {t: [0.0, 10.0]}
-    params: {k_fade: {value: 0.02, unit: "1/cycle"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: numeric, method: synthetic_fade_curve}
-    datagen: {generator: soh_fade_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "080"
-    name: swing_equation_stability
-    domain: energy_grid
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [delta, omega]
-    bounds: {t: [0.0, 5.0]}
-    params: {H: {value: 3.0, unit: "s"}, D: {value: 0.2, unit: "pu"}, P_m: {value: 0.8, unit: "pu"}, P_max: {value: 1.5, unit: "pu"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_swing_eqn}
-    datagen: {generator: swing_equation_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "081"
-    name: ac_power_flow_bus_voltage
-    domain: energy_grid
-    backbone: mgn
-    template: T13
-    tier: B
-    inputs: [p_inj, q_inj, v_set]
-    outputs: [v_mag, theta]
-    bounds: {p_inj: [-2.0, 2.0], q_inj: [-1.0, 1.0]}
-    params: {S_base: {value: 100.0, unit: "MVA"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: newton_raphson_ieee_bus}
-    datagen: {generator: ac_power_flow_graph, nodes: 6, samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "082"
-    name: wind_turbine_wake_deficit
-    domain: energy_grid
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [u_inflow, x, y]
-    outputs: [u_wake]
-    bounds: {x: [0.0, 10.0], y: [-2.0, 2.0]}
-    params: {C_T: {value: 0.8, unit: "-"}, k_wake: {value: 0.05, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: jensen_gaussian_wake}
-    datagen: {generator: wind_wake_2d, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "083"
-    name: solar_pv_drift_diffusion
-    domain: energy_grid
-    backbone: pinn
-    template: T5
-    tier: B
-    inputs: [x]
-    outputs: [phi, n, p]
-    bounds: {x: [-1.0, 1.0]}
-    params: {lambda_D: {value: 0.15, unit: "um"}, n_i: {value: 1.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: fd_pn_junction}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "084"
-    name: pem_fuel_cell_membrane
-    domain: energy_grid
-    backbone: pinn
-    template: T1
-    tier: B
-    inputs: [x, t]
-    outputs: [lambda_w]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {D_w: {value: 0.1, unit: "m^2/s"}, n_d: {value: 0.2, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: fd_pem_membrane}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "085"
-    name: district_heating_thermal_delay
-    domain: energy_grid
-    backbone: mgn
-    template: T13
-    tier: B
-    inputs: [t_in, m_dot, length]
-    outputs: [t_node]
-    bounds: {t_in: [300.0, 370.0], m_dot: [1.0, 10.0]}
-    params: {U_loss: {value: 0.05, unit: "W/(m*K)"}, c_p: {value: 4180.0, unit: "J/(kg*K)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: plug_flow_pipe_network}
-    datagen: {generator: district_heating_graph, nodes: 8, samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "086"
-    name: geothermal_heat_extraction
-    domain: energy_grid
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [k_rock, x, y]
-    outputs: [T_rock]
-    bounds: {x: [0.0, 1.0], y: [0.0, 1.0]}
-    params: {alpha: {value: 0.05, unit: "m^2/s"}, q_extract: {value: 1.0, unit: "W/m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: fd_2d_geothermal}
-    datagen: {generator: geothermal_2d_fd, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "087"
-    name: hydro_surge_tank_oscillation
-    domain: energy_grid
-    backbone: ude
-    template: T12
-    tier: A
-    inputs: [t]
-    outputs: [z_surge, q_tun]
-    bounds: {t: [0.0, 10.0]}
-    params: {omega_0: {value: 1.0, unit: "rad/s"}, k_fric: {value: 0.05, unit: "1/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: surge_tank_linear_limit}
-    datagen: {generator: hydro_surge_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "088"
-    name: supercapacitor_transmission_line
-    domain: energy_grid
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [x, t]
-    outputs: [V]
-    bounds: {x: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {RC: {value: 1.0, unit: "s/m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: rc_line_series}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "089"
-    name: building_multizone_rc
-    domain: energy_grid
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [T1, T2, T3]
-    bounds: {t: [0.0, 8.0]}
-    params: {C_z: {value: 10.0, unit: "kJ/K"}, R_wall: {value: 2.0, unit: "K/kW"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_rc_building}
-    datagen: {generator: building_rc_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "090"
-    name: transformer_hotspot_thermal
-    domain: energy_grid
-    backbone: deeponet
-    template: T14
-    tier: A
-    inputs: [i_load, t]
-    outputs: [T_hs]
-    bounds: {t: [0.0, 4.0]}
-    params: {tau_oil: {value: 1.5, unit: "h"}, tau_wnd: {value: 0.2, unit: "h"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: iec_lumped_hotspot}
-    datagen: {generator: transformer_thermal_operator, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  # ==================== AEROSPACE, ORBITAL & GEOPHYSICAL (091-105) ====================
-  - id: "091"
-    name: two_body_kepler
-    domain: aerospace_geo
-    backbone: pinn
-    template: T12
-    tier: A
-    inputs: [t]
-    outputs: [x, y, vx, vy]
-    bounds: {t: [0.0, 6.2831853]}
-    params: {mu_g: {value: 1.0, unit: "m^3/s^2"}}
-    hard_bc: false
-    fourier_features: true
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: kepler_circular_orbit}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "092"
-    name: j2_drag_closure
-    domain: aerospace_geo
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [rx, ry, rz, vx, vy, vz]
-    bounds: {t: [0.0, 6.2831853]}
-    params: {mu_g: {value: 1.0, unit: "m^3/s^2"}, J2: {value: 0.0010826, unit: "-"}, c_drag: {value: 0.01, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_j2_drag}
-    datagen: {generator: j2_drag_orbit_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "093"
-    name: cr3bp_halo_orbit
-    domain: aerospace_geo
-    backbone: pinn
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [x, y, z, vx, vy, vz]
-    bounds: {t: [0.0, 2.0]}
-    params: {mu_mass: {value: 0.01215, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: rk4_cr3bp_jacobi}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "094"
-    name: reentry_heating_deceleration
-    domain: aerospace_geo
-    backbone: ude
-    template: T12
-    tier: A
-    inputs: [t]
-    outputs: [v, h, q_dot]
-    bounds: {t: [0.0, 5.0]}
-    params: {beta_b: {value: 1.0, unit: "kg/m^2"}, H_scale: {value: 1.0, unit: "km"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: allen_eggers_limit}
-    datagen: {generator: reentry_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "095"
-    name: rigid_body_attitude_euler
-    domain: aerospace_geo
-    backbone: neural_ode
-    template: T12
-    tier: A
-    inputs: [t]
-    outputs: [w1, w2, w3]
-    bounds: {t: [0.0, 4.0]}
-    params: {I1: {value: 1.0, unit: "kg*m^2"}, I2: {value: 2.0, unit: "kg*m^2"}, I3: {value: 3.0, unit: "kg*m^2"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: euler_torque_free_invariants}
-    datagen: {generator: rigid_body_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "096"
-    name: quasi_1d_nozzle
-    domain: aerospace_geo
-    backbone: pinn
-    template: T3
-    tier: A
-    inputs: [x]
-    outputs: [rho, u, p]
-    bounds: {x: [0.0, 1.0]}
-    params: {gamma: {value: 1.4, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: isentropic_area_mach}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "097"
-    name: richards_soil_moisture
-    domain: aerospace_geo
-    backbone: pinn
-    template: T4
-    tier: B
-    inputs: [z, t]
-    outputs: [theta]
-    bounds: {z: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {D_0: {value: 0.1, unit: "m^2/s"}, K_s: {value: 0.05, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: fd_1d_richards}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "098"
-    name: seismic_velocity_inversion
-    domain: aerospace_geo
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [v_model, x, z]
-    outputs: [u_wave]
-    bounds: {x: [0.0, 1.0], z: [0.0, 1.0]}
-    params: {f_peak: {value: 5.0, unit: "Hz"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: fd_2d_acoustic_seismic}
-    datagen: {generator: seismic_wave_2d, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "099"
-    name: kdv_soliton
-    domain: aerospace_geo
-    backbone: pinn
-    template: T1
-    tier: A
-    inputs: [x, t]
-    outputs: [u]
-    bounds: {x: [-5.0, 5.0], t: [0.0, 1.0]}
-    params: {c_sol: {value: 1.0, unit: "m/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: kdv_sech2_soliton}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "100"
-    name: lorenz63_closure
-    domain: aerospace_geo
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [x, y, z]
-    bounds: {t: [0.0, 1.0]}
-    params: {sigma: {value: 10.0, unit: "-"}, rho: {value: 28.0, unit: "-"}, beta: {value: 2.6666667, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: rk4_lorenz63_short}
-    datagen: {generator: lorenz63_ode, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "101"
-    name: lorenz96_parameterization
-    domain: aerospace_geo
-    backbone: fno1d
-    template: T14
-    tier: B
-    inputs: [X_0, x]
-    outputs: [X_t]
-    bounds: {x: [0.0, 1.0]}
-    params: {F_forc: {value: 8.0, unit: "-"}, dt: {value: 0.05, unit: "s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: rk4_lorenz96_short}
-    datagen: {generator: lorenz96_1d, grid: [32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "102"
-    name: barotropic_vorticity_jet
-    domain: aerospace_geo
-    backbone: fno2d
-    template: T14
-    tier: B
-    inputs: [zeta_0, x, y]
-    outputs: [zeta_t]
-    bounds: {x: [0.0, 6.2831853], y: [0.0, 6.2831853]}
-    params: {beta_rossby: {value: 1.0, unit: "1/(m*s)"}, nu: {value: 0.001, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: pseudospectral_barotropic}
-    datagen: {generator: barotropic_2d_spectral, grid: [32, 32], samples: 48}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
-
-  - id: "103"
-    name: shallow_ice_approximation
-    domain: aerospace_geo
-    backbone: pinn
-    template: T4
-    tier: A
-    inputs: [r, t]
-    outputs: [H]
-    bounds: {r: [0.05, 1.0], t: [0.5, 1.5]}
-    params: {Gamma: {value: 1.0, unit: "-"}, n_glen: {value: 3.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: halfar_similarity}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "104"
-    name: buckley_leverett_co2
-    domain: aerospace_geo
-    backbone: pinn
-    template: T1
-    tier: A
-    inputs: [x, t]
-    outputs: [S_w]
-    bounds: {x: [0.0, 1.0], t: [0.0, 0.5]}
-    params: {M_visc: {value: 2.0, unit: "-"}, nu_art: {value: 0.003, unit: "m^2/s"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: rankine_hugoniot_welge}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "105"
-    name: lane_emden
-    domain: aerospace_geo
-    backbone: pikan
-    template: T12
-    tier: A
-    inputs: [xi]
-    outputs: [theta]
-    bounds: {xi: [0.05, 3.14159265]}
-    params: {n_poly: {value: 1.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: lane_emden_n1_sinc}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  # ==================== QUANT FINANCE & STOCHASTIC CONTROL (106-120) ====================
-  - id: "106"
-    name: black_scholes_vanilla
-    domain: quant_finance
-    backbone: pinn_hard
-    template: T9
-    tier: A
-    inputs: [S, t]
-    outputs: [V]
-    bounds: {S: [0.1, 200.0], t: [0.0, 1.0]}
-    params: {r: {value: 0.05, unit: "1/yr"}, sigma: {value: 0.2, unit: "1/sqrt(yr)"}, K: {value: 100.0, unit: "$"}}
-    hard_bc: true
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: black_scholes_closed_form}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "107"
-    name: basket_option_2d
-    domain: quant_finance
-    backbone: pinn
-    template: T9
-    tier: A
-    inputs: [S1, S2, t]
-    outputs: [V]
-    bounds: {S1: [20.0, 180.0], S2: [20.0, 180.0], t: [0.0, 1.0]}
-    params: {r: {value: 0.05, unit: "1/yr"}, sigma1: {value: 0.2, unit: "1/sqrt(yr)"}, sigma2: {value: 0.25, unit: "1/sqrt(yr)"}, rho: {value: 0.5, unit: "-"}, K: {value: 100.0, unit: "$"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.05
-    reference: {kind: analytic, method: geometric_basket_closed_form}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "108"
-    name: american_option_free_boundary
-    domain: quant_finance
-    backbone: pinn
-    template: T9
-    tier: C
-    inputs: [S, t]
-    outputs: [V]
-    bounds: {S: [10.0, 200.0], t: [0.0, 1.0]}
-    params: {r: {value: 0.05, unit: "1/yr"}, sigma: {value: 0.2, unit: "1/sqrt(yr)"}, K: {value: 100.0, unit: "$"}, rho_pen: {value: 100.0, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: numeric, method: crr_binomial_put}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "109"
-    name: heston_pde
-    domain: quant_finance
-    backbone: pinn
-    template: T9
-    tier: A
-    inputs: [S, v, t]
-    outputs: [V]
-    bounds: {S: [20.0, 180.0], v: [0.01, 0.25], t: [0.0, 1.0]}
-    params: {r: {value: 0.03, unit: "1/yr"}, kappa: {value: 2.0, unit: "1/yr"}, theta: {value: 0.04, unit: "-"}, xi: {value: 0.3, unit: "-"}, rho: {value: -0.5, unit: "-"}, K: {value: 100.0, unit: "$"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.06
-    reference: {kind: analytic, method: heston_characteristic_fn}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "110"
-    name: dupire_local_vol
-    domain: quant_finance
-    backbone: pinn_inverse
-    template: T9
-    tier: B
-    inputs: [K, T]
-    outputs: [C]
-    bounds: {K: [60.0, 140.0], T: [0.1, 1.0]}
-    params: {r: {value: 0.03, unit: "1/yr"}, sigma_0: {value: 0.2, unit: "1/sqrt(yr)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: dupire_synthetic_surface}
-    datagen: {generator: dupire_surface_sensors, samples: 128}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "111"
-    name: sabr_smile_dynamics
-    domain: quant_finance
-    backbone: deeponet
-    template: T14
-    tier: A
-    inputs: [alpha_nu_rho, K]
-    outputs: [sigma_imp]
-    bounds: {K: [60.0, 140.0]}
-    params: {F_0: {value: 100.0, unit: "$"}, beta: {value: 0.5, unit: "-"}, T: {value: 1.0, unit: "yr"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: hagan_sabr_expansion}
-    datagen: {generator: sabr_hagan_operator, sensors: 16, samples: 64}
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "112"
-    name: merton_jump_diffusion_pide
-    domain: quant_finance
-    backbone: pinn
-    template: T9
-    tier: C
-    inputs: [S, t]
-    outputs: [V]
-    bounds: {S: [20.0, 180.0], t: [0.0, 1.0]}
-    params: {r: {value: 0.04, unit: "1/yr"}, sigma: {value: 0.15, unit: "1/sqrt(yr)"}, lam_j: {value: 0.5, unit: "1/yr"}, mu_j: {value: -0.05, unit: "-"}, delta_j: {value: 0.1, unit: "-"}, K: {value: 100.0, unit: "$"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: merton_poisson_series}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "113"
-    name: fokker_planck_ou
-    domain: quant_finance
-    backbone: pinn
-    template: T11
-    tier: A
-    inputs: [x, t]
-    outputs: [p]
-    bounds: {x: [-3.0, 3.0], t: [0.1, 2.0]}
-    params: {theta: {value: 1.0, unit: "1/s"}, mu: {value: 0.0, unit: "-"}, sigma: {value: 1.0, unit: "1/sqrt(s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: ou_gaussian_density}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "114"
-    name: ou_spread_density
-    domain: quant_finance
-    backbone: pikan
-    template: T11
-    tier: A
-    inputs: [x, t]
-    outputs: [p]
-    bounds: {x: [-3.0, 3.0], t: [0.1, 2.0]}
-    params: {theta: {value: 1.5, unit: "1/s"}, mu: {value: 0.0, unit: "-"}, sigma: {value: 0.8, unit: "1/sqrt(s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: ou_gaussian_density}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "115"
-    name: merton_portfolio_hjb
-    domain: quant_finance
-    backbone: pinn
-    template: T10
-    tier: A
-    inputs: [W, t]
-    outputs: [V]
-    bounds: {W: [0.5, 5.0], t: [0.0, 1.0]}
-    params: {r: {value: 0.03, unit: "1/yr"}, mu: {value: 0.08, unit: "1/yr"}, sigma: {value: 0.2, unit: "1/sqrt(yr)"}, gamma_crra: {value: 2.0, unit: "-"}, rho_disc: {value: 0.04, unit: "1/yr"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: merton_crra_closed_form}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "116"
-    name: almgren_chriss_execution
-    domain: quant_finance
-    backbone: pinn
-    template: T10
-    tier: A
-    inputs: [q, t]
-    outputs: [V]
-    bounds: {q: [0.0, 1.0], t: [0.0, 1.0]}
-    params: {eta: {value: 0.05, unit: "$*s/sh^2"}, lam_risk: {value: 0.1, unit: "$/s"}, sigma: {value: 0.3, unit: "$/sqrt(s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.04
-    reference: {kind: analytic, method: almgren_chriss_closed_form}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "117"
-    name: kyle_back_equilibrium
-    domain: quant_finance
-    backbone: pinn
-    template: T10
-    tier: C
-    inputs: [y, t]
-    outputs: [H]
-    bounds: {y: [-2.0, 2.0], t: [0.0, 0.95]}
-    params: {sigma_v: {value: 1.0, unit: "$"}, sigma_u: {value: 1.0, unit: "sh/sqrt(s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.08
-    reference: {kind: analytic, method: kyle_back_gaussian_bridge}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "118"
-    name: vasicek_cir_bond_pde
-    domain: quant_finance
-    backbone: pinn
-    template: T9
-    tier: A
-    inputs: [r, t]
-    outputs: [P]
-    bounds: {r: [0.0, 0.15], t: [0.0, 1.0]}
-    params: {kappa: {value: 0.5, unit: "1/yr"}, theta: {value: 0.05, unit: "-"}, sigma: {value: 0.03, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.03
-    reference: {kind: analytic, method: vasicek_affine_bond}
-    datagen: null
-    export: {torchscript: true, onnx: expected}
-    status: done
-
-  - id: "119"
-    name: rough_bergomi_surrogate
-    domain: quant_finance
-    backbone: deeponet
-    template: T14
-    tier: C
-    inputs: [H_eta_rho, K]
-    outputs: [sigma_imp]
-    bounds: {K: [70.0, 130.0]}
-    params: {T: {value: 0.5, unit: "yr"}, xi_0: {value: 0.04, unit: "-"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.12
-    reference: {kind: numeric, method: mc_rough_bergomi_reduced}
-    datagen: {generator: rough_bergomi_mc, sensors: 16, samples: 48}
-    export: {torchscript: true, onnx: expected}
-    status: reduced
-
-  - id: "120"
-    name: neural_sde_microstructure
-    domain: quant_finance
-    backbone: ude
-    template: T12
-    tier: B
-    inputs: [t]
-    outputs: [x_mid]
-    bounds: {t: [0.0, 1.0]}
-    params: {kappa_mr: {value: 2.0, unit: "1/s"}, sigma_diff: {value: 0.15, unit: "1/sqrt(s)"}}
-    hard_bc: false
-    fourier_features: false
-    target_rel_l2: 0.10
-    reference: {kind: numeric, method: em_sde_microstructure}
-    datagen: {generator: microstructure_sde, steps: 50, samples: 16}
-    export: {torchscript: true, onnx: unsupported}
-    status: done
+- id: '001'
+  name: burgers_1d_viscous
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T1
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    nu:
+      value: 0.0031831
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: cole_hopf
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '002'
+  name: burgers_1d_inviscid_shock
+  domain: fluid_dynamics
+  backbone: pinn_causal
+  template: T1
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  bounds:
+    x:
+    - -1.0
+    - 2.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    nu_art:
+      value: 0.002
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: riemann_shock_rarefaction
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '003'
+  name: lid_driven_cavity_ns
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T2
+  tier: B
+  inputs:
+  - x
+  - y
+  outputs:
+  - u
+  - v
+  - p
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    Re:
+      value: 100.0
+      unit: '-'
+    u_lid:
+      value: 1.0
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: ghia_centerline
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '004'
+  name: cylinder_wake_vortex_shedding
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T2
+  tier: C
+  inputs:
+  - x
+  - y
+  - t
+  outputs:
+  - u
+  - v
+  - p
+  bounds:
+    x:
+    - -2.0
+    - 8.0
+    y:
+    - -2.0
+    - 2.0
+    t:
+    - 0.0
+    - 4.0
+  params:
+    Re:
+      value: 100.0
+      unit: '-'
+    D:
+      value: 1.0
+      unit: m
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.15
+  reference:
+    kind: numeric
+    method: cylinder_wake_surrogate
+  datagen:
+    generator: cylinder_wake_2d
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '005'
+  name: kovasznay_flow
+  domain: fluid_dynamics
+  backbone: pinn_hard
+  template: T2
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - u
+  - v
+  - p
+  bounds:
+    x:
+    - -0.5
+    - 1.0
+    y:
+    - -0.5
+    - 1.5
+  params:
+    Re:
+      value: 40.0
+      unit: '-'
+  hard_bc: true
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: kovasznay_exact
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '006'
+  name: beltrami_flow_2d
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T2
+  tier: A
+  inputs:
+  - x
+  - y
+  - t
+  outputs:
+  - u
+  - v
+  - p
+  bounds:
+    x:
+    - 0.0
+    - 6.2831853
+    y:
+    - 0.0
+    - 6.2831853
+    t:
+    - 0.0
+    - 1.0
+  params:
+    nu:
+      value: 0.01
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: taylor_green_vortex
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '007'
+  name: shallow_water_dam_break_1d
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T1
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - h
+  - u
+  bounds:
+    x:
+    - -5.0
+    - 5.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    g:
+      value: 9.81
+      unit: m/s^2
+    h_L:
+      value: 2.0
+      unit: m
+    h_R:
+      value: 0.5
+      unit: m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: stoker_dam_break
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 008
+  name: darcy_flow_2d
+  domain: fluid_dynamics
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - k_perm
+  - x
+  - y
+  outputs:
+  - p
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    f_src:
+      value: 1.0
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: fd_2d_darcy
+  datagen:
+    generator: darcy_2d_fd
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 009
+  name: kolmogorov_turbulence_2d
+  domain: fluid_dynamics
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - omega_0
+  - x
+  - y
+  outputs:
+  - omega_t
+  bounds:
+    x:
+    - 0.0
+    - 6.2831853
+    y:
+    - 0.0
+    - 6.2831853
+  params:
+    nu:
+      value: 0.001
+      unit: m^2/s
+    k_f:
+      value: 4.0
+      unit: 1/m
+    dt:
+      value: 0.1
+      unit: s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.15
+  reference:
+    kind: numeric
+    method: pseudospectral_2d
+  datagen:
+    generator: kolmogorov_2d_spectral
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '010'
+  name: poiseuille_womersley_flow
+  domain: fluid_dynamics
+  backbone: deeponet
+  template: T14
+  tier: A
+  inputs:
+  - dp_dx
+  - r
+  - t
+  outputs:
+  - u
+  bounds:
+    r:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    nu:
+      value: 0.01
+      unit: m^2/s
+    R:
+      value: 1.0
+      unit: m
+    omega:
+      value: 6.2831853
+      unit: rad/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: womersley_series
+  datagen:
+    generator: womersley_series
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '011'
+  name: naca0012_subsonic_pressure
+  domain: fluid_dynamics
+  backbone: mgn
+  template: T13
+  tier: B
+  inputs:
+  - x
+  - y
+  - aoa
+  outputs:
+  - cp
+  - u
+  - v
+  bounds:
+    x:
+    - -1.0
+    - 2.0
+    y:
+    - -1.0
+    - 1.0
+  params:
+    U_inf:
+      value: 1.0
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: panel_potential_flow
+  datagen:
+    generator: naca0012_mesh
+    nodes: 64
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: preview
+- id: '012'
+  name: microfluidic_t_junction
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - c
+  bounds:
+    x:
+    - 0.0
+    - 2.0
+    y:
+    - -0.5
+    - 0.5
+  params:
+    Pe:
+      value: 20.0
+      unit: '-'
+    D:
+      value: 0.05
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: manufactured
+    method: prescribed_vel_adr
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '013'
+  name: sod_shock_tube
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T3
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - rho
+  - u
+  - p
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 0.2
+  params:
+    gamma:
+      value: 1.4
+      unit: '-'
+    nu_art:
+      value: 0.002
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: exact_riemann
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '014'
+  name: rayleigh_benard_convection
+  domain: fluid_dynamics
+  backbone: pinn
+  template: T2
+  tier: C
+  inputs:
+  - x
+  - y
+  - t
+  outputs:
+  - u
+  - v
+  - p
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 2.0
+    y:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    Ra:
+      value: 2000.0
+      unit: '-'
+    Pr:
+      value: 0.71
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.15
+  reference:
+    kind: numeric
+    method: boussinesq_low_ra_fd
+  datagen:
+    generator: rayleigh_benard_2d
+    samples: 32
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '015'
+  name: aero_3d_point_cloud
+  domain: fluid_dynamics
+  backbone: transolver
+  template: T14
+  tier: C
+  inputs:
+  - x
+  - y
+  - z
+  - aoa
+  outputs:
+  - cp
+  bounds:
+    x:
+    - -2.0
+    - 2.0
+    y:
+    - -2.0
+    - 2.0
+    z:
+    - -2.0
+    - 2.0
+  params:
+    U_inf:
+      value: 1.0
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: analytic
+    method: potential_flow_ellipsoid
+  datagen:
+    generator: ellipsoid_pointcloud_3d
+    points: 96
+    samples: 48
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '016'
+  name: transient_heat_rod_1d
+  domain: heat_transfer
+  backbone: pinn_hard
+  template: T4
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    alpha:
+      value: 0.1
+      unit: m^2/s
+  hard_bc: true
+  fourier_features: false
+  target_rel_l2: 0.02
+  reference:
+    kind: analytic
+    method: fourier_series_heat
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '017'
+  name: steady_plate_dirichlet_neumann
+  domain: heat_transfer
+  backbone: pinn
+  template: T5
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    k:
+      value: 1.0
+      unit: W/(m*K)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: laplace_fourier_plate
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 018
+  name: transient_multimaterial_conduction
+  domain: heat_transfer
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - k_field
+  - x
+  - y
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    dt:
+      value: 0.05
+      unit: s
+    rho_cp:
+      value: 1.0
+      unit: J/(m^3*K)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: fd_2d_conduction
+  datagen:
+    generator: multimaterial_heat_2d
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 019
+  name: stefan_melting_front
+  domain: heat_transfer
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.05
+    - 1.0
+  params:
+    alpha:
+      value: 0.25
+      unit: m^2/s
+    Ste:
+      value: 0.5
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: neumann_similarity
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '020'
+  name: radiative_conductive_fin
+  domain: heat_transfer
+  backbone: pinn
+  template: T4
+  tier: B
+  inputs:
+  - x
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    N_rad:
+      value: 1.5
+      unit: '-'
+    T_b:
+      value: 1.0
+      unit: '-'
+    T_inf:
+      value: 0.2
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: numeric
+    method: shooting_bvp
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '021'
+  name: inverse_thermal_conductivity
+  domain: heat_transfer
+  backbone: pinn_inverse
+  template: T4
+  tier: B
+  inputs:
+  - x
+  - t
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    k_true:
+      value: 0.35
+      unit: W/(m*K)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: noisy_sensor_heat_1d
+  datagen:
+    generator: heat_1d_noisy_sensors
+    samples: 128
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '022'
+  name: cold_plate_conjugate_heat
+  domain: heat_transfer
+  backbone: mgn
+  template: T13
+  tier: B
+  inputs:
+  - x
+  - y
+  - q_src
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 0.5
+  params:
+    k_solid:
+      value: 10.0
+      unit: W/(m*K)
+    k_fluid:
+      value: 0.6
+      unit: W/(m*K)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: fd_conjugate_mesh
+  datagen:
+    generator: cold_plate_mesh
+    nodes: 64
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: preview
+- id: '023'
+  name: heat_sink_fin_array
+  domain: heat_transfer
+  backbone: transolver
+  template: T14
+  tier: A
+  inputs:
+  - x
+  - y
+  - z
+  - h_conv
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+    z:
+    - 0.0
+    - 0.5
+  params:
+    k:
+      value: 200.0
+      unit: W/(m*K)
+    T_base:
+      value: 350.0
+      unit: K
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: fin_efficiency_3d
+  datagen:
+    generator: heatsink_pointcloud
+    points: 96
+    samples: 48
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '024'
+  name: boundary_heat_flux_operator
+  domain: heat_transfer
+  backbone: pi_deeponet
+  template: T4
+  tier: A
+  inputs:
+  - q_b
+  - x
+  - t
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    alpha:
+      value: 0.1
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: duhamel_series
+  datagen:
+    generator: boundary_flux_heat
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '025'
+  name: laser_welding_moving_source
+  domain: heat_transfer
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - T
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - 0.05
+    - 1.0
+  params:
+    v:
+      value: 0.5
+      unit: m/s
+    alpha:
+      value: 0.1
+      unit: m^2/s
+    q_pow:
+      value: 10.0
+      unit: W/m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: rosenthal_quasi_steady
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '026'
+  name: cryogenic_tank_boiloff
+  domain: heat_transfer
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - T_liq
+  - m_boil
+  bounds:
+    t:
+    - 0.0
+    - 10.0
+  params:
+    h_fg:
+      value: 200.0
+      unit: kJ/kg
+    c_p:
+      value: 9.0
+      unit: kJ/(kg*K)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_cryo_stratified
+  datagen:
+    generator: cryo_boiloff_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '027'
+  name: counter_flow_heat_exchanger
+  domain: heat_transfer
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - T_h
+  - T_c
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    ntu_h:
+      value: 1.5
+      unit: '-'
+    ntu_c:
+      value: 2.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.02
+  reference:
+    kind: analytic
+    method: counter_flow_steady
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 028
+  name: inverse_boundary_heat_flux
+  domain: heat_transfer
+  backbone: pinn_inverse
+  template: T4
+  tier: B
+  inputs:
+  - x
+  - t
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    alpha:
+      value: 0.2
+      unit: m^2/s
+    q_true:
+      value: 1.5
+      unit: W/m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: inverse_flux_sensors
+  datagen:
+    generator: inverse_flux_sensors
+    samples: 128
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 029
+  name: telegraph_hyperbolic_heat
+  domain: heat_transfer
+  backbone: pinn
+  template: T6
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - T
+  bounds:
+    x:
+    - 0.0
+    - 3.14159265
+    t:
+    - 0.0
+    - 1.0
+  params:
+    tau_q:
+      value: 0.2
+      unit: s
+    alpha:
+      value: 0.5
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: cattaneo_vernotte_mode
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '030'
+  name: frank_kamenetskii_ignition
+  domain: heat_transfer
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - theta
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+  params:
+    delta_fk:
+      value: 0.5
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: fk_1d_slab
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '031'
+  name: cantilever_euler_bernoulli
+  domain: solid_mechanics
+  backbone: pinn_hard
+  template: T7
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - w
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    EI:
+      value: 1.0
+      unit: N*m^2
+    q_0:
+      value: -1.0
+      unit: N/m
+  hard_bc: true
+  fourier_features: false
+  target_rel_l2: 0.02
+  reference:
+    kind: analytic
+    method: euler_bernoulli_polynomial
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '032'
+  name: timoshenko_beam
+  domain: solid_mechanics
+  backbone: pinn
+  template: T7
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - w
+  - phi
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    EI:
+      value: 1.0
+      unit: N*m^2
+    kGA:
+      value: 10.0
+      unit: N
+    q_0:
+      value: -1.0
+      unit: N/m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: timoshenko_exact
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '033'
+  name: kirchhoff_love_plate
+  domain: solid_mechanics
+  backbone: pinn
+  template: T7
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - w
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    D_flex:
+      value: 1.0
+      unit: N*m
+    q_0:
+      value: 1.0
+      unit: Pa
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: navier_plate_series
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '034'
+  name: kirsch_plate_hole
+  domain: solid_mechanics
+  backbone: pinn
+  template: T7
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - u_x
+  - u_y
+  bounds:
+    x:
+    - 0.5
+    - 2.0
+    y:
+    - 0.5
+    - 2.0
+  params:
+    E:
+      value: 10.0
+      unit: Pa
+    nu:
+      value: 0.3
+      unit: '-'
+    a:
+      value: 0.3
+      unit: m
+    sigma_inf:
+      value: 1.0
+      unit: Pa
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: kirsch_stress_field
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '035'
+  name: neo_hookean_membrane
+  domain: solid_mechanics
+  backbone: pinn
+  template: T7
+  tier: C
+  inputs:
+  - x
+  - y
+  outputs:
+  - u_x
+  - u_y
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    mu:
+      value: 1.0
+      unit: Pa
+    lam:
+      value: 2.0
+      unit: Pa
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: manufactured
+    method: neohookean_2d_patch
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '036'
+  name: vibrating_string
+  domain: solid_mechanics
+  backbone: pinn
+  template: T6
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    c:
+      value: 1.0
+      unit: m/s
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: dalambert_standing_wave
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '037'
+  name: acoustic_helmholtz_scattering
+  domain: solid_mechanics
+  backbone: pinn
+  template: T5
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - p_re
+  - p_im
+  bounds:
+    x:
+    - -2.0
+    - 2.0
+    y:
+    - -2.0
+    - 2.0
+  params:
+    k_wave:
+      value: 3.0
+      unit: 1/m
+    r_cyl:
+      value: 0.5
+      unit: m
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: bessel_hankel_scattering
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 038
+  name: elastic_waves_heterogeneous
+  domain: solid_mechanics
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - c_field
+  - x
+  - y
+  outputs:
+  - u_t
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    dt:
+      value: 0.05
+      unit: s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: fd_2d_wave
+  datagen:
+    generator: elastic_wave_2d_fd
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: preview
+- id: 039
+  name: beam_load_to_deflection
+  domain: solid_mechanics
+  backbone: deeponet
+  template: T14
+  tier: A
+  inputs:
+  - q_load
+  - x
+  outputs:
+  - w
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    EI:
+      value: 1.0
+      unit: N*m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: beam_greens_function
+  datagen:
+    generator: beam_green_operator
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '040'
+  name: truss_frame_stress_mesh
+  domain: solid_mechanics
+  backbone: mgn
+  template: T13
+  tier: B
+  inputs:
+  - x
+  - y
+  - f_load
+  outputs:
+  - u_x
+  - u_y
+  - sigma
+  bounds:
+    x:
+    - 0.0
+    - 4.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    EA:
+      value: 100.0
+      unit: N
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: direct_stiffness_solver
+  datagen:
+    generator: truss_stiffness_mesh
+    nodes: 18
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '041'
+  name: elasto_plastic_bar
+  domain: solid_mechanics
+  backbone: pinn
+  template: T7
+  tier: B
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  - eps_p
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    E:
+      value: 10.0
+      unit: Pa
+    H_iso:
+      value: 2.0
+      unit: Pa
+    sigma_y:
+      value: 1.0
+      unit: Pa
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: return_mapping_1d
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '042'
+  name: inverse_youngs_modulus
+  domain: solid_mechanics
+  backbone: pinn_inverse
+  template: T7
+  tier: B
+  inputs:
+  - x
+  - y
+  outputs:
+  - u_x
+  - u_y
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    E_true:
+      value: 5.0
+      unit: Pa
+    nu:
+      value: 0.3
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: elastography_displacement_data
+  datagen:
+    generator: elastography_2d_sensors
+    samples: 128
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '043'
+  name: phase_field_brittle_fracture
+  domain: solid_mechanics
+  backbone: pinn
+  template: T7
+  tier: C
+  inputs:
+  - x
+  outputs:
+  - u
+  - d
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+  params:
+    l_c:
+      value: 0.15
+      unit: m
+    G_c:
+      value: 1.0
+      unit: N/m
+    E:
+      value: 1.0
+      unit: Pa
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: analytic
+    method: at2_1d_bar
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '044'
+  name: drumhead_eigenvalue
+  domain: solid_mechanics
+  backbone: pinn
+  template: T5
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - u
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - -1.0
+    - 1.0
+  params:
+    k_eig:
+      value: 2.4048256
+      unit: 1/m
+    R:
+      value: 1.0
+      unit: m
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: bessel_j0_zero
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '045'
+  name: duffing_oscillator
+  domain: solid_mechanics
+  backbone: pikan
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - x
+  - v
+  bounds:
+    t:
+    - 0.0
+    - 5.0
+  params:
+    alpha:
+      value: 1.0
+      unit: 1/s^2
+    beta:
+      value: 0.5
+      unit: 1/(m^2*s^2)
+    delta:
+      value: 0.1
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: numeric
+    method: rk4_duffing
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '046'
+  name: electrostatics_2d_dipole
+  domain: electromagnetics
+  backbone: pinn
+  template: T5
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - phi
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - -1.0
+    - 1.0
+  params:
+    eps_soft:
+      value: 0.15
+      unit: m
+    q:
+      value: 1.0
+      unit: C/m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: softened_dipole_2d
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '047'
+  name: maxwell_1d_tem
+  domain: electromagnetics
+  backbone: pinn
+  template: T6
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - E_y
+  - H_z
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    eps:
+      value: 1.0
+      unit: '-'
+    mu:
+      value: 1.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: tem_standing_mode
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 048
+  name: tmz_dielectric_waveguide
+  domain: electromagnetics
+  backbone: pinn
+  template: T6
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - E_z
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    k_0:
+      value: 4.4428829
+      unit: 1/m
+    n_core:
+      value: 1.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: slab_waveguide_mode
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 049
+  name: photonic_crystal_scattering
+  domain: electromagnetics
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - eps_field
+  - x
+  - y
+  outputs:
+  - E_z
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    k_0:
+      value: 4.0
+      unit: 1/m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: fd_2d_helmholtz
+  datagen:
+    generator: photonic_crystal_2d
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '050'
+  name: schrodinger_harmonic_oscillator
+  domain: electromagnetics
+  backbone: pikan
+  template: T8
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - psi
+  bounds:
+    x:
+    - -3.0
+    - 3.0
+  params:
+    omega:
+      value: 1.0
+      unit: 1/s
+    E_n:
+      value: 0.5
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: hermite_eigenstate
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '051'
+  name: nls_soliton
+  domain: electromagnetics
+  backbone: pinn
+  template: T8
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  - v
+  bounds:
+    x:
+    - -5.0
+    - 5.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    beta:
+      value: 1.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: sech_soliton
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '052'
+  name: magnetostatics_vector_potential
+  domain: electromagnetics
+  backbone: pinn
+  template: T5
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - A_z
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - -1.0
+    - 1.0
+  params:
+    mu_0:
+      value: 1.0
+      unit: H/m
+    r_wire:
+      value: 0.2
+      unit: m
+    J_0:
+      value: 1.0
+      unit: A/m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: wire_vector_potential
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '053'
+  name: telegrapher_transmission_line
+  domain: electromagnetics
+  backbone: deeponet
+  template: T14
+  tier: A
+  inputs:
+  - v_in
+  - x
+  - t
+  outputs:
+  - V
+  - I
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    L:
+      value: 1.0
+      unit: H/m
+    C:
+      value: 1.0
+      unit: F/m
+    R:
+      value: 0.1
+      unit: Ohm/m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: telegrapher_fd_series
+  datagen:
+    generator: telegrapher_line
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '054'
+  name: metasurface_scattering
+  domain: electromagnetics
+  backbone: transolver
+  template: T14
+  tier: C
+  inputs:
+  - x
+  - y
+  - eps_meta
+  outputs:
+  - E_re
+  - E_im
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - -1.0
+    - 1.0
+  params:
+    k_0:
+      value: 3.0
+      unit: 1/m
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: analytic
+    method: metasurface_2d_scatterer
+  datagen:
+    generator: metasurface_pointcloud
+    points: 64
+    samples: 48
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '055'
+  name: plasma_drift_diffusion_sheath
+  domain: electromagnetics
+  backbone: pinn
+  template: T5
+  tier: B
+  inputs:
+  - x
+  outputs:
+  - n_e
+  - n_i
+  - phi
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    lambda_D:
+      value: 0.1
+      unit: m
+    mu_e:
+      value: 1.0
+      unit: m^2/(V*s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: fd_1d_sheath
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '056'
+  name: eikonal_traveltime
+  domain: electromagnetics
+  backbone: pinn
+  template: T5
+  tier: A
+  inputs:
+  - x
+  - y
+  outputs:
+  - T_arr
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - -1.0
+    - 1.0
+  params:
+    v_0:
+      value: 1.0
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: constant_vel_eikonal
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '057'
+  name: inverse_permittivity_tomography
+  domain: electromagnetics
+  backbone: pinn_inverse
+  template: T6
+  tier: B
+  inputs:
+  - x
+  - y
+  outputs:
+  - E_re
+  - E_im
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    k_0:
+      value: 3.14159265
+      unit: 1/m
+    eps_true:
+      value: 2.25
+      unit: '-'
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.1
+  reference:
+    kind: analytic
+    method: permittivity_tomography_sensors
+  datagen:
+    generator: permittivity_2d_sensors
+    samples: 128
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 058
+  name: sine_gordon_josephson
+  domain: electromagnetics
+  backbone: pinn
+  template: T6
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - phi
+  bounds:
+    x:
+    - -4.0
+    - 4.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    v:
+      value: 0.5
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: sine_gordon_kink
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 059
+  name: grad_shafranov_equilibrium
+  domain: electromagnetics
+  backbone: pinn
+  template: T5
+  tier: C
+  inputs:
+  - R
+  - Z
+  outputs:
+  - psi
+  bounds:
+    R:
+    - 0.5
+    - 1.5
+    Z:
+    - -0.5
+    - 0.5
+  params:
+    R_0:
+      value: 1.0
+      unit: m
+    F_0:
+      value: 1.0
+      unit: T*m
+    p_0:
+      value: 0.5
+      unit: Pa
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: solovev_equilibrium
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '060'
+  name: fiber_pulse_nlse
+  domain: electromagnetics
+  backbone: fno1d
+  template: T14
+  tier: B
+  inputs:
+  - A_0
+  - t
+  outputs:
+  - A_re
+  - A_im
+  bounds:
+    t:
+    - -5.0
+    - 5.0
+  params:
+    beta2:
+      value: -1.0
+      unit: ps^2/km
+    gamma:
+      value: 1.0
+      unit: 1/(W*km)
+    z_prop:
+      value: 0.5
+      unit: km
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: split_step_fourier
+  datagen:
+    generator: fiber_nlse_1d
+    grid:
+    - 64
+    samples: 64
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '061'
+  name: gray_scott_1d
+  domain: chemical_bio
+  backbone: fno1d
+  template: T14
+  tier: B
+  inputs:
+  - u_0
+  - v_0
+  - x
+  outputs:
+  - u_t
+  - v_t
+  bounds:
+    x:
+    - 0.0
+    - 2.5
+  params:
+    D_u:
+      value: 2e-5
+      unit: m^2/s
+    D_v:
+      value: 1e-5
+      unit: m^2/s
+    F:
+      value: 0.04
+      unit: 1/s
+    k:
+      value: 0.06
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: spectral_gray_scott_1d
+  datagen:
+    generator: gray_scott_1d
+    grid:
+    - 64
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '062'
+  name: brusselator_turing_2d
+  domain: chemical_bio
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - u_0
+  - v_0
+  - x
+  - y
+  outputs:
+  - u_t
+  - v_t
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    D_u:
+      value: 0.002
+      unit: m^2/s
+    D_v:
+      value: 0.016
+      unit: m^2/s
+    a:
+      value: 2.0
+      unit: '-'
+    b:
+      value: 5.2
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: spectral_brusselator_2d
+  datagen:
+    generator: brusselator_2d
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '063'
+  name: fisher_kpp
+  domain: chemical_bio
+  backbone: pinn
+  template: T1
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  bounds:
+    x:
+    - -5.0
+    - 5.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    D:
+      value: 1.0
+      unit: m^2/s
+    r:
+      value: 1.0
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: ablowitz_zeppetella_wave
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '064'
+  name: allen_cahn
+  domain: chemical_bio
+  backbone: pinn_causal
+  template: T1
+  tier: B
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    eps2:
+      value: 0.0001
+      unit: m^2
+    gamma:
+      value: 5.0
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: fd_allen_cahn
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '065'
+  name: cahn_hilliard
+  domain: chemical_bio
+  backbone: pinn
+  template: T1
+  tier: B
+  inputs:
+  - x
+  - t
+  outputs:
+  - c
+  - mu
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+    t:
+    - 0.0
+    - 0.5
+  params:
+    M:
+      value: 0.01
+      unit: m^2/s
+    eps2:
+      value: 0.01
+      unit: m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: spectral_cahn_hilliard
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '066'
+  name: fed_batch_monod_bioreactor
+  domain: chemical_bio
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - X
+  - S
+  - V
+  bounds:
+    t:
+    - 0.0
+    - 5.0
+  params:
+    mu_max:
+      value: 0.5
+      unit: 1/h
+    K_s:
+      value: 0.2
+      unit: g/L
+    Y_xs:
+      value: 0.5
+      unit: g/g
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_monod
+  datagen:
+    generator: monod_bioreactor_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '067'
+  name: non_isothermal_cstr
+  domain: chemical_bio
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - C_A
+  - T
+  bounds:
+    t:
+    - 0.0
+    - 4.0
+  params:
+    k_0:
+      value: 1.0
+      unit: 1/s
+    E_R:
+      value: 1.5
+      unit: K
+    tau:
+      value: 1.0
+      unit: s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_cstr
+  datagen:
+    generator: cstr_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 068
+  name: plug_flow_reactor_dispersion
+  domain: chemical_bio
+  backbone: pinn
+  template: T1
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - c
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    Pe:
+      value: 5.0
+      unit: '-'
+    Da:
+      value: 1.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.02
+  reference:
+    kind: analytic
+    method: danckwerts_pfr_steady
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 069
+  name: belousov_zhabotinsky_oregonator
+  domain: chemical_bio
+  backbone: neural_ode
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - x
+  - y
+  - z
+  bounds:
+    t:
+    - 0.0
+    - 2.0
+  params:
+    eps:
+      value: 0.05
+      unit: '-'
+    f_stiff:
+      value: 1.5
+      unit: '-'
+    q:
+      value: 0.002
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: radau_oregonator
+  datagen:
+    generator: oregonator_stiff_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '070'
+  name: three_compartment_pk
+  domain: chemical_bio
+  backbone: ude
+  template: T12
+  tier: A
+  inputs:
+  - t
+  outputs:
+  - c1
+  - c2
+  - c3
+  bounds:
+    t:
+    - 0.0
+    - 6.0
+  params:
+    k10:
+      value: 0.4
+      unit: 1/h
+    k12:
+      value: 0.2
+      unit: 1/h
+    k21:
+      value: 0.15
+      unit: 1/h
+    k13:
+      value: 0.1
+      unit: 1/h
+    k31:
+      value: 0.05
+      unit: 1/h
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: matrix_exp_pk
+  datagen:
+    generator: pk_3comp_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '071'
+  name: seir_time_varying_beta
+  domain: chemical_bio
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - S
+  - E
+  - I
+  - R
+  bounds:
+    t:
+    - 0.0
+    - 10.0
+  params:
+    sigma:
+      value: 0.3
+      unit: 1/d
+    gamma:
+      value: 0.2
+      unit: 1/d
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_seir_beta_t
+  datagen:
+    generator: seir_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '072'
+  name: lotka_volterra_closure
+  domain: chemical_bio
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - prey
+  - pred
+  bounds:
+    t:
+    - 0.0
+    - 6.0
+  params:
+    alpha:
+      value: 1.5
+      unit: 1/s
+    beta:
+      value: 1.0
+      unit: 1/s
+    delta:
+      value: 0.75
+      unit: 1/s
+    gamma:
+      value: 1.0
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_lotka_volterra
+  datagen:
+    generator: lotka_volterra_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: preview
+- id: '073'
+  name: michaelis_menten_stiff
+  domain: chemical_bio
+  backbone: neural_ode
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - S
+  - E
+  - C
+  - P
+  bounds:
+    t:
+    - 0.0
+    - 4.0
+  params:
+    k_f:
+      value: 2.0
+      unit: 1/(M*s)
+    k_r:
+      value: 1.0
+      unit: 1/s
+    k_cat:
+      value: 0.5
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: radau_michaelis_menten
+  datagen:
+    generator: michaelis_menten_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '074'
+  name: packed_bed_breakthrough
+  domain: chemical_bio
+  backbone: deeponet
+  template: T14
+  tier: A
+  inputs:
+  - c_in
+  - x
+  - t
+  outputs:
+  - c
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 2.0
+  params:
+    u_sup:
+      value: 1.0
+      unit: m/s
+    D_ax:
+      value: 0.05
+      unit: m^2/s
+    k_ads:
+      value: 0.5
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: ogata_banks_breakthrough
+  datagen:
+    generator: packed_bed_operator
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '075'
+  name: keller_segel_chemotaxis_2d
+  domain: chemical_bio
+  backbone: pinn
+  template: T1
+  tier: C
+  inputs:
+  - x
+  - y
+  - t
+  outputs:
+  - rho
+  - c
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 0.2
+  params:
+    chi:
+      value: 0.2
+      unit: m^2/s
+    D_rho:
+      value: 0.1
+      unit: m^2/s
+    D_c:
+      value: 0.5
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: manufactured
+    method: keller_segel_preblowup
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '076'
+  name: single_particle_model_diffusion
+  domain: energy_grid
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - r
+  - t
+  outputs:
+  - c_s
+  bounds:
+    r:
+    - 0.05
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    D_s:
+      value: 0.2
+      unit: m^2/s
+    j_n:
+      value: -0.1
+      unit: mol/(m^2*s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: spherical_diffusion_series
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '077'
+  name: reduced_dfn_electrolyte
+  domain: energy_grid
+  backbone: pi_deeponet
+  template: T14
+  tier: B
+  inputs:
+  - I_app
+  - x
+  - t
+  outputs:
+  - c_e
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    D_e:
+      value: 0.1
+      unit: m^2/s
+    t_plus:
+      value: 0.38
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: fd_electrolyte_1d
+  datagen:
+    generator: dfn_electrolyte_1d
+    sensors: 16
+    samples: 48
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 078
+  name: battery_ecm_thermal_aging
+  domain: energy_grid
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - soc
+  - T_cell
+  - q_loss
+  bounds:
+    t:
+    - 0.0
+    - 5.0
+  params:
+    Q_nom:
+      value: 2.5
+      unit: Ah
+    R_0:
+      value: 0.05
+      unit: Ohm
+    C_th:
+      value: 50.0
+      unit: J/K
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_ecm_thermal
+  datagen:
+    generator: battery_ecm_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 079
+  name: soh_capacity_fade
+  domain: energy_grid
+  backbone: neural_ode
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - soh
+  bounds:
+    t:
+    - 0.0
+    - 10.0
+  params:
+    k_fade:
+      value: 0.02
+      unit: 1/cycle
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: numeric
+    method: synthetic_fade_curve
+  datagen:
+    generator: soh_fade_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: preview
+- id: 080
+  name: swing_equation_stability
+  domain: energy_grid
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - delta
+  - omega
+  bounds:
+    t:
+    - 0.0
+    - 5.0
+  params:
+    H:
+      value: 3.0
+      unit: s
+    D:
+      value: 0.2
+      unit: pu
+    P_m:
+      value: 0.8
+      unit: pu
+    P_max:
+      value: 1.5
+      unit: pu
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_swing_eqn
+  datagen:
+    generator: swing_equation_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 081
+  name: ac_power_flow_bus_voltage
+  domain: energy_grid
+  backbone: mgn
+  template: T13
+  tier: B
+  inputs:
+  - p_inj
+  - q_inj
+  - v_set
+  outputs:
+  - v_mag
+  - theta
+  bounds:
+    p_inj:
+    - -2.0
+    - 2.0
+    q_inj:
+    - -1.0
+    - 1.0
+  params:
+    S_base:
+      value: 100.0
+      unit: MVA
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: newton_raphson_ieee_bus
+  datagen:
+    generator: ac_power_flow_graph
+    nodes: 6
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 082
+  name: wind_turbine_wake_deficit
+  domain: energy_grid
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - u_inflow
+  - x
+  - y
+  outputs:
+  - u_wake
+  bounds:
+    x:
+    - 0.0
+    - 10.0
+    y:
+    - -2.0
+    - 2.0
+  params:
+    C_T:
+      value: 0.8
+      unit: '-'
+    k_wake:
+      value: 0.05
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: jensen_gaussian_wake
+  datagen:
+    generator: wind_wake_2d
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 083
+  name: solar_pv_drift_diffusion
+  domain: energy_grid
+  backbone: pinn
+  template: T5
+  tier: B
+  inputs:
+  - x
+  outputs:
+  - phi
+  - n
+  - p
+  bounds:
+    x:
+    - -1.0
+    - 1.0
+  params:
+    lambda_D:
+      value: 0.15
+      unit: um
+    n_i:
+      value: 1.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: fd_pn_junction
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 084
+  name: pem_fuel_cell_membrane
+  domain: energy_grid
+  backbone: pinn
+  template: T1
+  tier: B
+  inputs:
+  - x
+  - t
+  outputs:
+  - lambda_w
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    D_w:
+      value: 0.1
+      unit: m^2/s
+    n_d:
+      value: 0.2
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: fd_pem_membrane
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 085
+  name: district_heating_thermal_delay
+  domain: energy_grid
+  backbone: mgn
+  template: T13
+  tier: B
+  inputs:
+  - t_in
+  - m_dot
+  - length
+  outputs:
+  - t_node
+  bounds:
+    t_in:
+    - 300.0
+    - 370.0
+    m_dot:
+    - 1.0
+    - 10.0
+  params:
+    U_loss:
+      value: 0.05
+      unit: W/(m*K)
+    c_p:
+      value: 4180.0
+      unit: J/(kg*K)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: plug_flow_pipe_network
+  datagen:
+    generator: district_heating_graph
+    nodes: 8
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 086
+  name: geothermal_heat_extraction
+  domain: energy_grid
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - k_rock
+  - x
+  - y
+  outputs:
+  - T_rock
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    y:
+    - 0.0
+    - 1.0
+  params:
+    alpha:
+      value: 0.05
+      unit: m^2/s
+    q_extract:
+      value: 1.0
+      unit: W/m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: fd_2d_geothermal
+  datagen:
+    generator: geothermal_2d_fd
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 087
+  name: hydro_surge_tank_oscillation
+  domain: energy_grid
+  backbone: ude
+  template: T12
+  tier: A
+  inputs:
+  - t
+  outputs:
+  - z_surge
+  - q_tun
+  bounds:
+    t:
+    - 0.0
+    - 10.0
+  params:
+    omega_0:
+      value: 1.0
+      unit: rad/s
+    k_fric:
+      value: 0.05
+      unit: 1/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: surge_tank_linear_limit
+  datagen:
+    generator: hydro_surge_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 088
+  name: supercapacitor_transmission_line
+  domain: energy_grid
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - V
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    RC:
+      value: 1.0
+      unit: s/m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: rc_line_series
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 089
+  name: building_multizone_rc
+  domain: energy_grid
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - T1
+  - T2
+  - T3
+  bounds:
+    t:
+    - 0.0
+    - 8.0
+  params:
+    C_z:
+      value: 10.0
+      unit: kJ/K
+    R_wall:
+      value: 2.0
+      unit: K/kW
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_rc_building
+  datagen:
+    generator: building_rc_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 090
+  name: transformer_hotspot_thermal
+  domain: energy_grid
+  backbone: deeponet
+  template: T14
+  tier: A
+  inputs:
+  - i_load
+  - t
+  outputs:
+  - T_hs
+  bounds:
+    t:
+    - 0.0
+    - 4.0
+  params:
+    tau_oil:
+      value: 1.5
+      unit: h
+    tau_wnd:
+      value: 0.2
+      unit: h
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: iec_lumped_hotspot
+  datagen:
+    generator: transformer_thermal_operator
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 091
+  name: two_body_kepler
+  domain: aerospace_geo
+  backbone: pinn
+  template: T12
+  tier: A
+  inputs:
+  - t
+  outputs:
+  - x
+  - y
+  - vx
+  - vy
+  bounds:
+    t:
+    - 0.0
+    - 6.2831853
+  params:
+    mu_g:
+      value: 1.0
+      unit: m^3/s^2
+  hard_bc: false
+  fourier_features: true
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: kepler_circular_orbit
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 092
+  name: j2_drag_closure
+  domain: aerospace_geo
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - rx
+  - ry
+  - rz
+  - vx
+  - vy
+  - vz
+  bounds:
+    t:
+    - 0.0
+    - 6.2831853
+  params:
+    mu_g:
+      value: 1.0
+      unit: m^3/s^2
+    J2:
+      value: 0.0010826
+      unit: '-'
+    c_drag:
+      value: 0.01
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_j2_drag
+  datagen:
+    generator: j2_drag_orbit_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 093
+  name: cr3bp_halo_orbit
+  domain: aerospace_geo
+  backbone: pinn
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - x
+  - y
+  - z
+  - vx
+  - vy
+  - vz
+  bounds:
+    t:
+    - 0.0
+    - 2.0
+  params:
+    mu_mass:
+      value: 0.01215
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: rk4_cr3bp_jacobi
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 094
+  name: reentry_heating_deceleration
+  domain: aerospace_geo
+  backbone: ude
+  template: T12
+  tier: A
+  inputs:
+  - t
+  outputs:
+  - v
+  - h
+  - q_dot
+  bounds:
+    t:
+    - 0.0
+    - 5.0
+  params:
+    beta_b:
+      value: 1.0
+      unit: kg/m^2
+    H_scale:
+      value: 1.0
+      unit: km
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: allen_eggers_limit
+  datagen:
+    generator: reentry_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 095
+  name: rigid_body_attitude_euler
+  domain: aerospace_geo
+  backbone: neural_ode
+  template: T12
+  tier: A
+  inputs:
+  - t
+  outputs:
+  - w1
+  - w2
+  - w3
+  bounds:
+    t:
+    - 0.0
+    - 4.0
+  params:
+    I1:
+      value: 1.0
+      unit: kg*m^2
+    I2:
+      value: 2.0
+      unit: kg*m^2
+    I3:
+      value: 3.0
+      unit: kg*m^2
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: euler_torque_free_invariants
+  datagen:
+    generator: rigid_body_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 096
+  name: quasi_1d_nozzle
+  domain: aerospace_geo
+  backbone: pinn
+  template: T3
+  tier: A
+  inputs:
+  - x
+  outputs:
+  - rho
+  - u
+  - p
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    gamma:
+      value: 1.4
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: isentropic_area_mach
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: 097
+  name: richards_soil_moisture
+  domain: aerospace_geo
+  backbone: pinn
+  template: T4
+  tier: B
+  inputs:
+  - z
+  - t
+  outputs:
+  - theta
+  bounds:
+    z:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    D_0:
+      value: 0.1
+      unit: m^2/s
+    K_s:
+      value: 0.05
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: fd_1d_richards
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: 098
+  name: seismic_velocity_inversion
+  domain: aerospace_geo
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - v_model
+  - x
+  - z
+  outputs:
+  - u_wave
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    z:
+    - 0.0
+    - 1.0
+  params:
+    f_peak:
+      value: 5.0
+      unit: Hz
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: fd_2d_acoustic_seismic
+  datagen:
+    generator: seismic_wave_2d
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: 099
+  name: kdv_soliton
+  domain: aerospace_geo
+  backbone: pinn
+  template: T1
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - u
+  bounds:
+    x:
+    - -5.0
+    - 5.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    c_sol:
+      value: 1.0
+      unit: m/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: kdv_sech2_soliton
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '100'
+  name: lorenz63_closure
+  domain: aerospace_geo
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - x
+  - y
+  - z
+  bounds:
+    t:
+    - 0.0
+    - 1.0
+  params:
+    sigma:
+      value: 10.0
+      unit: '-'
+    rho:
+      value: 28.0
+      unit: '-'
+    beta:
+      value: 2.6666667
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: rk4_lorenz63_short
+  datagen:
+    generator: lorenz63_ode
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: preview
+- id: '101'
+  name: lorenz96_parameterization
+  domain: aerospace_geo
+  backbone: fno1d
+  template: T14
+  tier: B
+  inputs:
+  - X_0
+  - x
+  outputs:
+  - X_t
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+  params:
+    F_forc:
+      value: 8.0
+      unit: '-'
+    dt:
+      value: 0.05
+      unit: s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: rk4_lorenz96_short
+  datagen:
+    generator: lorenz96_1d
+    grid:
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '102'
+  name: barotropic_vorticity_jet
+  domain: aerospace_geo
+  backbone: fno2d
+  template: T14
+  tier: B
+  inputs:
+  - zeta_0
+  - x
+  - y
+  outputs:
+  - zeta_t
+  bounds:
+    x:
+    - 0.0
+    - 6.2831853
+    y:
+    - 0.0
+    - 6.2831853
+  params:
+    beta_rossby:
+      value: 1.0
+      unit: 1/(m*s)
+    nu:
+      value: 0.001
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: pseudospectral_barotropic
+  datagen:
+    generator: barotropic_2d_spectral
+    grid:
+    - 32
+    - 32
+    samples: 48
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production
+- id: '103'
+  name: shallow_ice_approximation
+  domain: aerospace_geo
+  backbone: pinn
+  template: T4
+  tier: A
+  inputs:
+  - r
+  - t
+  outputs:
+  - H
+  bounds:
+    r:
+    - 0.05
+    - 1.0
+    t:
+    - 0.5
+    - 1.5
+  params:
+    Gamma:
+      value: 1.0
+      unit: '-'
+    n_glen:
+      value: 3.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: halfar_similarity
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '104'
+  name: buckley_leverett_co2
+  domain: aerospace_geo
+  backbone: pinn
+  template: T1
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - S_w
+  bounds:
+    x:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 0.5
+  params:
+    M_visc:
+      value: 2.0
+      unit: '-'
+    nu_art:
+      value: 0.003
+      unit: m^2/s
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: rankine_hugoniot_welge
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '105'
+  name: lane_emden
+  domain: aerospace_geo
+  backbone: pikan
+  template: T12
+  tier: A
+  inputs:
+  - xi
+  outputs:
+  - theta
+  bounds:
+    xi:
+    - 0.05
+    - 3.14159265
+  params:
+    n_poly:
+      value: 1.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: lane_emden_n1_sinc
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '106'
+  name: black_scholes_vanilla
+  domain: quant_finance
+  backbone: pinn_hard
+  template: T9
+  tier: A
+  inputs:
+  - S
+  - t
+  outputs:
+  - V
+  bounds:
+    S:
+    - 0.1
+    - 200.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    r:
+      value: 0.05
+      unit: 1/yr
+    sigma:
+      value: 0.2
+      unit: 1/sqrt(yr)
+    K:
+      value: 100.0
+      unit: $
+  hard_bc: true
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: black_scholes_closed_form
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '107'
+  name: basket_option_2d
+  domain: quant_finance
+  backbone: pinn
+  template: T9
+  tier: A
+  inputs:
+  - S1
+  - S2
+  - t
+  outputs:
+  - V
+  bounds:
+    S1:
+    - 20.0
+    - 180.0
+    S2:
+    - 20.0
+    - 180.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    r:
+      value: 0.05
+      unit: 1/yr
+    sigma1:
+      value: 0.2
+      unit: 1/sqrt(yr)
+    sigma2:
+      value: 0.25
+      unit: 1/sqrt(yr)
+    rho:
+      value: 0.5
+      unit: '-'
+    K:
+      value: 100.0
+      unit: $
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.05
+  reference:
+    kind: analytic
+    method: geometric_basket_closed_form
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '108'
+  name: american_option_free_boundary
+  domain: quant_finance
+  backbone: pinn
+  template: T9
+  tier: C
+  inputs:
+  - S
+  - t
+  outputs:
+  - V
+  bounds:
+    S:
+    - 10.0
+    - 200.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    r:
+      value: 0.05
+      unit: 1/yr
+    sigma:
+      value: 0.2
+      unit: 1/sqrt(yr)
+    K:
+      value: 100.0
+      unit: $
+    rho_pen:
+      value: 100.0
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: numeric
+    method: crr_binomial_put
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '109'
+  name: heston_pde
+  domain: quant_finance
+  backbone: pinn
+  template: T9
+  tier: A
+  inputs:
+  - S
+  - v
+  - t
+  outputs:
+  - V
+  bounds:
+    S:
+    - 20.0
+    - 180.0
+    v:
+    - 0.01
+    - 0.25
+    t:
+    - 0.0
+    - 1.0
+  params:
+    r:
+      value: 0.03
+      unit: 1/yr
+    kappa:
+      value: 2.0
+      unit: 1/yr
+    theta:
+      value: 0.04
+      unit: '-'
+    xi:
+      value: 0.3
+      unit: '-'
+    rho:
+      value: -0.5
+      unit: '-'
+    K:
+      value: 100.0
+      unit: $
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.06
+  reference:
+    kind: analytic
+    method: heston_characteristic_fn
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '110'
+  name: dupire_local_vol
+  domain: quant_finance
+  backbone: pinn_inverse
+  template: T9
+  tier: B
+  inputs:
+  - K
+  - T
+  outputs:
+  - C
+  bounds:
+    K:
+    - 60.0
+    - 140.0
+    T:
+    - 0.1
+    - 1.0
+  params:
+    r:
+      value: 0.03
+      unit: 1/yr
+    sigma_0:
+      value: 0.2
+      unit: 1/sqrt(yr)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: dupire_synthetic_surface
+  datagen:
+    generator: dupire_surface_sensors
+    samples: 128
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '111'
+  name: sabr_smile_dynamics
+  domain: quant_finance
+  backbone: deeponet
+  template: T14
+  tier: A
+  inputs:
+  - alpha_nu_rho
+  - K
+  outputs:
+  - sigma_imp
+  bounds:
+    K:
+    - 60.0
+    - 140.0
+  params:
+    F_0:
+      value: 100.0
+      unit: $
+    beta:
+      value: 0.5
+      unit: '-'
+    T:
+      value: 1.0
+      unit: yr
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: hagan_sabr_expansion
+  datagen:
+    generator: sabr_hagan_operator
+    sensors: 16
+    samples: 64
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '112'
+  name: merton_jump_diffusion_pide
+  domain: quant_finance
+  backbone: pinn
+  template: T9
+  tier: C
+  inputs:
+  - S
+  - t
+  outputs:
+  - V
+  bounds:
+    S:
+    - 20.0
+    - 180.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    r:
+      value: 0.04
+      unit: 1/yr
+    sigma:
+      value: 0.15
+      unit: 1/sqrt(yr)
+    lam_j:
+      value: 0.5
+      unit: 1/yr
+    mu_j:
+      value: -0.05
+      unit: '-'
+    delta_j:
+      value: 0.1
+      unit: '-'
+    K:
+      value: 100.0
+      unit: $
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: merton_poisson_series
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '113'
+  name: fokker_planck_ou
+  domain: quant_finance
+  backbone: pinn
+  template: T11
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - p
+  bounds:
+    x:
+    - -3.0
+    - 3.0
+    t:
+    - 0.1
+    - 2.0
+  params:
+    theta:
+      value: 1.0
+      unit: 1/s
+    mu:
+      value: 0.0
+      unit: '-'
+    sigma:
+      value: 1.0
+      unit: 1/sqrt(s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: ou_gaussian_density
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '114'
+  name: ou_spread_density
+  domain: quant_finance
+  backbone: pikan
+  template: T11
+  tier: A
+  inputs:
+  - x
+  - t
+  outputs:
+  - p
+  bounds:
+    x:
+    - -3.0
+    - 3.0
+    t:
+    - 0.1
+    - 2.0
+  params:
+    theta:
+      value: 1.5
+      unit: 1/s
+    mu:
+      value: 0.0
+      unit: '-'
+    sigma:
+      value: 0.8
+      unit: 1/sqrt(s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: ou_gaussian_density
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '115'
+  name: merton_portfolio_hjb
+  domain: quant_finance
+  backbone: pinn
+  template: T10
+  tier: A
+  inputs:
+  - W
+  - t
+  outputs:
+  - V
+  bounds:
+    W:
+    - 0.5
+    - 5.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    r:
+      value: 0.03
+      unit: 1/yr
+    mu:
+      value: 0.08
+      unit: 1/yr
+    sigma:
+      value: 0.2
+      unit: 1/sqrt(yr)
+    gamma_crra:
+      value: 2.0
+      unit: '-'
+    rho_disc:
+      value: 0.04
+      unit: 1/yr
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: merton_crra_closed_form
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '116'
+  name: almgren_chriss_execution
+  domain: quant_finance
+  backbone: pinn
+  template: T10
+  tier: A
+  inputs:
+  - q
+  - t
+  outputs:
+  - V
+  bounds:
+    q:
+    - 0.0
+    - 1.0
+    t:
+    - 0.0
+    - 1.0
+  params:
+    eta:
+      value: 0.05
+      unit: $*s/sh^2
+    lam_risk:
+      value: 0.1
+      unit: $/s
+    sigma:
+      value: 0.3
+      unit: $/sqrt(s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.04
+  reference:
+    kind: analytic
+    method: almgren_chriss_closed_form
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: preview
+- id: '117'
+  name: kyle_back_equilibrium
+  domain: quant_finance
+  backbone: pinn
+  template: T10
+  tier: C
+  inputs:
+  - y
+  - t
+  outputs:
+  - H
+  bounds:
+    y:
+    - -2.0
+    - 2.0
+    t:
+    - 0.0
+    - 0.95
+  params:
+    sigma_v:
+      value: 1.0
+      unit: $
+    sigma_u:
+      value: 1.0
+      unit: sh/sqrt(s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.08
+  reference:
+    kind: analytic
+    method: kyle_back_gaussian_bridge
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '118'
+  name: vasicek_cir_bond_pde
+  domain: quant_finance
+  backbone: pinn
+  template: T9
+  tier: A
+  inputs:
+  - r
+  - t
+  outputs:
+  - P
+  bounds:
+    r:
+    - 0.0
+    - 0.15
+    t:
+    - 0.0
+    - 1.0
+  params:
+    kappa:
+      value: 0.5
+      unit: 1/yr
+    theta:
+      value: 0.05
+      unit: '-'
+    sigma:
+      value: 0.03
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.03
+  reference:
+    kind: analytic
+    method: vasicek_affine_bond
+  datagen: null
+  export:
+    torchscript: true
+    onnx: expected
+  status: done
+  release_status: production
+- id: '119'
+  name: rough_bergomi_surrogate
+  domain: quant_finance
+  backbone: deeponet
+  template: T14
+  tier: C
+  inputs:
+  - H_eta_rho
+  - K
+  outputs:
+  - sigma_imp
+  bounds:
+    K:
+    - 70.0
+    - 130.0
+  params:
+    T:
+      value: 0.5
+      unit: yr
+    xi_0:
+      value: 0.04
+      unit: '-'
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.12
+  reference:
+    kind: numeric
+    method: mc_rough_bergomi_reduced
+  datagen:
+    generator: rough_bergomi_mc
+    sensors: 16
+    samples: 48
+  export:
+    torchscript: true
+    onnx: expected
+  status: reduced
+  release_status: preview
+- id: '120'
+  name: neural_sde_microstructure
+  domain: quant_finance
+  backbone: ude
+  template: T12
+  tier: B
+  inputs:
+  - t
+  outputs:
+  - x_mid
+  bounds:
+    t:
+    - 0.0
+    - 1.0
+  params:
+    kappa_mr:
+      value: 2.0
+      unit: 1/s
+    sigma_diff:
+      value: 0.15
+      unit: 1/sqrt(s)
+  hard_bc: false
+  fourier_features: false
+  target_rel_l2: 0.1
+  reference:
+    kind: numeric
+    method: em_sde_microstructure
+  datagen:
+    generator: microstructure_sde
+    steps: 50
+    samples: 16
+  export:
+    torchscript: true
+    onnx: unsupported
+  status: done
+  release_status: production

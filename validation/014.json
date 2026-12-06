@@ -1,0 +1,18 @@
+{
+  "model_id": "014",
+  "name": "rayleigh_benard_convection",
+  "domain": "fluid_dynamics",
+  "backbone": "pinn",
+  "template": "T2",
+  "tier": "C",
+  "status": "reduced",
+  "release_status": "preview",
+  "target_rel_l2": 0.15,
+  "rel_l2": 0.156967,
+  "residual_norm": 0.07398418,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:46:02Z",
+  "checkpoint_sha256": "fe8a3fcc60c3bd65f17f59009f68003dd27a31587bd5a6b06b5ed58ad35c1f30"
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "066",
+  "name": "fed_batch_monod_bioreactor",
+  "domain": "chemical_bio",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 0.057552,
+  "residual_norm": 0.2884357,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "aa37e281fbd60d900f35dabc0b0122b0caee2284a431d3035486ed9f8c1f303a"
+}

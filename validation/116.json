@@ -1,0 +1,18 @@
+{
+  "model_id": "116",
+  "name": "almgren_chriss_execution",
+  "domain": "quant_finance",
+  "backbone": "pinn",
+  "template": "T10",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.803825,
+  "residual_norm": 0.05414429,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "fd95067ebea7bd2978cd3abd4d652beba77ec5b6a1675e16857fa57c3ba7597c"
+}

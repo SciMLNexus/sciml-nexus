@@ -1,0 +1,18 @@
+{
+  "model_id": "078",
+  "name": "battery_ecm_thermal_aging",
+  "domain": "energy_grid",
+  "backbone": "ude",
+  "template": "T12",
+  "tier": "B",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.08,
+  "rel_l2": 1.8e-05,
+  "residual_norm": 0.00085944,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "309097b6f7e162362449ff22fa1b59162f8e532aa763228976b1763a3117cb59"
+}

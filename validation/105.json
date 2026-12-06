@@ -1,0 +1,18 @@
+{
+  "model_id": "105",
+  "name": "lane_emden",
+  "domain": "aerospace_geo",
+  "backbone": "pikan",
+  "template": "T12",
+  "tier": "A",
+  "status": "done",
+  "release_status": "production",
+  "target_rel_l2": 0.03,
+  "rel_l2": 0.016277,
+  "residual_norm": 0.12401485,
+  "met_target": true,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "47edeefcf762ddb6a25da023a4bb1d73a1621aa3aca6a827c2625ae2e4bc9464"
+}

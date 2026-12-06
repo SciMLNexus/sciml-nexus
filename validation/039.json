@@ -1,0 +1,18 @@
+{
+  "model_id": "039",
+  "name": "beam_load_to_deflection",
+  "domain": "solid_mechanics",
+  "backbone": "deeponet",
+  "template": "T14",
+  "tier": "A",
+  "status": "done",
+  "release_status": "preview",
+  "target_rel_l2": 0.04,
+  "rel_l2": 0.111754,
+  "residual_norm": 0.0,
+  "met_target": false,
+  "git_commit": "3b4570e",
+  "seed": 42,
+  "date": "2026-12-05T16:31:16Z",
+  "checkpoint_sha256": "d7cef294fe0f20a7c7c6be8fa6a2b3113dbf8fe914af582d6536f3602e97ff1a"
+}
