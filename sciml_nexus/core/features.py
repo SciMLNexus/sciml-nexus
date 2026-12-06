@@ -15,12 +15,16 @@ class RandomFourierFeatures(nn.Module):
         gen = torch.Generator().manual_seed(seed)
         B = torch.randn(in_dim, num_features, generator=gen, dtype=torch.float32) * sigma
         self.register_buffer("B", B)
+        self.register_buffer("_B_scaled", 2.0 * math.pi * B, persistent=False)
         self.in_dim = in_dim
         self.out_dim = 2 * num_features
 
     def forward(self, x: Tensor) -> Tensor:
-        B = self.B.to(dtype=x.dtype, device=x.device)
-        proj = 2.0 * math.pi * (x @ B)
+        if x.dtype == torch.float32 and x.device == self._B_scaled.device:
+            proj = x @ self._B_scaled
+        else:
+            B = self.B.to(dtype=x.dtype, device=x.device)
+            proj = 2.0 * math.pi * (x @ B)
         return torch.cat([torch.cos(proj), torch.sin(proj)], dim=-1)
 
 

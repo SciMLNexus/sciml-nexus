@@ -3,7 +3,7 @@
 | Phase | Scope | Status | Gate Result | Notes |
 | --- | --- | --- | --- | --- |
 | Phase 1 | Correctness freeze (B1): validation JSONs, model cards, golden outputs, release_status | done | 125/125 pytest pass (`51 production`, `69 preview`, `0 hidden`) | All 120 validation JSONs, model cards, golden NPZs, checkpoints, and `weights/bundle.json` verified |
-| Phase 2 | Performance optimization (B2): baseline, inference_mode, ONNX/TS, LRU cache, perf/REPORT.md | pending | - | - |
+| Phase 2 | Performance optimization (B2): baseline, inference_mode, ONNX/TS, LRU cache, perf/REPORT.md | done | 127/127 pytest pass (0 golden regressions) | `runtime.py` LRU+SHA-256+TorchScript/ORT+micro-batcher; speedups up to 45.75x (`neural_ode`), 17.56x (`pikan`), 16.94x (`ude`) in `perf/REPORT.md` |
 | Phase 3 | Product API & Security (B3-B4): /v1 endpoints, auth, org_id isolation, rate limits, audit log | pending | - | - |
 | Phase 4 | Supply chain & Packaging (B5-B6): lockfiles, Dockerfile, compose.yaml, weights bundle, SBOM | pending | - | - |
 | Phase 5 | Observability & Reliability (B7-B8): JSON logs, Prometheus /metrics, runbook, load & drills | pending | - | - |

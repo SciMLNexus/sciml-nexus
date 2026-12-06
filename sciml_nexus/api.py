@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -11,11 +12,33 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from sciml_nexus import registry
-from sciml_nexus.core.trainer import load_checkpoint
+from sciml_nexus.core.runtime import ModelCache, parse_hot_set_env
 
-app = FastAPI(title="sciml-nexus API", version="0.1.0")
+MAX_POINTS_PER_CALL = int(os.environ.get("SCIML_MAX_POINTS_PER_CALL", "8192"))
+
+
+@asynccontextmanager
+async def _lifespan(application: FastAPI):
+    ckpt_dir = Path(getattr(application.state, "ckpt_dir", Path("checkpoints")))
+    cache: ModelCache = getattr(application.state, "model_cache", None)
+    if cache is None or cache.ckpt_dir != ckpt_dir:
+        cache = ModelCache(
+            ckpt_dir=ckpt_dir,
+            max_models=int(os.environ.get("SCIML_MODEL_CACHE_SIZE", "32")),
+        )
+        application.state.model_cache = cache
+    if os.environ.get("SCIML_PRELOAD_ON_STARTUP", "1") == "1":
+        cache.preload(parse_hot_set_env())
+    yield
+
+
+app = FastAPI(title="sciml-nexus API", version="0.1.0", lifespan=_lifespan)
 app.state.ckpt_dir = Path(os.environ.get("SCIML_CKPT_DIR", "checkpoints"))
-_MODEL_CACHE: dict[str, tuple[Any, Any, float]] = {}
+app.state.model_cache = ModelCache(
+    ckpt_dir=app.state.ckpt_dir,
+    max_models=int(os.environ.get("SCIML_MODEL_CACHE_SIZE", "32")),
+)
+_MODEL_CACHE = app.state.model_cache
 
 
 class PointsRequest(BaseModel):
@@ -25,6 +48,20 @@ class PointsRequest(BaseModel):
 def _ckpt_path(model_id: str) -> Path:
     ckpt_dir = Path(getattr(app.state, "ckpt_dir", Path("checkpoints")))
     return ckpt_dir / f"{model_id}.pt"
+
+
+def _get_cache() -> ModelCache:
+    global _MODEL_CACHE
+    ckpt_dir = Path(getattr(app.state, "ckpt_dir", Path("checkpoints")))
+    cache = getattr(app.state, "model_cache", None)
+    if cache is None or cache.ckpt_dir != ckpt_dir:
+        cache = ModelCache(
+            ckpt_dir=ckpt_dir,
+            max_models=int(os.environ.get("SCIML_MODEL_CACHE_SIZE", "32")),
+        )
+        app.state.model_cache = cache
+        _MODEL_CACHE = cache
+    return cache
 
 
 def _load_trained(model_id: str) -> tuple[Any, Any]:
@@ -45,22 +82,18 @@ def _load_trained(model_id: str) -> tuple[Any, Any]:
                 "message": f"Model {spec.id} has no checkpoint at {ckpt}",
             },
         )
-
-    mtime = ckpt.stat().st_mtime
-    cached = _MODEL_CACHE.get(spec.id)
-    if cached is not None and cached[2] == mtime:
-        return cached[0], cached[1]
-
-    problem, model = registry.get(spec.id)
-    load_checkpoint(model, ckpt)
-    model.eval()
-    _MODEL_CACHE[spec.id] = (problem, model, mtime)
-    return problem, model
+    entry = _get_cache().get_or_load(spec.id)
+    return entry.problem, entry
 
 
 def _validate_points(spec: Any, points: list[list[float]]) -> torch.Tensor:
     if not points:
         raise HTTPException(status_code=422, detail="points must be non-empty")
+    if len(points) > MAX_POINTS_PER_CALL:
+        raise HTTPException(
+            status_code=422,
+            detail=f"points count {len(points)} exceeds max allowed {MAX_POINTS_PER_CALL}",
+        )
     keys = spec.coord_keys
     expected_dim = len(keys)
     for row_idx, row in enumerate(points):
@@ -120,16 +153,16 @@ def get_model_info(model_id: str) -> dict[str, Any]:
 
 @app.post("/predict/{model_id}")
 def predict(model_id: str, req: PointsRequest) -> dict[str, Any]:
-    problem, model = _load_trained(model_id)
+    problem, entry = _load_trained(model_id)
     x = _validate_points(problem.spec, req.points)
-    with torch.no_grad():
-        preds = model(x)
+    preds = entry.predict_raw(x)
     return {
         "id": problem.spec.id,
         "name": problem.spec.name,
         "tier": problem.spec.tier,
         "status": problem.spec.status,
         "release_status": problem.spec.release_status,
+        "runtime": entry.runtime_kind,
         "outputs": problem.spec.outputs,
         "predictions": preds.tolist(),
     }
@@ -137,9 +170,9 @@ def predict(model_id: str, req: PointsRequest) -> dict[str, Any]:
 
 @app.post("/residual/{model_id}")
 def residual(model_id: str, req: PointsRequest) -> dict[str, Any]:
-    problem, model = _load_trained(model_id)
+    problem, entry = _load_trained(model_id)
     x = _validate_points(problem.spec, req.points).requires_grad_(True)
-    res_dict = problem.residuals(model, x)
+    res_dict = problem.residuals(entry.model, x)
     return {
         "id": problem.spec.id,
         "name": problem.spec.name,

@@ -1,0 +1,385 @@
+{
+  "mode": "baseline",
+  "device": "cpu",
+  "torch_version": "2.12.1+cpu",
+  "python_version": "3.12.10",
+  "models": [
+    {
+      "id": "001",
+      "name": "burgers_1d_viscous",
+      "backbone": "pinn",
+      "runtime": "eager",
+      "cold_start_ms": 3213.893,
+      "peak_load_kb": 6663.91,
+      "peak_infer_kb": 2.21,
+      "latencies": {
+        "1": {
+          "p50_ms": 0.3063,
+          "p95_ms": 0.8071,
+          "min_ms": 0.2588,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 0.4168,
+          "p95_ms": 1.5302,
+          "min_ms": 0.3552,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 2.9045,
+          "p95_ms": 4.3402,
+          "min_ms": 2.6513,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "002",
+      "name": "burgers_1d_inviscid_shock",
+      "backbone": "pinn_causal",
+      "runtime": "eager",
+      "cold_start_ms": 20.805,
+      "peak_load_kb": 65.58,
+      "peak_infer_kb": 1.74,
+      "latencies": {
+        "1": {
+          "p50_ms": 0.2584,
+          "p95_ms": 0.2863,
+          "min_ms": 0.2381,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 0.6059,
+          "p95_ms": 1.6812,
+          "min_ms": 0.4221,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 2.0438,
+          "p95_ms": 5.544,
+          "min_ms": 1.8685,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "005",
+      "name": "kovasznay_flow",
+      "backbone": "pinn_hard",
+      "runtime": "eager",
+      "cold_start_ms": 20.654,
+      "peak_load_kb": 64.98,
+      "peak_infer_kb": 2.65,
+      "latencies": {
+        "1": {
+          "p50_ms": 3.2555,
+          "p95_ms": 4.8433,
+          "min_ms": 2.2743,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 3.8479,
+          "p95_ms": 5.4105,
+          "min_ms": 2.432,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 9.2768,
+          "p95_ms": 9.9919,
+          "min_ms": 7.3121,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "008",
+      "name": "darcy_flow_2d",
+      "backbone": "fno2d",
+      "runtime": "eager",
+      "cold_start_ms": 42.167,
+      "peak_load_kb": 103.55,
+      "peak_infer_kb": 2.0,
+      "latencies": {
+        "1": {
+          "p50_ms": 5.1099,
+          "p95_ms": 14.179,
+          "min_ms": 2.471,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 41.9493,
+          "p95_ms": 68.0933,
+          "min_ms": 26.3544,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 292.3941,
+          "p95_ms": 362.5578,
+          "min_ms": 256.9781,
+          "effective_batch": 256
+        }
+      }
+    },
+    {
+      "id": "010",
+      "name": "poiseuille_womersley_flow",
+      "backbone": "deeponet",
+      "runtime": "eager",
+      "cold_start_ms": 33.618,
+      "peak_load_kb": 85.35,
+      "peak_infer_kb": 1.84,
+      "latencies": {
+        "1": {
+          "p50_ms": 0.604,
+          "p95_ms": 1.2492,
+          "min_ms": 0.5371,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 1.1151,
+          "p95_ms": 1.7126,
+          "min_ms": 0.966,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 25.1041,
+          "p95_ms": 28.8665,
+          "min_ms": 20.105,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "011",
+      "name": "naca0012_subsonic_pressure",
+      "backbone": "mgn",
+      "runtime": "eager",
+      "cold_start_ms": 170.241,
+      "peak_load_kb": 359.17,
+      "peak_infer_kb": 2.66,
+      "latencies": {
+        "1": {
+          "p50_ms": 5.7898,
+          "p95_ms": 11.6814,
+          "min_ms": 2.6744,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 11.2051,
+          "p95_ms": 33.0461,
+          "min_ms": 7.6145,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 44.1074,
+          "p95_ms": 103.9453,
+          "min_ms": 27.3046,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "015",
+      "name": "aero_3d_point_cloud",
+      "backbone": "transolver",
+      "runtime": "eager",
+      "cold_start_ms": 114.314,
+      "peak_load_kb": 194.34,
+      "peak_infer_kb": 3.32,
+      "latencies": {
+        "1": {
+          "p50_ms": 3.8039,
+          "p95_ms": 13.8906,
+          "min_ms": 3.0959,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 30.7601,
+          "p95_ms": 47.8907,
+          "min_ms": 22.8741,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 285.6593,
+          "p95_ms": 332.6121,
+          "min_ms": 231.633,
+          "effective_batch": 256
+        }
+      }
+    },
+    {
+      "id": "021",
+      "name": "inverse_thermal_conductivity",
+      "backbone": "pinn_inverse",
+      "runtime": "eager",
+      "cold_start_ms": 48.197,
+      "peak_load_kb": 64.58,
+      "peak_infer_kb": 1.77,
+      "latencies": {
+        "1": {
+          "p50_ms": 0.5708,
+          "p95_ms": 1.694,
+          "min_ms": 0.3185,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 0.7451,
+          "p95_ms": 2.4406,
+          "min_ms": 0.4052,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 2.3841,
+          "p95_ms": 2.5922,
+          "min_ms": 2.2687,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "024",
+      "name": "boundary_heat_flux_operator",
+      "backbone": "pi_deeponet",
+      "runtime": "eager",
+      "cold_start_ms": 29.879,
+      "peak_load_kb": 83.27,
+      "peak_infer_kb": 1.81,
+      "latencies": {
+        "1": {
+          "p50_ms": 0.8131,
+          "p95_ms": 1.9939,
+          "min_ms": 0.584,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 1.4594,
+          "p95_ms": 5.5715,
+          "min_ms": 1.1278,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 93.1342,
+          "p95_ms": 174.6912,
+          "min_ms": 31.8618,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "026",
+      "name": "cryogenic_tank_boiloff",
+      "backbone": "ude",
+      "runtime": "eager",
+      "cold_start_ms": 97.71,
+      "peak_load_kb": 52.11,
+      "peak_infer_kb": 3.34,
+      "latencies": {
+        "1": {
+          "p50_ms": 78.4892,
+          "p95_ms": 201.5957,
+          "min_ms": 49.0497,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 59.6167,
+          "p95_ms": 124.6793,
+          "min_ms": 40.6089,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 225.9331,
+          "p95_ms": 288.0225,
+          "min_ms": 177.4673,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "045",
+      "name": "duffing_oscillator",
+      "backbone": "pikan",
+      "runtime": "eager",
+      "cold_start_ms": 63.865,
+      "peak_load_kb": 45.64,
+      "peak_infer_kb": 2.08,
+      "latencies": {
+        "1": {
+          "p50_ms": 5.4333,
+          "p95_ms": 14.3855,
+          "min_ms": 3.6308,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 4.8358,
+          "p95_ms": 9.3311,
+          "min_ms": 3.7733,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 14.3484,
+          "p95_ms": 21.5704,
+          "min_ms": 12.5381,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "060",
+      "name": "fiber_pulse_nlse",
+      "backbone": "fno1d",
+      "runtime": "eager",
+      "cold_start_ms": 79.704,
+      "peak_load_kb": 63.62,
+      "peak_infer_kb": 2.0,
+      "latencies": {
+        "1": {
+          "p50_ms": 5.388,
+          "p95_ms": 7.1261,
+          "min_ms": 4.2366,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 11.6739,
+          "p95_ms": 13.3123,
+          "min_ms": 10.0921,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 108.3564,
+          "p95_ms": 123.9086,
+          "min_ms": 87.4157,
+          "effective_batch": 1024
+        }
+      }
+    },
+    {
+      "id": "069",
+      "name": "belousov_zhabotinsky_oregonator",
+      "backbone": "neural_ode",
+      "runtime": "eager",
+      "cold_start_ms": 41.079,
+      "peak_load_kb": 51.14,
+      "peak_infer_kb": 3.31,
+      "latencies": {
+        "1": {
+          "p50_ms": 138.9185,
+          "p95_ms": 337.1185,
+          "min_ms": 48.8409,
+          "effective_batch": 1
+        },
+        "32": {
+          "p50_ms": 76.296,
+          "p95_ms": 123.8415,
+          "min_ms": 61.6888,
+          "effective_batch": 32
+        },
+        "1024": {
+          "p50_ms": 189.9981,
+          "p95_ms": 1414.6353,
+          "min_ms": 123.5415,
+          "effective_batch": 1024
+        }
+      }
+    }
+  ]
+}

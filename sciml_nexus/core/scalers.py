@@ -19,6 +19,8 @@ class AffineScaler(nn.Module):
             raise ValueError("Scale entries must be non-zero")
         self.register_buffer("offset", off_t)
         self.register_buffer("scale", scl_t)
+        self.register_buffer("_offset_f32", off_t.to(torch.float32), persistent=False)
+        self.register_buffer("_scale_f32", scl_t.to(torch.float32), persistent=False)
 
     @classmethod
     def from_bounds(cls, bounds: dict[str, tuple[float, float]], keys: list[str]) -> AffineScaler:
@@ -35,12 +37,16 @@ class AffineScaler(nn.Module):
 
     def encode(self, x: Tensor) -> Tensor:
         """Map physical coordinates x -> scaled x_hat."""
+        if x.dtype == torch.float32 and x.device == self._offset_f32.device:
+            return (x - self._offset_f32) / self._scale_f32
         off = self.offset.to(dtype=x.dtype, device=x.device)
         scl = self.scale.to(dtype=x.dtype, device=x.device)
         return (x - off) / scl
 
     def decode(self, x_hat: Tensor) -> Tensor:
         """Map scaled coordinates x_hat -> physical x."""
+        if x_hat.dtype == torch.float32 and x_hat.device == self._offset_f32.device:
+            return x_hat * self._scale_f32 + self._offset_f32
         off = self.offset.to(dtype=x_hat.dtype, device=x_hat.device)
         scl = self.scale.to(dtype=x_hat.dtype, device=x_hat.device)
         return x_hat * scl + off
