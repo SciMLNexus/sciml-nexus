@@ -1,0 +1,54 @@
+{
+  "title": "sciml-nexus Production Overview",
+  "uid": "sciml-nexus-prod",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "API Request Rate (req/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(rate(sciml_http_requests_total[5m])) by (status)", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 2,
+      "title": "Predict Latency p95 by Model (ms)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(sciml_predict_latency_seconds_bucket[5m])) by (le, model_id)) * 1000", "legendFormat": "{{model_id}}" }]
+    },
+    {
+      "id": 3,
+      "title": "Error Rate by Code",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum(rate(sciml_api_errors_total[5m])) by (code)", "legendFormat": "{{code}}" }]
+    },
+    {
+      "id": 4,
+      "title": "Model LRU Cache Hit Rate & Loaded Models",
+      "type": "stat",
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 8 },
+      "targets": [
+        { "expr": "sciml_model_cache_hit_rate", "legendFormat": "Hit Rate" },
+        { "expr": "sciml_model_cache_entries", "legendFormat": "Cached Models" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Async Job Queue Depth",
+      "type": "bargauge",
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 8 },
+      "targets": [{ "expr": "sciml_job_queue_depth", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 6,
+      "title": "Billable Units by Plan & Org",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 15 },
+      "targets": [{ "expr": "sum(increase(sciml_org_usage_units_total[1h])) by (plan)", "legendFormat": "{{plan}}" }]
+    }
+  ]
+}

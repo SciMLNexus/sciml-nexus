@@ -246,7 +246,16 @@ class RequestContextAndSecurityMiddleware(BaseHTTPMiddleware):
             response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
 
         if request.url.path.startswith("/v1"):
+            from sciml_nexus.product.metrics import HTTP_REQUESTS
+
             principal: Principal | None = getattr(request.state, "principal", None)
+            mid = str(getattr(request.state, "model_id", "none"))
+            HTTP_REQUESTS.labels(
+                method=request.method,
+                path=request.url.path,
+                status=str(response.status_code),
+                model_id=mid,
+            ).inc()
             emit_json_log(
                 "http_request",
                 request_id=rid,

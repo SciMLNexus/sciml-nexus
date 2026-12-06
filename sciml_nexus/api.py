@@ -22,6 +22,7 @@ from sciml_nexus.core.runtime import ModelCache, parse_hot_set_env
 from sciml_nexus.product.config import Settings, load_settings
 from sciml_nexus.product.db import build_engine, init_db, seed_demo_data
 from sciml_nexus.product.license import verify_license_file
+from sciml_nexus.product.metrics import API_ERRORS, metrics_router, setup_otel
 from sciml_nexus.product.security import (
     ApiError,
     BodySizeLimitMiddleware,
@@ -87,6 +88,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.session_factory = session_factory
     application.state.ckpt_dir = cfg.ckpt_dir
     application.state.license_status = verify_license_file(cfg.license_file, cfg.secret_key)
+    application.state.otel_active = setup_otel(cfg.otel_enabled)
     application.state.rate_limiter = TokenBucketLimiter(rate_per_minute=cfg.rate_limit_rpm)
     application.state.infer_semaphore = threading.BoundedSemaphore(cfg.max_concurrent_infer)
     application.state.model_cache = ModelCache(
@@ -111,6 +113,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def _handle_api_error(request: Request, exc: ApiError) -> JSONResponse:
         rid = getattr(request.state, "request_id", uuid.uuid4().hex)
         detail = exc.detail if isinstance(exc.detail, dict) else {"code": "API_ERROR", "message": str(exc.detail)}
+        API_ERRORS.labels(code=str(detail.get("code", "API_ERROR")), model_id=str(getattr(request.state, "model_id", "none"))).inc()
         return JSONResponse(
             status_code=exc.status_code,
             content={"error": {**detail, "request_id": rid}},
@@ -155,6 +158,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     application.include_router(v1_router)
+    application.include_router(metrics_router)
 
     # Legacy compatibility routes preserved for CLI/Phase-1/Phase-2 tests
     def _ckpt_path(model_id: str) -> Path:

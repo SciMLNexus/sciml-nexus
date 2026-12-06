@@ -21,6 +21,7 @@ from sciml_nexus.core.runtime import ModelCache
 from sciml_nexus.product.config import Settings, get_settings
 from sciml_nexus.product.db import ModelOverride, Organization, TenantDAL, User, utcnow
 from sciml_nexus.product.license import LicenseStatus, verify_license_file
+from sciml_nexus.product.metrics import ORG_USAGE_UNITS, PREDICT_LATENCY, compute_business_metrics
 from sciml_nexus.product.schemas import (
     ApiKeyCreateRequest,
     JobCreateRequest,
@@ -369,6 +370,8 @@ def predict_v1(
 
     with request.app.state.session_factory() as db:
         dal = TenantDAL(db, principal.org_id)
+        org = dal.get_org()
+        plan = org.plan if org else "free"
         dal.record_usage(
             model_id=spec.id,
             event_type="predict",
@@ -380,6 +383,9 @@ def predict_v1(
             client_ip=request.client.host if request.client else None,
         )
         db.commit()
+
+    PREDICT_LATENCY.labels(model_id=spec.id, runtime=entry.runtime_kind).observe(compute_s)
+    ORG_USAGE_UNITS.labels(org_id=principal.org_id, plan=plan, model_id=spec.id).inc(len(body.points))
 
     return {
         "model_id": spec.id,
@@ -760,3 +766,12 @@ def admin_update_model_status(
         "reason": row.reason,
         "updated_at": row.updated_at.isoformat(),
     }
+
+
+@v1_router.get("/admin/business-metrics")
+def admin_business_metrics(
+    request: Request,
+    principal: Principal = Depends(require_role({"owner", "admin"})),
+) -> dict[str, Any]:
+    """Return plan, unit-cost, top-model, and error-rate business telemetry."""
+    return compute_business_metrics(request.app.state.session_factory)
