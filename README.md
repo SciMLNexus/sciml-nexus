@@ -39,6 +39,7 @@ See [docs/API.md](docs/API.md) for `/v1` endpoints & `sciml-nexus-client` SDK us
 ## Product Documentation
 
 - [Product API & SDK Guide](docs/API.md)
+- [Distribution Plan & Release Guide](docs/DISTRIBUTION.md)
 - [Deployment Guide (`compose`, Helm, Terraform)](docs/DEPLOY.md)
 - [Operations Runbook](docs/RUNBOOK.md)
 - [Service Level Objectives (SLOs)](docs/SLO.md)
