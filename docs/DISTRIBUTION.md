@@ -38,6 +38,7 @@ twine upload dist/sciml_nexus_client-0.1.0-*.whl
 ```
 
 ### C. Self-Hosted Offline / Air-Gapped Kit
+Run `python scripts/package_release.py` (or `--skip-docker-export` if building only Python wheels, weights, and deployment kits) to generate all release bundles and `dist/SHA256SUMS.txt`, or build manually:
 ```bash
 # Export container image & verified model bundle
 docker save sciml-nexus:0.1.0 | gzip > sciml-nexus-image-0.1.0.tar.gz

@@ -1,0 +1,11 @@
+title = "sciml-nexus gitleaks configuration"
+
+[allowlist]
+description = "Allow intentional synthetic test secrets in unit tests and .env.example docs"
+paths = [
+  '''^tests/''',
+  '''^perf/load_test\.py$''',
+]
+regexes = [
+  '''whsec_(test|obs|billing_test_secret|dev_|load)''',
+]
