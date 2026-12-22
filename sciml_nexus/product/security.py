@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 import jwt
-from fastapi import Depends, HTTPException, Request, Response
-from starlette.middleware.base import BaseHTTPMiddleware
+from fastapi import Depends, HTTPException, Request
+from starlette.datastructures import MutableHeaders
 
 from sciml_nexus.product.config import Settings, get_settings
 from sciml_nexus.product.db import APIKey, User, hash_api_key, utcnow
@@ -211,6 +211,10 @@ class BodySizeLimitMiddleware:
             await send({"type": "http.response.body", "body": payload})
             return
 
+        if scope.get("method", "GET").upper() in {"GET", "HEAD", "OPTIONS"} and b"content-length" not in headers and b"transfer-encoding" not in headers:
+            await self.app(scope, receive, send)
+            return
+
         total = 0
         chunks: list[bytes] = []
         more = True
@@ -245,51 +249,66 @@ class BodySizeLimitMiddleware:
         await self.app(scope, _replay_receive, send)
 
 
-class RequestContextAndSecurityMiddleware(BaseHTTPMiddleware):
-    """Attach request_id, emit structured JSON logs (no raw payloads), and set security headers."""
+class RequestContextAndSecurityMiddleware:
+    """Pure ASGI middleware attaching request_id, structured JSON logs, and security headers."""
 
     def __init__(self, app: Any, cookie_secure: bool = False):
-        super().__init__(app)
+        self.app = app
         self.cookie_secure = cookie_secure
 
-    async def dispatch(self, request: Request, call_next: Any) -> Response:
-        rid = request.headers.get("X-Request-Id") or uuid.uuid4().hex
-        request.state.request_id = rid
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        req_headers = dict(scope.get("headers", []))
+        raw_rid = req_headers.get(b"x-request-id")
+        rid = raw_rid.decode("latin-1") if raw_rid else uuid.uuid4().hex
+        state = scope.setdefault("state", {})
+        state["request_id"] = rid
+
+        path = str(scope.get("path", ""))
+        method = str(scope.get("method", "GET"))
         t0 = time.perf_counter()
-        response = await call_next(request)
-        latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
-        response.headers["X-Request-Id"] = rid
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-            "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'"
-        )
-        if self.cookie_secure:
-            response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+        async def _send_wrapper(message: dict[str, Any]) -> None:
+            if message["type"] == "http.response.start":
+                latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+                hdrs = MutableHeaders(scope=message)
+                hdrs["X-Request-Id"] = rid
+                hdrs["X-Content-Type-Options"] = "nosniff"
+                hdrs["X-Frame-Options"] = "DENY"
+                hdrs["Referrer-Policy"] = "strict-origin-when-cross-origin"
+                hdrs["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+                hdrs["Content-Security-Policy"] = (
+                    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                    "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'"
+                )
+                if self.cookie_secure:
+                    hdrs["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
 
-        if request.url.path.startswith("/v1"):
-            from sciml_nexus.product.metrics import HTTP_REQUESTS
+                if path.startswith("/v1"):
+                    from sciml_nexus.product.metrics import HTTP_REQUESTS
 
-            principal: Principal | None = getattr(request.state, "principal", None)
-            mid = str(getattr(request.state, "model_id", "none"))
-            HTTP_REQUESTS.labels(
-                method=request.method,
-                path=request.url.path,
-                status=str(response.status_code),
-                model_id=mid,
-            ).inc()
-            emit_json_log(
-                "http_request",
-                request_id=rid,
-                method=request.method,
-                path=request.url.path,
-                status_code=response.status_code,
-                latency_ms=latency_ms,
-                org_id=principal.org_id if principal else None,
-                model_id=getattr(request.state, "model_id", None),
-            )
-        return response
+                    status_code = int(message.get("status", 500))
+                    principal: Principal | None = state.get("principal")
+                    model_id = state.get("model_id")
+                    HTTP_REQUESTS.labels(
+                        method=method,
+                        path=path,
+                        status=str(status_code),
+                        model_id=str(model_id or "none"),
+                    ).inc()
+                    emit_json_log(
+                        "http_request",
+                        request_id=rid,
+                        method=method,
+                        path=path,
+                        status_code=status_code,
+                        latency_ms=latency_ms,
+                        org_id=principal.org_id if principal else None,
+                        model_id=model_id,
+                    )
+            await send(message)
+
+        await self.app(scope, receive, _send_wrapper)
