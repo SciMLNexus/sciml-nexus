@@ -32,11 +32,11 @@ This document defines the commercial distribution architecture, release artifact
 > **Pre-check:** Never commit `.env`, API secrets, private signing keys, or `weights/checkpoints/*.pt` into git. Check `git status` is clean before tagging a release.
 
 ### A. Push Repository to GitHub
-Create an empty repository on GitHub (e.g., `https://github.com/raja1802/sciml-nexus.git`), then link and push:
+Create an empty repository on GitHub (e.g., `https://github.com/SciMLNexus/sciml-nexus.git`), then link and push:
 
 ```bash
 git branch -M main
-git remote add origin https://github.com/raja1802/sciml-nexus.git
+git remote add origin https://github.com/SciMLNexus/sciml-nexus.git
 git push -u origin main
 git tag -a v0.1.0 -m "sciml-nexus v0.1.0 initial product release"
 git push origin v0.1.0
@@ -52,17 +52,17 @@ docker build --target cpu -t sciml-nexus:0.1.0 .
 
 # 2A. Push to GitHub Container Registry (GHCR)
 echo "$GITHUB_PAT" | docker login ghcr.io -u raja1802 --password-stdin
-docker tag sciml-nexus:0.1.0 ghcr.io/raja1802/sciml-nexus:0.1.0
-docker tag sciml-nexus:0.1.0 ghcr.io/raja1802/sciml-nexus:latest
-docker push ghcr.io/raja1802/sciml-nexus:0.1.0
-docker push ghcr.io/raja1802/sciml-nexus:latest
+docker tag sciml-nexus:0.1.0 ghcr.io/scimlnexus/sciml-nexus:0.1.0
+docker tag sciml-nexus:0.1.0 ghcr.io/scimlnexus/sciml-nexus:latest
+docker push ghcr.io/scimlnexus/sciml-nexus:0.1.0
+docker push ghcr.io/scimlnexus/sciml-nexus:latest
 
 # 2B. (Optional) Push to Docker Hub
 docker login
-docker tag sciml-nexus:0.1.0 docker.io/raja1802/sciml-nexus:0.1.0
-docker tag sciml-nexus:0.1.0 docker.io/raja1802/sciml-nexus:latest
-docker push docker.io/raja1802/sciml-nexus:0.1.0
-docker push docker.io/raja1802/sciml-nexus:latest
+docker tag sciml-nexus:0.1.0 docker.io/scimlnexus/sciml-nexus:0.1.0
+docker tag sciml-nexus:0.1.0 docker.io/scimlnexus/sciml-nexus:latest
+docker push docker.io/scimlnexus/sciml-nexus:0.1.0
+docker push docker.io/scimlnexus/sciml-nexus:latest
 ```
 
 ### C. Publish Python SDK (`sciml-nexus-client`) to PyPI
