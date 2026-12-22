@@ -121,6 +121,15 @@ jobs:
       - uses: sigstore/cosign-installer@v4.1.4
       - uses: azure/setup-helm@v4
 
+      - name: Detect optional registry credentials
+        id: tokens
+        env:
+          DH: ${{ secrets.DOCKERHUB_TOKEN }}
+          PYPI: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          if [ -n "${DH}" ]; then echo "dockerhub=true" >> "$GITHUB_OUTPUT"; else echo "dockerhub=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "${PYPI}" ]; then echo "pypi=true" >> "$GITHUB_OUTPUT"; else echo "pypi=false" >> "$GITHUB_OUTPUT"; fi
+
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
@@ -162,7 +171,7 @@ jobs:
           cosign sign --yes "${DIGEST}"
 
       - name: Login & push Docker image to Docker Hub (when configured)
-        if: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+        if: ${{ steps.tokens.outputs.dockerhub == 'true' }}
         env:
           DH_USER: ${{ vars.DOCKERHUB_USERNAME || 'scimlnexus' }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -198,7 +207,7 @@ jobs:
           helm push /tmp/charts/sciml-nexus-*.tgz "oci://ghcr.io/${OWNER}/charts"
 
       - name: Publish Python packages to PyPI on release tags (when configured)
-        if: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.PYPI_API_TOKEN != '' }}
+        if: ${{ startsWith(github.ref, 'refs/tags/v') && steps.tokens.outputs.pypi == 'true' }}
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
