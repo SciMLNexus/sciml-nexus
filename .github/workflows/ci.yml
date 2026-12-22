@@ -104,7 +104,8 @@ jobs:
           python -c "from sciml_nexus import registry; from sciml_nexus.core.trainer import save_checkpoint; [save_checkpoint(m, f'weights/checkpoints/{i}.pt') for i in ('001','002','005') for _, m in [registry.get(i)]]"
           SCIML_STRICT_CHECKPOINT_HASH=0 docker compose up -d --wait || (docker compose ps; docker compose logs --tail=80; exit 1)
           curl -sf --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8080/v1/health/ready
-          cd web && npm ci && npx playwright install --with-deps chromium && E2E_BASE_URL=http://127.0.0.1:8080 npx playwright test
+          curl -i http://127.0.0.1:8080/ | head -n 30
+          cd web && npm ci && npx playwright install --with-deps chromium && (E2E_BASE_URL=http://127.0.0.1:8080 npx playwright test || (cat test-results/*/error-context.md || true; cd .. && docker compose logs --tail=60 app || true; exit 1))
           cd .. && docker compose down -v
 
   publish:
