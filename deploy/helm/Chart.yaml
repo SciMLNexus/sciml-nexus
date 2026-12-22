@@ -4,3 +4,6 @@ description: Single-unit deployment chart for sciml-nexus (serve + worker + migr
 type: application
 version: 0.1.0
 appVersion: "0.1.0"
+home: https://github.com/SciMLNexus/sciml-nexus
+sources:
+  - https://github.com/SciMLNexus/sciml-nexus

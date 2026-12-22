@@ -9,8 +9,8 @@ Every push to `main` and every version tag (`v*`) automatically runs tests, secu
 | Channel | Trigger | Auth Needed in GitHub Settings | Output |
 | --- | --- | --- | --- |
 | **GitHub Container Registry (GHCR)** | Every `main` push & `v*` tag | Built-in `GITHUB_TOKEN` *(enabled automatically)* | `ghcr.io/scimlnexus/sciml-nexus:edge` (`main`), `:<ver>` & `:latest` (`v*`), signed with **Cosign** |
-| **Helm OCI Registry (GHCR)** | Every `main` push & `v*` tag | Built-in `GITHUB_TOKEN` *(enabled automatically)* | `oci://ghcr.io/scimlnexus/charts/sciml-nexus` |
-| **GitHub Releases** | Every `v*` tag | Built-in `GITHUB_TOKEN` *(enabled automatically)* | Wheels, sdists, self-hosted zip, `SHA256SUMS.txt`, and `sbom.cdx.json` |
+| **Helm OCI Registry (GHCR)** | Every `main` push & `v*` tag | Built-in `GITHUB_TOKEN` *(enabled automatically)* | `oci://ghcr.io/scimlnexus/sciml-nexus/charts/sciml-nexus` |
+| **GitHub Releases** | Every `v*` tag | Built-in `GITHUB_TOKEN` *(enabled automatically)* | Wheels, sdists, Helm `.tgz`, self-hosted zip, `SHA256SUMS.txt`, and `sbom.cdx.json` |
 | **Docker Hub** *(optional)* | Every `main` push & `v*` tag | Add repo secret `DOCKERHUB_TOKEN` (+ optional var `DOCKERHUB_USERNAME`) | `docker.io/<user>/sciml-nexus:edge` / `:<ver>` / `:latest` |
 | **PyPI** *(optional)* | Every `v*` tag | Add repo secret `PYPI_API_TOKEN` (`pypi-...`) | Publishes `sciml-nexus` and `sciml-nexus-client` |
 

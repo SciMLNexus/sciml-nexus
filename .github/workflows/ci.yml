@@ -1,5 +1,9 @@
 name: sciml-nexus CI/CD
 
+concurrency:
+  group: sciml-nexus-ci-${{ github.sha }}
+  cancel-in-progress: false
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -205,7 +209,8 @@ jobs:
           else
             helm package deploy/helm -d /tmp/charts
           fi
-          helm push /tmp/charts/sciml-nexus-*.tgz "oci://ghcr.io/${OWNER}/charts"
+          cp /tmp/charts/sciml-nexus-*.tgz dist/
+          helm push /tmp/charts/sciml-nexus-*.tgz "oci://ghcr.io/${OWNER}/sciml-nexus/charts"
 
       - name: Publish Python packages to PyPI on release tags (when configured)
         if: ${{ startsWith(github.ref, 'refs/tags/v') && steps.tokens.outputs.pypi == 'true' }}
@@ -224,6 +229,7 @@ jobs:
           files: |
             dist/*.whl
             dist/*.tar.gz
+            dist/*.tgz
             dist/*.zip
             dist/SHA256SUMS.txt
             sbom.cdx.json
