@@ -84,6 +84,8 @@ jobs:
           image: ${{ env.IMAGE_REF }}
           format: cyclonedx-json
           output-file: sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
       - name: Package Python wheels, sdists & self-hosted kit
         run: |
           pip install build
