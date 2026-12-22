@@ -6,7 +6,7 @@ WORKDIR /web
 COPY web/ /web/
 RUN if [ -f package.json ]; then npm ci && npm run build; else mkdir -p /web/dist; fi
 
-FROM python:3.12.10-slim-bookworm AS py-builder
+FROM python:3.12-slim-bookworm AS py-builder
 WORKDIR /build
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -23,9 +23,10 @@ RUN pip install -r /build/requirements.lock
 COPY pyproject.toml README.md /build/
 COPY sciml_nexus/ /build/sciml_nexus/
 COPY sdk/ /build/sdk/
-RUN pip install --no-deps . && pip install --no-deps ./sdk/sciml-nexus-client
+RUN pip install --no-deps . && pip install --no-deps ./sdk/sciml-nexus-client && \
+    pip install --upgrade "setuptools>=84.2.1" "wheel>=0.48.0" "jaraco.context>=6.1.2"
 
-FROM python:3.12.10-slim-bookworm AS cpu
+FROM python:3.12-slim-bookworm AS cpu
 LABEL org.opencontainers.image.title="sciml-nexus" \
       org.opencontainers.image.version="0.1.0" \
       org.opencontainers.image.description="120-model SciML modular monolith with Nexi UI"
@@ -39,8 +40,11 @@ ENV PYTHONUNBUFFERED=1 \
     SCIML_BUNDLE_PATH=/app/weights/bundle.json \
     TMPDIR=/tmp
 
-# Non-root user uid/gid 10001
-RUN groupadd --gid 10001 sciml && \
+# Apply latest Debian security patches and create non-root user uid/gid 10001
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/* && \
+    groupadd --gid 10001 sciml && \
     useradd --uid 10001 --gid 10001 --shell /sbin/nologin --create-home sciml
 
 WORKDIR /app
