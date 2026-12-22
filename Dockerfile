@@ -16,7 +16,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 # Install locked CPU PyTorch + locked product runtime packages
 RUN pip install --upgrade pip==25.0.1 && \
-    pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
+    pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
 COPY requirements.lock /build/requirements.lock
 RUN pip install -r /build/requirements.lock
 

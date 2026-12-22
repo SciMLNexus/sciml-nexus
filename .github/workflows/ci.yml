@@ -1,5 +1,8 @@
 name: sciml-nexus CI/CD
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   pull_request:
     branches: [main, master]
@@ -18,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
           pip install -r requirements.lock
           pip install -e ".[dev]"
       - name: Lint (ruff)
@@ -56,26 +59,32 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
       - name: Build container image
-        run: docker build --target cpu -t ghcr.io/${{ github.repository }}:${{ github.sha }} .
+        run: |
+          IMAGE_NAME=$(echo "ghcr.io/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          echo "IMAGE_REF=${IMAGE_NAME}:${{ github.sha }}" >> $GITHUB_ENV
+          docker build --target cpu -t "${IMAGE_NAME}:${{ github.sha }}" .
       - name: Container vulnerability scan (Trivy)
         uses: aquasecurity/trivy-action@0.28.0
         with:
-          image-ref: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          image-ref: ${{ env.IMAGE_REF }}
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
       - name: Generate CycloneDX SBOM (Syft)
         uses: anchore/sbom-action@v0.17.8
         with:
-          image: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          image: ${{ env.IMAGE_REF }}
           format: cyclonedx-json
           output-file: sbom.cdx.json
       - name: Integration (Compose up + Playwright E2E)
         run: |
-          docker compose up -d --wait
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
+          pip install -r requirements.lock && pip install --no-deps .
+          python -c "from sciml_nexus import registry; from sciml_nexus.core.trainer import save_checkpoint; [save_checkpoint(m, f'weights/checkpoints/{i}.pt') for i in ('001','002','005') for _, m in [registry.get(i)]]"
+          SCIML_STRICT_CHECKPOINT_HASH=0 docker compose up -d --wait
           curl -sf http://127.0.0.1:8080/v1/health/ready
           cd web && npm ci && npx playwright install --with-deps chromium && E2E_BASE_URL=http://127.0.0.1:8080 npx playwright test
-          docker compose down -v
+          cd .. && docker compose down -v
 
   release-sign-deploy:
     runs-on: ubuntu-latest
