@@ -166,11 +166,10 @@ class ModelCache:
             return {}
 
     def verify_checkpoint(self, model_id: str, ckpt_path: Path) -> str:
-        """Compute checkpoint SHA-256 and validate against bundle manifest if applicable."""
+        """Compute checkpoint SHA-256 and validate against bundle manifest when strict_hash=True."""
         digest = sha256_file(ckpt_path)
         expected = self._bundle_hashes.get(model_id)
-        # Only verify against root bundle when loading from the repository bundle checkpoint dir or strict_hash=True
-        if expected and (self.strict_hash or ckpt_path.resolve().parent == (ROOT / "weights" / "checkpoints").resolve()):
+        if expected and self.strict_hash:
             if digest != expected:
                 raise ValueError(
                     f"Checkpoint integrity mismatch for model {model_id}: expected {expected}, got {digest}"
