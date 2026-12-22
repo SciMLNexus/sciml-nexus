@@ -93,6 +93,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Package sciml-nexus release artifacts")
     parser.add_argument("--version", default="0.1.0")
     parser.add_argument("--skip-docker-export", action="store_true")
+    parser.add_argument("--skip-weights", action="store_true")
     args = parser.parse_args()
 
     if DIST.exists():
@@ -100,7 +101,8 @@ def main() -> None:
     DIST.mkdir(parents=True, exist_ok=True)
 
     build_python_packages()
-    build_weights_bundle(args.version)
+    if not args.skip_weights:
+        build_weights_bundle(args.version)
     build_selfhosted_kit(args.version)
     if not args.skip_docker_export:
         export_docker_tar_gz(f"sciml-nexus:{args.version}", args.version)
