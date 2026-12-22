@@ -51,6 +51,8 @@ def _bool_env(name: str, default: bool) -> bool:
 
 
 _EPHEMERAL_DEV_SECRET = secrets.token_hex(32)
+_EPHEMERAL_METRICS_TOKEN = secrets.token_hex(16)
+_EPHEMERAL_STRIPE_SECRET = f"whsec_dev_{secrets.token_hex(16)}"
 
 
 def load_settings() -> Settings:
@@ -90,14 +92,14 @@ def load_settings() -> Settings:
         rate_limit_rpm=max(1, int(os.environ.get("SCIML_RATE_LIMIT_RPM", "120"))),
         max_concurrent_infer=max(1, int(os.environ.get("SCIML_MAX_CONCURRENT_INFER", "32"))),
         strict_checkpoint_hash=_bool_env("SCIML_STRICT_CHECKPOINT_HASH", env == "production"),
-        metrics_token=os.environ.get("SCIML_METRICS_TOKEN", "dev-metrics-token").strip(),
+        metrics_token=os.environ.get("SCIML_METRICS_TOKEN", "").strip() or _EPHEMERAL_METRICS_TOKEN,
         otel_enabled=_bool_env("SCIML_OTEL_ENABLED", False),
         embedded_worker=_bool_env("SCIML_EMBEDDED_WORKER", True),
         job_timeout_s=max(5, int(os.environ.get("SCIML_JOB_TIMEOUT_S", "120"))),
         data_retention_days=max(1, int(os.environ.get("SCIML_DATA_RETENTION_DAYS", "30"))),
         oidc_issuer=os.environ.get("SCIML_OIDC_ISSUER", "local-sandbox").strip(),
         oidc_client_id=os.environ.get("SCIML_OIDC_CLIENT_ID", "sciml-nexus-ui").strip(),
-        stripe_webhook_secret=os.environ.get("STRIPE_WEBHOOK_SECRET", "whsec_sandbox_local").strip(),
+        stripe_webhook_secret=os.environ.get("STRIPE_WEBHOOK_SECRET", "").strip() or _EPHEMERAL_STRIPE_SECRET,
         license_file=os.environ.get("SCIML_LICENSE_FILE", "").strip(),
         seed_demo=_bool_env("SCIML_SEED_DEMO", env != "production"),
         cookie_secure=_bool_env("SCIML_COOKIE_SECURE", env == "production"),

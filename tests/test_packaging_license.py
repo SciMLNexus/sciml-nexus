@@ -12,14 +12,15 @@ from fastapi.testclient import TestClient
 
 from sciml_nexus.api import create_app
 from sciml_nexus.product.config import Settings
-from sciml_nexus.product.db import DEMO_API_KEY
 from sciml_nexus.product.license import sign_license_payload, verify_license_file
 from sciml_nexus.product.sbom import generate_cyclonedx_sbom
+from tests.conftest import make_demo_key
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_offline_license_valid_and_expired_degrades_gracefully(tmp_path: Path) -> None:
+def test_offline_license_valid_and_expired_degrades_gracefully(tmp_path: Path, test_ckpts: tuple[Path, Path]) -> None:
+    ckpt_dir, bundle_path = test_ckpts
     secret = "license-signing-key-32-bytes-minimum!"
     valid_path = tmp_path / "valid.lic.json"
     future = (datetime.now(timezone.utc) + timedelta(days=30)).isoformat()
@@ -45,8 +46,8 @@ def test_offline_license_valid_and_expired_degrades_gracefully(tmp_path: Path) -
         env="development",
         database_url=f"sqlite:///{(tmp_path / 'lic.db').as_posix()}",
         redis_url="",
-        ckpt_dir=ROOT / "weights" / "checkpoints",
-        bundle_path=ROOT / "weights" / "bundle.json",
+        ckpt_dir=ckpt_dir,
+        bundle_path=bundle_path,
         validation_dir=ROOT / "validation",
         modelcards_dir=ROOT / "modelcards",
         exported_dir=ROOT / "weights" / "exported",
@@ -74,12 +75,13 @@ def test_offline_license_valid_and_expired_degrades_gracefully(tmp_path: Path) -
         cookie_secure=False,
     )
     app = create_app(cfg)
+    demo_key = make_demo_key(app)
     c = TestClient(app)
     assert c.get("/v1/license").json()["mode"] == "read_only"
     assert c.get("/v1/models").status_code == 200
     resp = c.post(
         "/v1/jobs",
-        headers={"X-API-Key": DEMO_API_KEY},
+        headers={"X-API-Key": demo_key},
         json={"model_id": "001", "points": [[0.0, 0.1]]},
     )
     assert resp.status_code == 402

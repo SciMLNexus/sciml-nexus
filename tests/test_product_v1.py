@@ -59,8 +59,9 @@ def _make_test_settings(tmp_path: Path, **overrides) -> Settings:
 
 
 @pytest.fixture()
-def isolated_env(tmp_path: Path):
-    cfg = _make_test_settings(tmp_path)
+def isolated_env(tmp_path: Path, test_ckpts: tuple[Path, Path]):
+    ckpt_dir, bundle_path = test_ckpts
+    cfg = _make_test_settings(tmp_path, ckpt_dir=ckpt_dir, bundle_path=bundle_path)
     app = create_app(cfg)
     sf = app.state.session_factory
     with sf() as db:

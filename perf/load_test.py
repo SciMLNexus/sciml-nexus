@@ -20,10 +20,10 @@ if str(ROOT) not in sys.path:
 from sciml_nexus import registry  # noqa: E402
 from sciml_nexus.api import create_app  # noqa: E402
 from sciml_nexus.product.config import Settings  # noqa: E402
-from sciml_nexus.product.db import DEMO_API_KEY  # noqa: E402
+from sciml_nexus.product.db import TenantDAL  # noqa: E402
 
 
-def _build_inprocess_client(tmp_dir: Path) -> TestClient:
+def _build_inprocess_client(tmp_dir: Path) -> tuple[TestClient, str]:
     tmp_dir.mkdir(parents=True, exist_ok=True)
     cfg = Settings(
         env="development",
@@ -58,7 +58,15 @@ def _build_inprocess_client(tmp_dir: Path) -> TestClient:
         cookie_secure=False,
     )
     app = create_app(cfg)
-    return TestClient(app)
+    with app.state.session_factory() as db:
+        _, api_key = TenantDAL(db, "org_demo").create_api_key(
+            user_id="usr_demo_owner",
+            name="LoadKey",
+            scopes=["predict", "jobs", "usage", "admin"],
+            pepper=cfg.api_key_pepper,
+        )
+        db.commit()
+    return TestClient(app), api_key
 
 
 def _sample_point(model_id: str) -> list[float]:
@@ -68,12 +76,13 @@ def _sample_point(model_id: str) -> list[float]:
 
 def run_profile(
     client: TestClient,
+    api_key: str,
     name: str,
     model_ids: list[str],
     concurrency: int,
     duration_s: float,
 ) -> dict[str, Any]:
-    hdr = {"X-API-Key": DEMO_API_KEY}
+    hdr = {"X-API-Key": api_key}
     samples = {mid: [_sample_point(mid)] for mid in model_ids}
     latencies: list[float] = []
     ok = 0
@@ -136,17 +145,17 @@ def main() -> None:
     mixed_models = ["001", "002", "005", "021", "045", "050", "063", "106"]
 
     tmp_dir = ROOT / "perf" / ".tmp_load"
-    client = _build_inprocess_client(tmp_dir)
+    client, api_key = _build_inprocess_client(tmp_dir)
     with client:
         # Warm cache
         for m in mixed_models:
-            client.post(f"/v1/models/{m}/predict", headers={"X-API-Key": DEMO_API_KEY}, json={"points": [_sample_point(m)]})
+            client.post(f"/v1/models/{m}/predict", headers={"X-API-Key": api_key}, json={"points": [_sample_point(m)]})
 
         profiles = [
-            run_profile(client, "steady", ["001", "005"], concurrency=4, duration_s=3.0),
-            run_profile(client, "spike", ["001", "005", "045"], concurrency=12, duration_s=3.0),
-            run_profile(client, "mixed_model", mixed_models, concurrency=6, duration_s=4.0),
-            run_profile(client, "soak_sample", mixed_models, concurrency=4, duration_s=args.soak_seconds),
+            run_profile(client, api_key, "steady", ["001", "005"], concurrency=4, duration_s=3.0),
+            run_profile(client, api_key, "spike", ["001", "005", "045"], concurrency=12, duration_s=3.0),
+            run_profile(client, api_key, "mixed_model", mixed_models, concurrency=6, duration_s=4.0),
+            run_profile(client, api_key, "soak_sample", mixed_models, concurrency=4, duration_s=args.soak_seconds),
         ]
 
     (ROOT / "perf" / "load_results.json").write_text(json.dumps(profiles, indent=2), encoding="utf-8")

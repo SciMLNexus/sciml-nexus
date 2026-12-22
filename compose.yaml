@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-sciml}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sciml_dev_password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-sciml_nexus}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -32,8 +32,8 @@ services:
     command: ["migrate"]
     environment:
       SCIML_ENV: ${SCIML_ENV:-development}
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-sciml_dev_password}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
-      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-demo-compose-secret-key-32-bytes-minimum!}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
+      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-}
       SCIML_SEED_DEMO: ${SCIML_SEED_DEMO:-1}
     depends_on:
       postgres:
@@ -60,13 +60,13 @@ services:
       - ./weights:/app/weights:ro
     environment:
       SCIML_ENV: ${SCIML_ENV:-development}
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-sciml_dev_password}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
-      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-demo-compose-secret-key-32-bytes-minimum!}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
+      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-}
       SCIML_EMBEDDED_WORKER: "0"
       SCIML_SEED_DEMO: ${SCIML_SEED_DEMO:-1}
       SCIML_PRELOAD_ON_STARTUP: ${SCIML_PRELOAD_ON_STARTUP:-1}
       SCIML_STRICT_CHECKPOINT_HASH: ${SCIML_STRICT_CHECKPOINT_HASH:-1}
-      SCIML_METRICS_TOKEN: ${SCIML_METRICS_TOKEN:-dev-metrics-token}
+      SCIML_METRICS_TOKEN: ${SCIML_METRICS_TOKEN:-}
       SCIML_CORS_ORIGINS: ${SCIML_CORS_ORIGINS:-http://localhost:8000,http://localhost:8080}
     depends_on:
       postgres:
@@ -97,8 +97,8 @@ services:
       - ./weights:/app/weights:ro
     environment:
       SCIML_ENV: ${SCIML_ENV:-development}
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-sciml_dev_password}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
-      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-demo-compose-secret-key-32-bytes-minimum!}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-sciml}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-sciml_nexus}
+      SCIML_SECRET_KEY: ${SCIML_SECRET_KEY:-}
       SCIML_STRICT_CHECKPOINT_HASH: ${SCIML_STRICT_CHECKPOINT_HASH:-1}
     depends_on:
       postgres:

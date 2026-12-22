@@ -18,35 +18,38 @@ A hardened, observable, single-unit SciML platform combining **7 architecture ba
 | Minimum Machine Spec (CPU Demo Stack) | **2 vCPU, 2 GB RAM** |
 | Cached Inference Speedups | Up to **45.75x** (`neural_ode`), **17.56x** (`pikan`), **16.94x** (`ude`) via `torch.inference_mode()` + cached buffers + frozen TorchScript |
 
-## Single-Command Product Quickstart (`docker compose up`)
+## Single-Command Quickstart (`docker compose up`)
 
 ```bash
+cp .env.example .env   # optional for local dev; required for production secrets
 docker compose up -d --wait
 ```
-- **Nexi Web Studio UI:** `http://localhost:8080`
-- **Versioned `/v1` API & Readiness:** `http://localhost:8080/v1/health/ready`
-- **Demo API Key (seeded when `SCIML_SEED_DEMO=1`):** `sciml_demo_local_dev_key_do_not_use_in_prod`
+- **Nexi Web Studio UI:** `http://localhost:8080` (click **Sign In** for local sandbox session or configure OIDC in `.env`)
+- **API Readiness:** `http://localhost:8080/v1/health/ready`
+- **API Keys:** Generate scoped org keys in **Usage & Keys** or via `POST /v1/keys`. In local development you can also pass `SCIML_DEMO_API_KEY` when seeding.
 
-## Local Development & SDK
+## Local Python Development, CLI & Client SDK
 
 ```bash
+# Install core package + dev test suite
 pip install -e ".[dev]"
 pytest -v
+
+# Install lightweight typed API client SDK only
+pip install ./sdk/sciml-nexus-client
 ```
 
-See [docs/API.md](docs/API.md) for `/v1` endpoints & `sciml-nexus-client` SDK usage.
+See [docs/API.md](docs/API.md) for `/v1` endpoint schemas and `ScimlNexusClient` Python examples.
 
-## Product Documentation
+## Documentation
 
-- [Product API & SDK Guide](docs/API.md)
-- [Distribution Plan & Release Guide](docs/DISTRIBUTION.md)
-- [Deployment Guide (`compose`, Helm, Terraform)](docs/DEPLOY.md)
-- [Operations Runbook](docs/RUNBOOK.md)
-- [Service Level Objectives (SLOs)](docs/SLO.md)
-- [Security Architecture](docs/SECURITY.md) · [One-Page Security Questionnaire](docs/SECURITY_QUESTIONNAIRE.md)
-- [Customer Data Policy](docs/DATA_POLICY.md)
-- [Performance Report](perf/REPORT.md) · [Load & Failure Drills](perf/LOAD.md)
-- [Launch Readiness Audit](LAUNCH_CHECKLIST.md) · [Changelog](CHANGELOG.md) · [Third-Party Notices](THIRD_PARTY_NOTICES)
+- [API & Client SDK Guide](docs/API.md)
+- [Deployment Guide (Docker Compose, Helm, Terraform)](docs/DEPLOY.md)
+- [Distribution & Release Guide](docs/DISTRIBUTION.md)
+- [Operations Runbook](docs/RUNBOOK.md) · [Service Level Objectives](docs/SLO.md)
+- [Security Architecture](docs/SECURITY.md) · [Security Questionnaire](docs/SECURITY_QUESTIONNAIRE.md) · [Data Policy](docs/DATA_POLICY.md)
+- [Inference Performance Report](perf/REPORT.md) · [Load & Failure Drills](perf/LOAD.md)
+- [Changelog](CHANGELOG.md) · [Third-Party Notices](THIRD_PARTY_NOTICES)
 
 ## Catalog of All 120 Models
 

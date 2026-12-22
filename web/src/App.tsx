@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Settings, FlaskConical } from "lucide-react";
-import { apiFetch, type ModelSummary } from "./lib/api";
+import { Settings, FlaskConical, LogIn } from "lucide-react";
+import { apiFetch, getStoredApiKey, type ModelSummary } from "./lib/api";
 import { CatalogScreen } from "./screens/CatalogScreen";
 import { ModelScreen } from "./screens/ModelScreen";
 import { CompareScreen } from "./screens/CompareScreen";
@@ -20,6 +20,7 @@ export const App: React.FC = () => {
     () => (localStorage.getItem("sciml_theme") as "light" | "dark") || "light"
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [signedInUser, setSignedInUser] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -31,7 +32,25 @@ export const App: React.FC = () => {
       .then((res) => setModels(res.models))
       .catch(() => setModels([]))
       .finally(() => setLoading(false));
+
+    apiFetch<{ email?: string; org_id?: string }>("/v1/auth/me")
+      .then((me) => setSignedInUser(me.email ?? me.org_id ?? "signed-in"))
+      .catch(() => {
+        if (!getStoredApiKey()) setSignedInUser(null);
+      });
   }, []);
+
+  const signInSandbox = async () => {
+    try {
+      const res = await apiFetch<{ user?: { email: string } }>("/v1/auth/oidc/login", {
+        method: "POST",
+        body: JSON.stringify({ email: "demo@sciml-nexus.local", org_id: "org_demo", role: "owner" })
+      });
+      setSignedInUser(res.user?.email ?? "demo@sciml-nexus.local");
+    } catch {
+      setSettingsOpen(true);
+    }
+  };
 
   const navItems: { id: Screen; label: string }[] = [
     { id: "catalog", label: "Catalog" },
@@ -73,15 +92,31 @@ export const App: React.FC = () => {
             ))}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setSettingsOpen(true)}
-            aria-label="Open Settings"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold nexi-pill bg-[var(--surface)] border border-[var(--border)]"
-          >
-            <Settings className="w-4 h-4" />
-            <span>Settings</span>
-          </button>
+          <div className="flex items-center gap-2">
+            {!signedInUser ? (
+              <button
+                type="button"
+                onClick={signInSandbox}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold nexi-pill bg-[var(--primary)] text-[var(--primary-ink)]"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </button>
+            ) : (
+              <span className="hidden sm:inline-block px-3 py-1 text-xs nexi-pill bg-[var(--surface-subtle)] text-[var(--text-muted)]">
+                {signedInUser}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-label="Open Settings"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold nexi-pill bg-[var(--surface)] border border-[var(--border)]"
+            >
+              <Settings className="w-4 h-4" />
+              <span>Settings</span>
+            </button>
+          </div>
         </div>
 
         {/* Mobile nav */}

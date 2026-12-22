@@ -20,13 +20,13 @@ from sciml_nexus.product.db import Organization, TenantDAL, UsageEvent, User
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _billing_cfg(tmp_path: Path) -> Settings:
+def _billing_cfg(tmp_path: Path, ckpt_dir: Path, bundle_path: Path) -> Settings:
     return Settings(
         env="development",
         database_url=f"sqlite:///{(tmp_path / 'billing.db').as_posix()}",
         redis_url="",
-        ckpt_dir=ROOT / "weights" / "checkpoints",
-        bundle_path=ROOT / "weights" / "bundle.json",
+        ckpt_dir=ckpt_dir,
+        bundle_path=bundle_path,
         validation_dir=ROOT / "validation",
         modelcards_dir=ROOT / "modelcards",
         exported_dir=ROOT / "weights" / "exported",
@@ -55,8 +55,9 @@ def _billing_cfg(tmp_path: Path) -> Settings:
     )
 
 
-def test_plans_config_and_free_tier_abuse_controls(tmp_path: Path) -> None:
-    cfg = _billing_cfg(tmp_path)
+def test_plans_config_and_free_tier_abuse_controls(tmp_path: Path, test_ckpts: tuple[Path, Path]) -> None:
+    ckpt_dir, bundle_path = test_ckpts
+    cfg = _billing_cfg(tmp_path, ckpt_dir, bundle_path)
     app = create_app(cfg)
     with app.state.session_factory() as db:
         db.add(Organization(id="org_free", name="Free Org", plan="free"))
@@ -119,8 +120,11 @@ def test_plans_config_and_free_tier_abuse_controls(tmp_path: Path) -> None:
     assert r3.json()["error"]["code"] == "QUOTA_EXCEEDED"
 
 
-def test_stripe_webhook_signature_idempotency_checkout_and_reconciliation(tmp_path: Path) -> None:
-    cfg = _billing_cfg(tmp_path)
+def test_stripe_webhook_signature_idempotency_checkout_and_reconciliation(
+    tmp_path: Path, test_ckpts: tuple[Path, Path]
+) -> None:
+    ckpt_dir, bundle_path = test_ckpts
+    cfg = _billing_cfg(tmp_path, ckpt_dir, bundle_path)
     app = create_app(cfg)
     with app.state.session_factory() as db:
         db.add(Organization(id="org_acme", name="Acme Physics", plan="free"))

@@ -14,6 +14,13 @@ test("full Nexi UI end-to-end journey, accessibility, and zero CDN check", async
 
   await page.goto("/");
 
+  // Authenticate session cleanly via OIDC sandbox cookie (no hardcoded secret in UI)
+  const signInBtn = page.getByRole("button", { name: "Sign In" });
+  if (await signInBtn.isVisible()) {
+    await signInBtn.click();
+    await expect(page.getByText(/demo@sciml-nexus\.local/i)).toBeVisible();
+  }
+
   // 1. Catalog screen & empty state
   await expect(page.getByRole("heading", { name: /Physics & Engineering Surrogate Studio/i })).toBeVisible();
   await expect(page.getByText(/120 SciML Models/i)).toBeVisible();

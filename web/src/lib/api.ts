@@ -101,14 +101,17 @@ export class ApiClientError extends Error {
   }
 }
 
-export const DEMO_DEV_KEY = "sciml_demo_local_dev_key_do_not_use_in_prod";
-
 export function getStoredApiKey(): string {
-  return localStorage.getItem("sciml_api_key") ?? DEMO_DEV_KEY;
+  return localStorage.getItem("sciml_api_key") ?? "";
 }
 
 export function setStoredApiKey(key: string): void {
-  localStorage.setItem("sciml_api_key", key);
+  const clean = key.trim();
+  if (clean) {
+    localStorage.setItem("sciml_api_key", clean);
+  } else {
+    localStorage.removeItem("sciml_api_key");
+  }
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {

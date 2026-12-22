@@ -398,11 +398,11 @@ class TenantDAL:
         }
 
 
-DEMO_API_KEY = "sciml_demo_local_dev_key_do_not_use_in_prod"
-
-
 def seed_demo_data(session_factory: sessionmaker[Session], pepper: str) -> dict[str, str]:
-    """Idempotently seed a demo organization, owner user, and demo API key for local/compose demo."""
+    """Idempotently seed a demo organization, owner user, and ephemeral/env demo API key."""
+    import os
+
+    demo_key = os.environ.get("SCIML_DEMO_API_KEY", "").strip() or f"sciml_demo_{secrets.token_urlsafe(24)}"
     with session_factory() as session:
         org = session.scalar(select(Organization).where(Organization.id == "org_demo"))
         if org is None:
@@ -424,8 +424,7 @@ def seed_demo_data(session_factory: sessionmaker[Session], pepper: str) -> dict[
             session.add(user)
             session.flush()
 
-        demo_hash = hash_api_key(DEMO_API_KEY, pepper)
-        existing_key = session.scalar(select(APIKey).where(APIKey.key_hash == demo_hash))
+        existing_key = session.scalar(select(APIKey).where(APIKey.org_id == "org_demo"))
         if existing_key is None:
             dal = TenantDAL(session, "org_demo")
             dal.create_api_key(
@@ -433,7 +432,7 @@ def seed_demo_data(session_factory: sessionmaker[Session], pepper: str) -> dict[
                 name="Demo Operator Key",
                 scopes=["predict", "jobs", "usage", "admin"],
                 pepper=pepper,
-                raw_override=DEMO_API_KEY,
+                raw_override=demo_key,
             )
             dal.log_audit(
                 actor_id="system",
@@ -443,4 +442,4 @@ def seed_demo_data(session_factory: sessionmaker[Session], pepper: str) -> dict[
                 metadata={"note": "Seeded initial demo organization"},
             )
         session.commit()
-    return {"org_id": "org_demo", "user_id": "usr_demo_owner", "api_key": DEMO_API_KEY}
+    return {"org_id": "org_demo", "user_id": "usr_demo_owner"}
